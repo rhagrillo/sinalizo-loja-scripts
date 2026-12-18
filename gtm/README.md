@@ -20,3 +20,19 @@ com commit fixo e `integrity`. Os carregadores usam `async=false`, então os arq
 | campo-conteudo.js | Produto - campo CONTEUDO das placas personalizaveis |
 | frete-opcoes-produto.js | Produto - opcoes de frete clicaveis + pre-selecao no carrinho |
 | pagina-404.js | Pagina 404 - busca, categorias e sugestoes + GA4 |
+
+## Guardas de rota (GTM versão "Carregadores so nas paginas certas", 18/12/2026)
+
+Cada carregador no GTM só insere o script nas páginas onde ele é usado:
+
+| Arquivo | Carrega em |
+|---|---|
+| estudio-modelo-b.js | só /produtos/placa-sinalizacao-personalizavel-texto-livre/ e /produtos/tarja-e-conteudo/ |
+| previa-ao-vivo.js, campo-conteudo.js, regras-condominio.js | só /produtos/... |
+| busca-sugestoes-tema.js | só /search |
+| painel-temas-lateral.js | fora de /produtos/ e /search/ |
+| pagina-404.js | fora de /search (404 não dá para saber pela URL) |
+| frete-opcoes-produto.js | todas (também pré-seleciona no carrinho) |
+
+O véu branco do estúdio (script inline no GTM) tem segurança de 10 s (era 6 s); some antes, assim que o estúdio monta.
+Ao trocar o commit de um arquivo, edite só a URL e o integrity no carregador e mantenha o `if(...)return;` do início.
