@@ -1,0 +1,18 @@
+# Busca sem resultado
+
+Age só em `/search/` quando o tema mostra "Escreva de outro jeito e tente de novo" (esconde esse texto
+e o banner `.lumen-busca` da tag "Lumen - personalizações da loja").
+
+1. **Correção de digitação** — compara cada palavra com `vocabulario.txt` (palavras dos endereços de
+   produto/categoria, por frequência; 1 letra de diferença até 9 letras, 2 acima; plural e acentos).
+   Só corrige se todas as palavras tiverem correspondência. Mostra os 6 primeiros produtos do termo corrigido.
+2. **Sob medida** — sem correção, mostra a prévia da placa com o texto buscado e leva ao Texto Livre
+   (`?texto=...&tarja=...`, ainda não lido pelo estúdio; também grava `sessionStorage.szb_texto`).
+3. Sempre: nova busca, temas, mais vendidas em condomínios, vantagens e WhatsApp.
+
+Eventos no `dataLayer`: `busca_sem_resultado` {busca_termo, busca_corrigido, busca_tipo} e
+`busca_vazia_clique` {busca_termo, busca_destino}.
+
+Testes de correção (17/12/2026): garajem→garagem, picina→piscina, estacionamneto→estacionamento,
+proibdo estacionr→proibido estacionar, lixera→lixeira, extintr→extintor; achados e perdidos, banner,
+desfibrilador → sob medida.
