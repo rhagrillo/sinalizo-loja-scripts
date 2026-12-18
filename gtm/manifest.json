@@ -1,0 +1,52 @@
+{
+ "painel-temas-lateral": {
+  "tag": "Painel de temas na lateral (categorias)",
+  "bytes": 32715,
+  "integrity": "sha384-/gDPUuxyK2doNuLuXKeuhPqWQNjKvwvdWkN6qAoLg2MUgKI9KhhOloyXn3q5AxxV",
+  "inline": []
+ },
+ "busca-sugestoes-tema": {
+  "tag": "Busca - sugestoes por tema (lateral e celular)",
+  "bytes": 33763,
+  "integrity": "sha384-1Dwy54YlEPoUWS8AIzJR1q2pgR98ksqX7kK91MUWP9GSHXyPczt8gGO4xm4s/yeo",
+  "inline": []
+ },
+ "campo-conteudo": {
+  "tag": "Produto - campo CONTEUDO das placas personalizaveis (substitui app)",
+  "bytes": 9433,
+  "integrity": "sha384-k7ksTzLvSwsuHYBy36SkE8wxTMzn2rvFl4BB0x0tXNAUm0BHX7CBoLv/v6zITl43",
+  "inline": []
+ },
+ "frete-opcoes-produto": {
+  "tag": "Produto - opcoes de frete clicaveis + pre-selecao no carrinho",
+  "bytes": 6092,
+  "integrity": "sha384-4b66SPtOmj46MYOAor3NVDl6WhaGYTtlRwCouBUmV/Z3eAN+QgXKmqvmKHLsjeel",
+  "inline": []
+ },
+ "pagina-404": {
+  "tag": "Pagina 404 - busca, categorias e sugestoes + GA4",
+  "bytes": 5208,
+  "integrity": "sha384-ChktL2kFuOdt3Mqzl0C3JpLhCnAyG03hUFtGGEi75zvkRhGTAp1aj3yjyKMFxnoP",
+  "inline": []
+ },
+ "previa-ao-vivo": {
+  "tag": "Produto - previa ao vivo das placas personalizaveis",
+  "bytes": 90162,
+  "integrity": "sha384-/jHTXDpD91UQAG/lCcPbzFK/LckuCYPkABaIGBT8uaPXMpEaHEGsCn13yiwt/XnC",
+  "inline": []
+ },
+ "estudio-modelo-b": {
+  "tag": "Produto - estudio modelo B (celular) - Texto Livre e Tarja",
+  "bytes": 33617,
+  "integrity": "sha384-a+6We1vquqMkxkG3RHug/3gYjTIAJ4Of4LFsd/3qFrR7sne/Ld9AniNnoCRBwGOR",
+  "inline": [
+   "<script>(function(){if(/[?&]classico=1/.test(location.search)||window.innerWidth>=768)document.documentElement.classList.add(\"szs-livre\");if(!/\\/produtos\\/(placa-sinalizacao-personalizavel-texto-livre|tarja-e-conteudo)\\/?$/.test(location.pathname)||/[?&]classico=1/.test(location.search)||window.innerWidth>=768||window.__szsVeu)return;window.__szsVeu=1;var c=document.createElement(\"style\");c.textContent=\"html.szs-veu,html.szs-veu body{overflow:hidden!important}#szs-veu{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483001;background:#fff;display:flex;align-items:center;justify-content:center}#szs-veu i{width:34px;height:34px;border:3px solid #e3e6eb;border-top-color:#ffc21a;border-radius:50%;animation:szsgira .7s linear infinite}@keyframes szsgira{to{transform:rotate(360deg)}}\";(document.head||document.documentElement).appendChild(c);var d=document.createElement(\"div\");d.id=\"szs-veu\";d.innerHTML=\"<i></i>\";document.documentElement.appendChild(d);document.documentElement.classList.add(\"szs-veu\");window.__szsTira=function(){d.parentNode&&d.parentNode.removeChild(d);document.documentElement.classList.remove(\"szs-veu\")};setTimeout(function(){window.__szsTira();document.getElementById(\"szs\")||document.documentElement.classList.add(\"szs-livre\")},6000)})();</script>"
+  ]
+ },
+ "regras-condominio": {
+  "tag": "Produto - regras de condominio (Piscina)",
+  "bytes": 27083,
+  "integrity": "sha384-RuFwb7+xCl5+YJqM8dr/R1tdAd6ieNSK+8GSkrIZ6Mb8AthcvzxyB8fNdCIRCCX7",
+  "inline": []
+ }
+}
