@@ -6,8 +6,9 @@ e o banner `.lumen-busca` da tag "Lumen - personalizações da loja").
 1. **Correção de digitação** — compara cada palavra com `vocabulario.txt` (palavras dos endereços de
    produto/categoria, por frequência; 1 letra de diferença até 9 letras, 2 acima; plural e acentos).
    Só corrige se todas as palavras tiverem correspondência. Mostra os 6 primeiros produtos do termo corrigido.
-2. **Sob medida** — sem correção, mostra a prévia da placa com o texto buscado e leva ao Texto Livre
-   (`?texto=...&tarja=...`, ainda não lido pelo estúdio; também grava `sessionStorage.szb_texto`).
+2. **Sob medida** — sem correção, mostra a prévia da placa "Tarja e Conteúdo" (mesmo desenho da prévia do anúncio:
+   18x23, borda e tarja vermelhas, Bebas Neue) com o texto buscado, o preço lido do anúncio e o link para
+   `/produtos/tarja-e-conteudo/?tarja=...&texto=...` (ainda não lido pela página do produto; também grava `sessionStorage.szb_texto`).
 3. Sempre: nova busca, temas, mais vendidas em condomínios, vantagens e WhatsApp.
 
 Eventos no `dataLayer`: `busca_sem_resultado` {busca_termo, busca_corrigido, busca_tipo} e

@@ -17,7 +17,7 @@
   const STOP = {}; 'placa placas de da do das dos e em no na nos nas para com por ao aos a o as os um uma sinalizacao sinalizacoes adesivo'.split(' ').forEach(w => { STOP[w] = 1; });
   const WA = '5511916846036';
   const PIX = 0.95; /* 5% de desconto no Pix (igual ao tema) */
-  const TEXTO_LIVRE = '/produtos/placa-sinalizacao-personalizavel-texto-livre/';
+  const TARJA_CONTEUDO = '/produtos/tarja-e-conteudo/'; /* anúncio "Placa com Tarja e Conteúdo" */
   const BEST = '/placas-para-condominios/?sort_by=best-selling';
 
   const norm = s => (s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s).toLowerCase();
@@ -83,19 +83,33 @@
     <span class="szb-bd"><span class="szb-nm">${esc(c.name)}</span>${c.price ? `<span class="szb-pr">${esc(c.price)}</span>` : ''}${c.pix ? `<span class="szb-px">${esc(c.pix.replace(/R\$\s?/, 'R$ '))} no Pix</span>` : ''}<span class="szb-bt">COMPRAR</span></span></a>`;
   const getHTML = url => fetch(url, { credentials: 'same-origin' }).then(r => r.text());
 
-  /* ---------- prévia da placa ---------- */
-  function wrapTxt(t, max) { const L = []; let c = ''; t.split(/\s+/).filter(Boolean).forEach(x => { if ((c + ' ' + x).trim().length > max && c) { L.push(c); c = x; } else c = (c + ' ' + x).trim(); }); if (c) L.push(c); return L; }
-  function drawPlate(svg, text, band) {
-    const W = 460, H = 300, top = band ? 78 : 20, bot = H - 20;
-    const lines = wrapTxt((text || 'SEU TEXTO AQUI').toLocaleUpperCase('pt-BR'), 14).slice(0, 4);
-    const F = "'Bebas Neue',Oswald,'Arial Narrow',Impact,sans-serif";
-    let size = Math.min(band ? 84 : 96, (bot - top) / (lines.length * 1.02));
-    const place = s => { const y0 = (top + bot) / 2 - (lines.length - 1) * s * 1.02 / 2; return lines.map((l, i) => `<text x="${W / 2}" y="${(y0 + i * s * 1.02 + s * .36).toFixed(1)}" text-anchor="middle" font-family="${F}" font-size="${s.toFixed(1)}" fill="#111">${esc(l)}</text>`).join(''); };
-    let s = `<rect x="4" y="4" width="${W - 8}" height="${H - 8}" rx="14" fill="#fff" stroke="#111" stroke-width="6"/>`;
-    if (band) s += `<path d="M14 14h${W - 28}v52H14z" fill="#ffc21a"/><text x="${W / 2}" y="54" text-anchor="middle" font-family="${F}" font-size="42" letter-spacing="2" fill="#111">${esc(band)}</text>`;
-    svg.innerHTML = s + place(size);
-    let mw = 0; Array.prototype.slice.call(svg.querySelectorAll('text'), band ? 1 : 0).forEach(e => { try { mw = Math.max(mw, e.getComputedTextLength()); } catch (er) {} });
-    if (mw > W - 56) { size *= (W - 56) / mw; svg.innerHTML = s + place(size); }
+  /* ---------- prévia da placa: mesmo desenho da prévia do anúncio Tarja e Conteúdo (18x23 cm) ---------- */
+  const PF = "'Bebas Neue', Oswald, Arial Narrow, sans-serif", CAP = 0.699;
+  const cv = document.createElement('canvas').getContext('2d');
+  const tw = (t, sz) => { cv.font = `400 ${sz}px ${PF}`; return cv.measureText(t).width; };
+  function fit(raw, bw, bh, max) {
+    const paras = (raw || '').toLocaleUpperCase('pt-BR').split('\n').map(x => x.trim()).filter(Boolean);
+    if (!paras.length) return { size: max, lines: [] };
+    const wrap = sz => { const out = []; let over = false;
+      paras.forEach(p => { let line = ''; p.split(/\s+/).forEach(w => { const t = line ? line + ' ' + w : w; if (tw(t, sz) <= bw || !line) line = t; else { out.push(line); line = w; } if (tw(line, sz) > bw) over = true; }); out.push(line); });
+      return { out, over }; };
+    let lo = 2, hi = max, best = { size: 2, lines: wrap(2).out };
+    for (let i = 0; i < 22; i++) { const mid = (lo + hi) / 2, r = wrap(mid); if (!r.over && r.out.length * mid * 1.08 <= bh) { best = { size: mid, lines: r.out }; lo = mid; } else hi = mid; }
+    return best;
+  }
+  const block = (f, cx, cy, fill) => { const lh = f.size * 1.08, t0 = cy - (f.lines.length * lh) / 2 + lh / 2;
+    return f.lines.map((l, i) => `<text x="${cx}" y="${(t0 + i * lh + f.size * CAP / 2).toFixed(2)}" text-anchor="middle" font-family="${PF}" font-size="${f.size.toFixed(2)}" fill="${fill}">${esc(l)}</text>`).join(''); };
+  function drawPlate(svg, text, tarja) {
+    const W = 230, H = 180, RED = '#d6262c';
+    let s = `<rect width="${W}" height="${H}" rx="5.4" fill="#fff" stroke="rgba(0,0,0,.15)" stroke-width=".72"/>`
+      + `<rect x="11.635" y="11.635" width="206.73" height="156.73" rx="6.8" fill="none" stroke="${RED}" stroke-width="3.27"/>`
+      + `<text x="211.9" y="173.75" text-anchor="end" font-family="${PF}" font-size="4.26" fill="#111">SINALIZO.COM</text>`;
+    const L = 19.57, R = W - L, bh = 43.19;
+    s += `<rect x="${L}" y="${L}" width="${R - L}" height="${bh}" rx="5.04" fill="${RED}"/>`;
+    s += block(fit(tarja || 'ATENÇÃO', (R - L) * .9, bh * .78, bh * .8), W / 2, L + bh / 2, '#fff');
+    const top = L + bh + 4.41, bot = H - L, bw = R - L - 8.82;
+    s += block(fit(text || 'SEU TEXTO AQUI', bw, bot - top, H * .3), W / 2, (top + bot) / 2, '#111');
+    svg.innerHTML = s;
   }
 
   /* ---------- montagem ---------- */
@@ -150,20 +164,24 @@
       const show = q && /[a-zà-ú]{3}/i.test(q);
       if (show) {
         res.innerHTML = `<p class="szb-sub szb-lead">Ainda não temos essa placa pronta, mas a gente faz do seu jeito. Veja como ficaria:</p>
-        <section class="szb-sm"><div class="szb-vw"><span class="szb-tag">PRÉVIA</span><svg viewBox="0 0 460 300" xmlns="http://www.w3.org/2000/svg"></svg></div>
-          <div class="szb-tx"><h2 class="szb-h2">Placa personalizada com o seu texto</h2>
-            <label>Texto da placa<input class="szb-in" maxlength="60" value="${esc(q.toLocaleUpperCase('pt-BR'))}"></label>
-            <div><span class="szb-lb">Faixa no topo</span><div class="szb-bands"><button type="button" data-b="">Sem faixa</button><button type="button" data-b="ATENÇÃO" class="on">Atenção</button><button type="button" data-b="AVISO">Aviso</button><button type="button" data-b="INFORMAÇÃO">Informação</button></div></div>
-            <ol class="szb-passos"><li><b>1</b>Você escreve o texto e escolhe medida e material</li><li><b>2</b>Nossa equipe monta a arte</li><li><b>3</b>Você aprova antes de produzir</li></ol>
-            <a class="szb-cta" data-szb="sob_medida" href="${TEXTO_LIVRE}">Personalizar esta placa</a>
+        <section class="szb-sm"><div class="szb-vw"><span class="szb-tag">PERSONALIZÁVEL - SINALIZO.COM</span><svg viewBox="0 0 230 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia da placa"></svg></div>
+          <div class="szb-tx"><h2 class="szb-h2">Placa com Tarja e Conteúdo</h2>
+            <p class="szb-preco" hidden></p>
+            <label>Tarja<input class="szb-in" id="szb-tarja" maxlength="30" value="ATENÇÃO" autocomplete="off"></label>
+            <label>Conteúdo<textarea class="szb-in" id="szb-txt" rows="2" maxlength="120">${esc(q.toLocaleUpperCase('pt-BR'))}</textarea></label>
+            <div class="szb-aviso"><b>Arte para aprovação em até 2 dias úteis</b>Esta é uma prévia ilustrativa. Nossa equipe revisa o layout com o seu texto e envia para você conferir. A produção só começa depois do seu OK.</div>
+            <a class="szb-cta" data-szb="sob_medida" href="${TARJA_CONTEUDO}">Personalizar esta placa</a>
             <a class="szb-cta2" data-szb="personalizaveis" href="/placas-personalizadas/">Ver todos os modelos personalizáveis</a></div></section>`;
-        const svg = res.querySelector('svg'), inp = res.querySelector('.szb-in'), cta = res.querySelector('.szb-cta'); let band = 'ATENÇÃO';
-        const upd = () => { const t = inp.value.trim(); drawPlate(svg, t, band); cta.href = TEXTO_LIVRE + '?texto=' + encodeURIComponent(t.toLocaleUpperCase('pt-BR')) + (band ? '&tarja=' + encodeURIComponent(band) : '');
-          try { sessionStorage.setItem('szb_texto', JSON.stringify({ texto: t.toLocaleUpperCase('pt-BR'), tarja: band })); } catch (e) {} };
-        inp.addEventListener('input', upd);
-        res.querySelector('.szb-bands').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; band = b.getAttribute('data-b'); Array.prototype.forEach.call(b.parentNode.children, x => x.classList.toggle('on', x === b)); upd(); });
-        upd(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(upd);
-        setTimeout(upd, 1200);
+        const svg = res.querySelector('svg'), inT = res.querySelector('#szb-tarja'), inX = res.querySelector('#szb-txt'), cta = res.querySelector('.szb-cta');
+        const upd = () => { const t = inX.value.trim(), b = inT.value.trim() || 'ATENÇÃO'; drawPlate(svg, t, b);
+          cta.href = TARJA_CONTEUDO + '?tarja=' + encodeURIComponent(b.toLocaleUpperCase('pt-BR')) + '&texto=' + encodeURIComponent(t.toLocaleUpperCase('pt-BR'));
+          try { sessionStorage.setItem('szb_texto', JSON.stringify({ texto: t.toLocaleUpperCase('pt-BR'), tarja: b.toLocaleUpperCase('pt-BR') })); } catch (e) {} };
+        inX.addEventListener('input', upd); inT.addEventListener('input', upd);
+        upd(); if (document.fonts && document.fonts.load) document.fonts.load("400 20px 'Bebas Neue'").then(upd, upd);
+        setTimeout(upd, 1500);
+        getHTML(TARJA_CONTEUDO).then(html => { const d = new DOMParser().parseFromString(html, 'text/html'), pe = d.querySelector('.js-price-display');
+          const pr = pe && pe.textContent.trim(), v = pr && parseFloat(pr.replace(/[^\d,]/g, '').replace(',', '.')); if (!v) return;
+          const el = res.querySelector('.szb-preco'); el.innerHTML = `A partir de <b>${esc(pr)}</b> · <span>R$${(Math.round(Math.round(v * 100) * PIX) / 100).toFixed(2).replace('.', ',')} no Pix</span> (18x23 cm)`; el.hidden = false; }).catch(() => {});
       }
       dl({ event: 'busca_sem_resultado', busca_termo: q, busca_corrigido: '', busca_tipo: show ? 'sob_medida' : 'vazia' });
     };
