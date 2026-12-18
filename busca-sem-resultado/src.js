@@ -16,6 +16,7 @@
   const CSS = '__CSS__';
   const STOP = {}; 'placa placas de da do das dos e em no na nos nas para com por ao aos a o as os um uma sinalizacao sinalizacoes adesivo'.split(' ').forEach(w => { STOP[w] = 1; });
   const WA = '5511916846036';
+  const PIX = 0.95; /* 5% de desconto no Pix (igual ao tema) */
   const TEXTO_LIVRE = '/produtos/placa-sinalizacao-personalizavel-texto-livre/';
   const BEST = '/placas-para-condominios/?sort_by=best-selling';
 
@@ -71,7 +72,10 @@
         src = urls.find(u => /-320-0\./.test(u)) || urls.find(u => /-480-0\./.test(u)) || urls[0] || im.getAttribute('data-src') || im.getAttribute('src') || ''; }
       const nm = p.querySelector('.js-item-name, .item-name'); const pr = p.querySelector('.js-price-display');
       const pix = (p.textContent.replace(/\s+/g, ' ').match(/(R\$\s?[\d.,]+)\s*(?:no\s*)?Pix/i) || [])[1];
-      return { url: a ? a.getAttribute('href').split('?')[0] : '', name: nm ? nm.textContent.trim() : '', img: src, price: pr ? pr.textContent.trim() : '', pix: pix || '' };
+      const price = pr ? pr.textContent.trim() : '';
+      let px = pix || '';
+      if (!px && price) { const v = parseFloat(price.replace(/[^\d,]/g, '').replace(',', '.')); if (v) px = 'R$' + (Math.round(Math.round(v * 100) * PIX) / 100).toFixed(2).replace('.', ','); }
+      return { url: a ? a.getAttribute('href').split('?')[0] : '', name: nm ? nm.textContent.trim() : '', img: src, price, pix: px };
     }).filter(c => c.url && c.name);
   }
   const card = (c, tag) => `<a class="szb-pc" href="${esc(c.url)}" data-szb="${tag}">
