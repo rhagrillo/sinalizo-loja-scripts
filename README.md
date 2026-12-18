@@ -1,7 +1,7 @@
 # sinalizo-loja-scripts
 
 Scripts da loja **sinalizo.com** (Nuvemshop). Cada pasta é uma funcionalidade.
-O Google Tag Manager (contêiner `GTM-PZN7K35Q`) guarda só um carregador pequeno que busca
+O Google Tag Manager (contêiner `GTM-PZN7K35Q`) guarda só um carregador pequeno (tag "GitHub - carregador de scripts") que busca
 o arquivo pronto (`dist/*.min.js`) pelo jsDelivr, sempre numa **versão fixa** (commit) e com
 **assinatura SRI** — se o arquivo for alterado, o navegador não roda.
 
@@ -13,6 +13,7 @@ passa a baixar só o que usa.
 | Pasta | O que faz | Onde roda |
 |---|---|---|
 | `busca-sem-resultado/` | Página de busca vazia: correção de digitação, prévia "fazemos sob medida", temas, mais vendidas, WhatsApp | `/search/` sem resultado |
+| `preenche-personalizado/` | Preenche tarja e conteúdo no anúncio a partir do link da busca | `/produtos/tarja-e-conteudo/?tarja=&texto=` |
 
 ## Como publicar uma mudança
 

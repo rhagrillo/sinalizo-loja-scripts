@@ -22,7 +22,10 @@
 
   const norm = s => (s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s).toLowerCase();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const dl = o => { try { (window.dataLayer = window.dataLayer || []).push(o); } catch (e) {} };
+  /* dataLayer + GA4 (mesmo padrão das outras tags: gtag('event', ...) da ponte gtagTN) */
+  const GA = { busca_sem_resultado: 'busca_sem_resultado', busca_vazia_clique: 'clique_busca_vazia' };
+  const dl = o => { try { (window.dataLayer = window.dataLayer || []).push(o); } catch (e) {}
+    try { if (typeof window.gtag === 'function') window.gtag('event', GA[o.event] || o.event, { termo_buscado: o.busca_termo || '', termo_corrigido: o.busca_corrigido || '', tipo: o.busca_tipo || '', destino: o.busca_destino || '' }); } catch (e) {} };
 
   /* ---------- correção ---------- */
   const RANK = {}; VOC.forEach((w, i) => { if (!(w in RANK)) RANK[w] = i; });
