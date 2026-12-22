@@ -3,7 +3,10 @@
    1) tenta corrigir a digitação com o vocabulário do catálogo (VOC) e mostra os produtos do termo corrigido;
    2) se não der, mostra a prévia "a gente faz sob medida" com o texto buscado (link para Texto Livre ?texto=);
    3) sempre: nova busca, temas, mais vendidas em condomínios, vantagens e WhatsApp.
-   Eventos no dataLayer: busca_sem_resultado {busca_termo, busca_corrigido, busca_tipo}
+   4) placa em 4 cores (22/12/2026): com resultados parecidos ou sem nenhum, mostra a frase buscada em 4 placas;
+      o clique abre o anúncio com texto e cores preenchidos, sem o estúdio (classico=1). Não aparece se houver placa pronta com todas as palavras.
+   Eventos no dataLayer: busca_placa_cores {busca_termo, busca_corrigido, busca_tipo}, busca_placa_cores_clique {..., busca_destino: cor}
+                         busca_sem_resultado {busca_termo, busca_corrigido, busca_tipo}
                          busca_vazia_clique {busca_termo, busca_destino}
    Vocabulário: palavras dos endereços de produto/categoria (sitemap 17/12/2026) com 2+ ocorrências, por frequência. */
 (function () {
@@ -23,7 +26,7 @@
   const norm = s => (s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s).toLowerCase();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   /* dataLayer + GA4 (mesmo padrão das outras tags: gtag('event', ...) da ponte gtagTN) */
-  const GA = { busca_sem_resultado: 'busca_sem_resultado', busca_vazia_clique: 'clique_busca_vazia' };
+  const GA = { busca_sem_resultado: 'busca_sem_resultado', busca_vazia_clique: 'clique_busca_vazia', busca_placa_cores_clique: 'clique_placa_cores' };
   const dl = o => { try { (window.dataLayer = window.dataLayer || []).push(o); } catch (e) {}
     try { if (typeof window.gtag === 'function') window.gtag('event', GA[o.event] || o.event, { termo_buscado: o.busca_termo || '', termo_corrigido: o.busca_corrigido || '', tipo: o.busca_tipo || '', destino: o.busca_destino || '' }); } catch (e) {} };
 
@@ -102,17 +105,112 @@
   }
   const block = (f, cx, cy, fill) => { const lh = f.size * 1.08, t0 = cy - (f.lines.length * lh) / 2 + lh / 2;
     return f.lines.map((l, i) => `<text x="${cx}" y="${(t0 + i * lh + f.size * CAP / 2).toFixed(2)}" text-anchor="middle" font-family="${PF}" font-size="${f.size.toFixed(2)}" fill="${fill}">${esc(l)}</text>`).join(''); };
-  function drawPlate(svg, text, tarja) {
-    const W = 230, H = 180, RED = '#d6262c';
-    let s = `<rect width="${W}" height="${H}" rx="5.4" fill="#fff" stroke="rgba(0,0,0,.15)" stroke-width=".72"/>`
-      + `<rect x="11.635" y="11.635" width="206.73" height="156.73" rx="6.8" fill="none" stroke="${RED}" stroke-width="3.27"/>`
-      + `<text x="211.9" y="173.75" text-anchor="end" font-family="${PF}" font-size="4.26" fill="#111">SINALIZO.COM</text>`;
-    const L = 19.57, R = W - L, bh = 43.19;
-    s += `<rect x="${L}" y="${L}" width="${R - L}" height="${bh}" rx="5.04" fill="${RED}"/>`;
-    s += block(fit(tarja || 'ATENÇÃO', (R - L) * .9, bh * .78, bh * .8), W / 2, L + bh / 2, '#fff');
-    const top = L + bh + 4.41, bot = H - L, bw = R - L - 8.82;
-    s += block(fit(text || 'SEU TEXTO AQUI', bw, bot - top, H * .3), W / 2, (top + bot) / 2, '#111');
-    svg.innerHTML = s;
+  const COR = { branco: '#ffffff', vermelho: '#d6262c', preto: '#111111', azul: '#1f4fa3', verde: '#1d8a4e', amarelo: '#f5c400' };
+  const MODELO = { vermelho: ['vermelha', 'vermelho', 'vermelho', 'branco'], preto: ['preta', 'preto', 'preto', 'branco'], amarelo: ['amarela', 'preto', 'amarelo', 'preto'], azul: ['azul', 'azul', 'azul', 'branco'], verde: ['verde', 'verde', 'verde', 'branco'] }; /* nome, borda, tarja, texto da tarja */
+  function plateSVG(p) {
+    const W = 230, H = 180, m = MODELO[p.cor], bd = COR[m[1]], tj = COR[m[2]], tt = COR[m[3]];
+    const L = 19.57, R = W - L, bh = 43.19, top = L + bh + 4.41, bot = H - L, bw = R - L - 8.82;
+    return `<svg viewBox="0 0 230 180" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="${W}" height="${H}" rx="5.4" fill="#fff" stroke="rgba(0,0,0,.15)" stroke-width=".72"/>`
+      + `<rect x="11.635" y="11.635" width="206.73" height="156.73" rx="6.8" fill="none" stroke="${bd}" stroke-width="3.27"/>`
+      + `<text x="211.9" y="173.75" text-anchor="end" font-family="${PF}" font-size="4.26" fill="#111">SINALIZO.COM</text>`
+      + `<rect x="${L}" y="${L}" width="${R - L}" height="${bh}" rx="5.04" fill="${tj}"/>`
+      + block(fit(p.tarja, (R - L) * .9, bh * .78, bh * .8), W / 2, L + bh / 2, tt)
+      + block(fit(p.texto, bw, bot - top, H * .3), W / 2, (top + bot) / 2, '#111') + '</svg>';
+  }
+
+  /* ---------- a busca vira placa em 4 cores ---------- */
+  const FRACAS = {}; 'aviso avisos atencao cuidado perigo proibido proibida proibidos permitido permitida obrigatorio obrigatoria importante setor favor nao area uso somente apenas exclusivo exclusiva'.split(' ').forEach(w => { FRACAS[w] = 1; });
+  /* o cliente digita sem acento: devolve o acento das palavras mais comuns em placas (só as que não têm outro sentido sem ele) */
+  const ACENTO = {}; 'não atenção área áreas água elevador cão cães câmera câmeras portão portões saída saídas veículo veículos estação manutenção recepção informação informações sinalização proibição circulação reunião reuniões salão lotação máxima máximo mínima mínimo horário horários síndico condomínio condomínios condômino condôminos funcionário funcionários usuário usuários proprietário proprietários obrigatório obrigatória sanitário vestiário bicicletário depósito almoxarifado escritório farmácia hidráulica elétrica elétrico tensão máquina máquinas criança crianças lixo reciclável orgânico pública público autorização permissão identificação crachá ônibus caminhão caminhões táxi trânsito pátio térreo família música cartão cartões café réptil fogão botão extensão ligação direção mão mãos chão degrau própria próprio próximo acessível deficiência necessário necessária não'.split(' ').forEach(w => { ACENTO[norm(w)] = w; });
+  const words = s => norm(s).replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  const sigs = s => words(s).filter(w => !STOP[w]);
+  /* frase como o cliente digitou: a loja tira "de", "as", "do"... antes de buscar */
+  function frase(q) {
+    const igual = o => o && sigs(o).join(' ') === sigs(q).join(' ');
+    let o = '';
+    try { o = sessionStorage.getItem('szo_q') || ''; } catch (e) {}
+    if (!igual(o)) { try { const u = new URL(document.referrer); o = u.origin === location.origin && /^\/search/.test(u.pathname) && /[?&]szo=1/.test(location.search) ? u.searchParams.get('q') || '' : ''; } catch (e) { o = ''; } }
+    return (igual(o) ? o : q).replace(/\s+/g, ' ').trim().replace(/^(placas?|plaquinhas?|adesivos?)\s+((de|para|com)\s+)?(sinaliza[cç][aã]o\s+((de|para|com)\s+)?)?/i, '');
+  }
+  /* corrige palavra por palavra; o que não conhece fica como foi digitado */
+  function arruma(t) {
+    let mudou = false;
+    const out = t.split(' ').map(w => {
+      const n = norm(w); if (!/^[a-z]+$/.test(n)) return w;
+      let c = w;
+      if (n.length >= 6 && !known(n) && !ACENTO[n]) { const f = fixWord(n); if (f && f !== n && f[0] === n[0]) { c = f; mudou = true; } }
+      const k = norm(c); return k === c.toLowerCase() && ACENTO[k] ? ACENTO[k] : c;
+    }).join(' ');
+    return { texto: out, mudou };
+  }
+  const stem = w => w.replace(/(oes|aes|ais)$/, 'a').replace(/s$/, '').replace(/[aeo]$/, '');
+  function bate(a, b) {
+    if (a === b) return true; if (/\d/.test(a + b) || a.length < 4 || b.length < 4) return false;
+    if (stem(a) === stem(b)) return true;
+    let i = 0; while (i < a.length && a[i] === b[i]) i++;
+    return i >= 6 && i >= Math.min(a.length, b.length) * .75;
+  }
+  /* existe placa pronta com todas as palavras importantes no nome? */
+  function temPronta(nomes, t) {
+    const S = sigs(t), F = S.filter(w => !FRACAS[w]), alvo = F.length ? F : S;
+    return nomes.some(n => { const W = words(n); return alvo.every(a => W.some(w => bate(a, w))); });
+  }
+  const serve = t => t.length <= 60 && sigs(t).length >= 2 && /[a-z]{3}/.test(norm(t)) && !/https?:|www\.|@/i.test(t);
+  function variacoes(t) {
+    t = t.toLocaleUpperCase('pt-BR');
+    const mk = (cor, tarja, texto) => ({ cor, tarja, texto: texto || t });
+    let m = t.match(/^(CUIDADO|ATENÇÃO|AVISO|PERIGO)[\s:,!-]+(.+)$/);
+    if (m) return ['amarelo', 'vermelho', 'preto', 'azul'].map(c => mk(c, m[1], m[2]));
+    m = t.match(/^(PROIBID[OA])\s+(?!(?:A|O|AS|OS)\s)(.+)$/);
+    if (m || /^(NÃO|PROIBID)/.test(t)) return [mk('vermelho', 'ATENÇÃO'), m ? mk('preto', m[1], m[2]) : mk('preto', 'ATENÇÃO'), mk('amarelo', 'ATENÇÃO'), mk('azul', 'AVISO')];
+    return [mk('azul', 'INFORMAÇÃO'), mk('verde', 'INFORMAÇÃO'), mk('preto', 'AVISO'), mk('vermelho', 'ATENÇÃO')];
+  }
+  const link = p => { const m = MODELO[p.cor]; return TARJA_CONTEUDO + '?tarja=' + encodeURIComponent(p.tarja) + '&texto=' + encodeURIComponent(p.texto) + `&fundo=branco&borda=${m[1]}&ctarja=${m[2]}&ttexto=${m[3]}&fonte=preto&origem=busca&classico=1`; };
+  function blocoCores(q, a) {
+    const el = document.createElement('section'); el.className = 'szb szb-mk';
+    const ps = variacoes(a.texto);
+    el.innerHTML = `<h2 class="szb-h2">A gente faz a placa "${esc(a.texto.toLocaleUpperCase('pt-BR'))}" para você</h2>
+      <p class="szb-sub">Escolha uma cor. O texto já vai preenchido, e você aprova a arte antes da produção.</p>
+      <div class="szb-ops">${ps.map(p => `<a class="szb-op" rel="nofollow" href="${esc(link(p))}" data-cor="${p.cor}"><span class="szb-pl"></span><span class="szb-bd"><span class="szb-on">Placa personalizada ${MODELO[p.cor][0]}</span><span class="szb-de">&nbsp;</span><span class="szb-por">&nbsp;</span><span class="szb-ir">PERSONALIZAR</span></span></a>`).join('')}</div>`;
+    const draw = () => { Array.prototype.forEach.call(el.querySelectorAll('.szb-pl'), (x, i) => { x.innerHTML = plateSVG(ps[i]); }); };
+    draw(); if (document.fonts && document.fonts.load) document.fonts.load("400 20px 'Bebas Neue'").then(draw, draw); setTimeout(draw, 1500);
+    getHTML(TARJA_CONTEUDO).then(html => { const pe = new DOMParser().parseFromString(html, 'text/html').querySelector('.js-price-display');
+      const pr = pe && pe.textContent.trim(), v = pr && parseFloat(pr.replace(/[^\d,]/g, '').replace(',', '.')); if (!v) return;
+      const px = 'R$' + (Math.round(Math.round(v * 100) * PIX) / 100).toFixed(2).replace('.', ',');
+      Array.prototype.forEach.call(el.querySelectorAll('.szb-op'), o => { o.querySelector('.szb-de').innerHTML = `<s>${esc(pr)}</s>`; o.querySelector('.szb-por').innerHTML = `<b>${px}</b> no Pix`; }); }).catch(() => {});
+    const inf = { busca_termo: q, busca_corrigido: a.mudou ? a.texto : '' };
+    el.addEventListener('click', e => { const o = e.target.closest('.szb-op'); if (o) dl({ event: 'busca_placa_cores_clique', busca_tipo: 'cor', busca_destino: o.getAttribute('data-cor'), ...inf }); });
+    return el;
+  }
+  const estilo = () => {
+    if (!document.getElementById('szb-css')) { const st = document.createElement('style'); st.id = 'szb-css'; st.textContent = CSS; document.head.appendChild(st); }
+    if (!document.querySelector('link[href*="Bebas+Neue"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap'; document.head.appendChild(l); }
+  };
+  const nomesDe = d => Array.prototype.map.call(d.querySelectorAll('.js-item-product .js-item-name, .js-item-product .item-name'), e => e.textContent.trim());
+
+  /* busca com resultados: bloco acima da lista */
+  function comResultados() {
+    const grid = document.querySelector('.category-body .js-product-table'), P = new URLSearchParams(location.search);
+    const q = (P.get('q') || '').trim().slice(0, 80);
+    if (!grid || !q || +(P.get('page') || 1) > 1 || document.querySelector('.szb-mk')) return;
+    const a = arruma(frase(q));
+    if (!serve(a.texto) || temPronta(nomesDe(document), a.texto)) return;
+    const poe = el => { estilo(); grid.parentNode.insertBefore(el, grid); };
+    const mostra = () => {
+      poe(blocoCores(q, a));
+      const t = document.createElement('p'); t.className = 'szb-par'; t.textContent = 'Placas prontas parecidas'; poe(t);
+      dl({ event: 'busca_placa_cores', busca_termo: q, busca_corrigido: a.mudou ? a.texto : '', busca_tipo: 'parecidos' });
+    };
+    if (!a.mudou) return mostra();
+    /* com erro de digitação, a placa pronta pode existir na escrita certa */
+    const certo = sigs(a.texto).join(' ');
+    getHTML('/search/?q=' + encodeURIComponent(certo)).then(h => {
+      if (!temPronta(nomesDe(new DOMParser().parseFromString(h, 'text/html')), a.texto)) return mostra();
+      const c = document.createElement('div'); c.className = 'szb szb-corr szb-cq';
+      c.innerHTML = `<span class="szb-ci">${LUPA}</span><div><p class="szb-ct">Você quis dizer <a href="/search/?q=${encodeURIComponent(certo)}">${esc(a.texto)}</a>?</p><p>Temos placa pronta com esse texto.</p></div>`;
+      c.querySelector('a').addEventListener('click', () => dl({ event: 'busca_vazia_clique', busca_termo: q, busca_corrigido: a.texto, busca_destino: 'quis_dizer' }));
+      poe(c);
+    }).catch(mostra);
   }
 
   /* ---------- montagem ---------- */
@@ -134,11 +232,11 @@
 
   function run() {
     const h5 = Array.prototype.find.call(document.querySelectorAll('h5'), e => /Escreva de outro jeito/i.test(e.textContent));
-    if (!h5 || document.querySelector('.szb')) return;
+    if (document.querySelector('.szb')) return;
+    if (!h5) return comResultados();
     const q = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 80);
     document.documentElement.classList.add('szb-on');
-    if (!document.getElementById('szb-css')) { const st = document.createElement('style'); st.id = 'szb-css'; st.textContent = CSS; document.head.appendChild(st); }
-    if (!document.querySelector('link[href*="Bebas+Neue"]')) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = 'https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap'; document.head.appendChild(l); }
+    estilo();
 
     const root = document.createElement('div'); root.className = 'szb';
     const fix = q ? correct(q) : null;
@@ -164,27 +262,10 @@
     root.addEventListener('click', e => { const a = e.target.closest('[data-szb]'); if (a) dl({ event: 'busca_vazia_clique', busca_termo: q, busca_destino: a.getAttribute('data-szb') }); });
 
     const sobMedida = () => {
-      const show = q && /[a-zà-ú]{3}/i.test(q);
+      const t = arruma(frase(q)), show = q && /[a-zà-ú]{3}/i.test(q) && t.texto.length <= 100;
       if (show) {
-        res.innerHTML = `<p class="szb-sub szb-lead">Ainda não temos essa placa pronta, mas a gente faz do seu jeito. Veja como ficaria:</p>
-        <section class="szb-sm"><div class="szb-vw"><span class="szb-tag">PERSONALIZÁVEL - SINALIZO.COM</span><svg viewBox="0 0 230 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia da placa"></svg></div>
-          <div class="szb-tx"><h2 class="szb-h2">Placa com Tarja e Conteúdo</h2>
-            <p class="szb-preco" hidden></p>
-            <label>Tarja<input class="szb-in" id="szb-tarja" maxlength="30" value="ATENÇÃO" autocomplete="off"></label>
-            <label>Conteúdo<textarea class="szb-in" id="szb-txt" rows="2" maxlength="120">${esc(q.toLocaleUpperCase('pt-BR'))}</textarea></label>
-            <div class="szb-aviso"><b>Arte para aprovação em até 2 dias úteis</b>Esta é uma prévia ilustrativa. Nossa equipe revisa o layout com o seu texto e envia para você conferir. A produção só começa depois do seu OK.</div>
-            <a class="szb-cta" data-szb="sob_medida" href="${TARJA_CONTEUDO}">Personalizar esta placa</a>
-            <a class="szb-cta2" data-szb="personalizaveis" href="/placas-personalizadas/">Ver todos os modelos personalizáveis</a></div></section>`;
-        const svg = res.querySelector('svg'), inT = res.querySelector('#szb-tarja'), inX = res.querySelector('#szb-txt'), cta = res.querySelector('.szb-cta');
-        const upd = () => { const t = inX.value.trim(), b = inT.value.trim() || 'ATENÇÃO'; drawPlate(svg, t, b);
-          cta.href = TARJA_CONTEUDO + '?tarja=' + encodeURIComponent(b.toLocaleUpperCase('pt-BR')) + '&texto=' + encodeURIComponent(t.toLocaleUpperCase('pt-BR'));
-          try { sessionStorage.setItem('szb_texto', JSON.stringify({ texto: t.toLocaleUpperCase('pt-BR'), tarja: b.toLocaleUpperCase('pt-BR') })); } catch (e) {} };
-        inX.addEventListener('input', upd); inT.addEventListener('input', upd);
-        upd(); if (document.fonts && document.fonts.load) document.fonts.load("400 20px 'Bebas Neue'").then(upd, upd);
-        setTimeout(upd, 1500);
-        getHTML(TARJA_CONTEUDO).then(html => { const d = new DOMParser().parseFromString(html, 'text/html'), pe = d.querySelector('.js-price-display');
-          const pr = pe && pe.textContent.trim(), v = pr && parseFloat(pr.replace(/[^\d,]/g, '').replace(',', '.')); if (!v) return;
-          const el = res.querySelector('.szb-preco'); el.innerHTML = `A partir de <b>${esc(pr)}</b> · <span>R$${(Math.round(Math.round(v * 100) * PIX) / 100).toFixed(2).replace('.', ',')} no Pix</span> (18x23 cm)`; el.hidden = false; }).catch(() => {});
+        res.innerHTML = '<p class="szb-sub szb-lead">Ainda não temos essa placa pronta, mas a gente faz. Veja como ficaria:</p>';
+        res.appendChild(blocoCores(q, t));
       }
       dl({ event: 'busca_sem_resultado', busca_termo: q, busca_corrigido: '', busca_tipo: show ? 'sob_medida' : 'vazia' });
     };
@@ -197,6 +278,8 @@
         top.innerHTML = `<div class="szb-corr"><span class="szb-ci">${LUPA}</span><div><p class="szb-ct">Mostrando resultados para <a href="/search/?q=${encodeURIComponent(fix)}" data-szb="corrigido_titulo">${fh}</a></p><p>Não encontramos nada para <span class="szb-q">${qh}</span>, então buscamos o termo mais parecido.</p></div></div>`;
         res.innerHTML = `<section class="szb-sec"><div class="szb-grid">${cs.map(c => card(c, 'produto_corrigido')).join('')}</div>
           <div class="szb-mais"><a href="/search/?q=${encodeURIComponent(fix)}" data-szb="corrigido_todos">Ver todos os resultados para "${fh}"</a></div></section>`;
+        const t = arruma(frase(q));
+        if (serve(t.texto) && !temPronta(nomesDe(new DOMParser().parseFromString(html, 'text/html')), t.texto)) { res.insertBefore(blocoCores(q, t), res.firstChild); dl({ event: 'busca_placa_cores', busca_termo: q, busca_corrigido: fix, busca_tipo: 'correcao' }); }
         dl({ event: 'busca_sem_resultado', busca_termo: q, busca_corrigido: fix, busca_tipo: 'correcao' });
       }).catch(() => sobMedida());
     } else sobMedida();

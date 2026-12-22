@@ -17,3 +17,12 @@ Eventos no `dataLayer`: `busca_sem_resultado` {busca_termo, busca_corrigido, bus
 Testes de correção (17/12/2026): garajem→garagem, picina→piscina, estacionamneto→estacionamento,
 proibdo estacionr→proibido estacionar, lixera→lixeira, extintr→extintor; achados e perdidos, banner,
 desfibrilador → sob medida.
+
+## Placa em 4 cores (22/12/2026)
+
+- Roda também na busca **com** resultados (o carregador precisa baixar o arquivo em toda `/search/`). Se nenhum produto da página tem
+  todas as palavras importantes, mostra a frase em 4 placas acima da lista ("Placas prontas parecidas" vem depois).
+- Não aparece com 1 palavra só, da 2ª página em diante, acima de 60 letras ou quando há placa pronta com o texto.
+- Clique: `/produtos/tarja-e-conteudo/?tarja=&texto=&fundo=&borda=&ctarja=&ttexto=&fonte=&origem=busca&classico=1` (`classico=1` pula o estúdio no celular).
+- A loja tira "de", "as", "do"... antes de buscar; a frase original vem de `sessionStorage.szo_q` (gravada pelo carregador) ou do referrer quando há `szo=1`.
+- GA4: `busca_placa_cores` {tipo: parecidos|correcao} e `clique_placa_cores` {destino: cor}.
