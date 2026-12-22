@@ -42,3 +42,7 @@ Ao trocar o commit de um arquivo, edite só a URL e o integrity no carregador e 
 - **Palavras genéricas fora:** "placa", "de", "sinalização", "adesivo" etc. batem com o catálogo inteiro. A tag "GitHub - carregador de scripts" tira essas palavras quando o formulário de busca é enviado. Se alguém chega por um link com elas, o busca-sugestoes-tema.js redireciona uma vez para a busca limpa (`&szo=1` evita repetir). Assim "placa xyzqw" vira "xyzqw" e cai na página de "fazemos sob medida".
 - **Resultados separados:** quando a busca tem 2 ou mais palavras, os produtos que têm todas as palavras importantes no nome vêm primeiro. Depois vêm "Também relacionados" (parte das palavras) e "Outros resultados" (nenhuma). Nada é escondido. Palavras fracas (aviso, cuidado, proibido, atenção...) não contam como relação. Evento GA4: `busca_reordenada`.
 - **Pesquisas sugeridas:** usam só as palavras importantes e escolhem o tema pela palavra-chave mais longa (assim "portaria" não cai em "porta"). Palavras-chave curtas precisam ser a palavra inteira. Até 4 sugestões saem dos nomes dos próprios resultados (ex.: "elevador quebrado" → Elevador desligado, Elevador parado). Sem tema, o título vira "Buscas populares".
+
+## Carregador de scripts
+
+`carregador-scripts.html` é a cópia do que está na tag "GitHub - carregador de scripts" (GTM versão 116, 22/12/2026). Ao mudar a tag, atualize aqui também.
