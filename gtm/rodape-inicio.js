@@ -4,10 +4,8 @@
   if (window.__szRodape) return; window.__szRodape = 1;
   if (/^\/(checkout|cart|carrinho)/.test(location.pathname)) return;
   var d = document;
-  /* só estas ficam sempre à vista, nesta ordem; as outras aparecem na página /categorias/ */
-  var ORDEM = ['placas-para-condominios', 'placas-personalizadas', 'estacionamento', 'transito', 'cracha-veicular',
-    'avisos-diversos', 'lixo', 'higiene', 'banheiro', 'eletricidade',
-    'academia', 'placas-de-rua', 'placas-para-comercio', 'industria', 'meio-ambiente', 'acessorios'];
+  /* só estas ficam sempre à vista, nesta ordem; as outras estão na página /categorias/. Lista fixa: não depende do menu. */
+  var ORDEM = [['placas-para-condominios', 'Condomínios'], ['placas-personalizadas', 'Placas Personalizadas'], ['estacionamento', 'Estacionamento'], ['transito', 'Trânsito'], ['cracha-veicular', 'Crachá Veicular'], ['avisos-diversos', 'Avisos Diversos'], ['lixo', 'Lixo'], ['higiene', 'Higiene'], ['banheiro', 'Banheiro'], ['eletricidade', 'Eletricidade'], ['academia', 'Academia'], ['placas-de-rua', 'Placas de Rua'], ['placas-para-comercio', 'Comércio'], ['industria', 'Indústria'], ['meio-ambiente', 'Meio Ambiente'], ['acessorios', 'Acessórios']];
   /* Institucional: [endereço, nome]. "Início" sai (já há "Página inicial"); link novo do menu entra no fim. */
   var INST = [['contato', 'Contato'], ['sobre', 'Quem Somos'], ['envios-e-retiradas', 'Envios e retiradas'], ['trocas-e-devolucoes', 'Trocas e Devoluções'],
     ['rastreamento', 'Rastreamento'], ['garantias', 'Garantias'], ['frete-gratis', 'Frete Grátis'], ['formas-de-pagamento', 'Boleto para CNPJ']];
@@ -19,7 +17,7 @@
     '@media(max-width:767px){' +
     '.szrd-casa{display:flex;align-items:center;gap:10px;min-height:52px;margin:0 0 4px;color:#fff!important;font-size:15px;font-weight:700;text-decoration:none!important;border-bottom:1px solid #4d4d4d}' +
     '.szrd-casa svg{width:22px;height:22px;flex:none}' +
-    '.szrd .sz-acc-t{cursor:default}.szrd .sz-acc-t:after,.szrd .sz-acc-t:before{display:none!important}' +
+    '.szrd .sz-acc-t{cursor:default;padding-right:0!important}.szrd .sz-acc-t:after,.szrd .sz-acc-t:before{display:none!important}' +
     '.szrd-g{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}' +
     '.szrd-g a{display:flex;align-items:center;min-height:44px;color:#fff!important;font-size:14px;line-height:1.25;text-decoration:none!important}' +
     '.szrd-tit{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:-14px 0;color:#fff!important;text-decoration:none!important}' +
@@ -36,23 +34,6 @@
   function chave(h) { try { return new URL(h, location.href).pathname.replace(/^\/|\/$/g, ''); } catch (e) { return ''; } }
   function seguro(f) { try { f(); } catch (e) { if (window.console) console.error('[rodape-inicio]', e); } }
 
-  /* categorias lidas do menu do computador: mudou lá, muda aqui */
-  function categorias() {
-    var nav = d.querySelector('.js-nav-desktop-list'), itens = [], vistos = {}, out = [];
-    if (!nav) return out;
-    lista(nav).forEach(function (li) {
-      if (!li.classList.contains('nav-main-item')) return;
-      var a = li.querySelector('a'); if (!a) return;
-      if (/^\+?\s*Categorias$/.test(txt(a))) itens = itens.concat(lista(li.querySelector('.list-subitems'))); else itens.push(li);
-    });
-    itens.forEach(function (li) {
-      var a = li.querySelector('a'), h = a && a.getAttribute('href'), k = h && chave(h);
-      if (!k || vistos[k]) return; vistos[k] = 1;
-      out.push({ k: k, h: h, n: txt(a) });
-    });
-    return out;
-  }
-
   function grade(links) {
     var g = el('div', 'szrd-g');
     links.forEach(function (x) { var a = el('a', '', x[0]); a.href = x[1]; g.appendChild(a); });
@@ -64,11 +45,8 @@
     c.classList.add('sz-acc', 'open', 'szrd'); t.classList.add('sz-acc-t'); some(u); c.insertBefore(grade(links), u);
   }
 
-  function abertas(c, t, u, cats) {
-    var por = {}, sel = [];
-    cats.forEach(function (x) { por[x.k] = x; });
-    ORDEM.forEach(function (k) { if (por[k]) sel.push([por[k].n, por[k].h]); });
-    aberto(c, t, u, sel);
+  function abertas(c, t, u) {
+    aberto(c, t, u, ORDEM.map(function (x) { return [x[1], '/' + x[0] + '/']; }));
     var a = el('a', 'szrd-tit'); a.href = '/categorias/'; a.appendChild(el('span', '', txt(t))); a.appendChild(el('em', '', 'Ver todas \u203a'));
     t.textContent = ''; t.appendChild(a);
     if (location.pathname !== '/') {
@@ -112,8 +90,8 @@
     var f = d.querySelector('footer'); if (!f || f.querySelector('.sz-acc')) return;
     [].slice.call(f.querySelectorAll('ul.list')).forEach(function (u) {
       var c = u.parentElement, t = u.previousElementSibling; if (!t) return;
-      var n = txt(t).toLowerCase(), cats = n === 'categorias' ? categorias() : [];
-      if (cats.length) abertas(c, t, u, cats);
+      var n = txt(t).toLowerCase();
+      if (n === 'categorias') abertas(c, t, u);
       else if (n === 'institucional') institucional(c, t, u);
       else if (n === 'fale conosco') contato(c, t, u, f);
       else sanfona(c, t);
