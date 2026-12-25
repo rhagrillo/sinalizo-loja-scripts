@@ -1,0 +1,56 @@
+@media (max-width:767px){
+/* 1. trilha solta: rola junto com a página */
+.js-product-detail .sz-bc{position:static!important;top:auto!important}
+/* 2. WhatsApp: na placa comum vira botão abaixo do frete */
+html.szaj-wa .szwa{display:none!important}
+.szaj-zap{display:flex;align-items:center;justify-content:center;gap:12px;min-height:56px;box-sizing:border-box;margin:16px 0 24px;border:2px solid #0b7a43;border-radius:8px;background:#fff;color:#0b7a43!important;font-size:15px;font-weight:700;text-decoration:none!important}
+.szaj-zap svg{width:24px;height:24px;fill:#0b7a43;flex:none}
+/* 3. faixa de temas */
+.szaj-temas{display:flex;gap:8px;overflow-x:auto;margin:0;padding:8px 15px 12px;list-style:none;background:#fff;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.szaj-temas::-webkit-scrollbar{display:none}
+.szaj-temas li{flex:none;margin:0;padding:0}
+.szaj-temas a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid #8a8a8a;border-radius:22px;background:#fff;color:#1a1a1a!important;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none!important}
+.szaj-temas a[aria-current]{background:#ffc61a;border-color:#1a1a1a}
+/* 5. descontos e resumo do pedido */
+.szaj-buy{margin:0 0 16px;color:#1a1a1a}
+.szaj-faixas{display:flex;gap:8px;margin:0 0 16px}
+.szaj-faixas button{flex:1 1 0;min-width:0;min-height:60px;padding:8px 4px;border:2px solid #8a8a8a;border-radius:8px;background:#fff;color:#1a1a1a;font-family:inherit;font-size:13px;line-height:18px}
+.szaj-faixas b{display:block;font-size:16px;line-height:20px}
+.szaj-faixas button[aria-pressed=true]{border-color:#e0a800;background:#fff6d6}
+.szaj-res{padding:16px;border-radius:8px;background:#f3f3f3;font-size:14px;line-height:20px}
+.szaj-res>div{display:flex;justify-content:space-between;gap:12px;margin-top:8px}
+.szaj-res .t{font-size:16px;font-weight:700}
+.szaj-res .p{font-size:18px;line-height:24px;font-weight:700;color:#0b7a43}
+.szaj-res .d{display:block;margin-top:8px;color:#8a5200;font-weight:700}
+html.szaj-resumo .js-product-detail .js-product-promo-container{display:none!important}
+/* 6. áreas de toque */
+.js-item-product .szaj-cta{display:flex!important;align-items:center;justify-content:center;min-height:44px!important;box-sizing:border-box;border-radius:8px!important;background:#0b7a43!important;border-color:#0b7a43!important;color:#fff!important;font-size:14px!important}
+#product_form .js-addtocart{background:#0b7a43!important;border-color:#0b7a43!important;color:#fff!important}
+.sz-fb{padding-top:2px!important;padding-bottom:2px!important}
+.sz-fb select{height:40px!important;font-size:14px!important}
+.sz-fp select{height:44px!important;font-size:16px!important}
+/* 7. opções legíveis e seleção sempre amarela */
+#product_form .js-product-variants-group .btn-variant:not(.lumen-indisponivel):not(.btn-variant-no-stock){border-color:#8a8a8a!important;color:#1a1a1a!important}
+#product_form .js-product-variants-group .btn-variant:not(.lumen-indisponivel):not(.btn-variant-no-stock) *{color:#1a1a1a!important}
+#product_form .js-product-variants-group .btn-variant.selected.selected.selected{border-color:#e0a800!important;background:#fff6d6!important}
+/* 8. nome do card sem "Placa Sinalização" (o texto continua na página) */
+.szaj-pre{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* 9. banner de frete da home pela metade da altura */
+.sz-frete{padding:10px 14px 16px!important;align-items:flex-start!important}
+.sz-frete-c1,.sz-frete-c2{width:28px!important;height:28px!important}
+.sz-frete-ico{flex:0 0 40px!important;height:40px!important;margin:14px 12px 0 0!important}
+.sz-frete-txt{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px}
+.sz-frete-tit{font-size:18px!important;line-height:28px!important;white-space:nowrap}
+.sz-frete-pill{margin:0!important;padding:2px 10px!important;font-size:13px!important;line-height:22px!important;white-space:nowrap}
+.sz-frete-pill b{font-size:16px!important}
+.sz-frete-uf{flex:0 0 100%;min-height:40px;margin-top:4px!important}
+.sz-frete-uf:has(select){font-size:0!important;gap:0!important}
+.sz-frete-uf select{min-height:40px!important;font-size:15px!important}
+.sz-frete-obs{flex:0 0 calc(100% + 52px);margin:2px 0 0 -52px!important;font-size:12px!important;line-height:16px;color:#555!important}
+@media (max-width:409px){.sz-frete-ico{margin-right:8px!important}.sz-frete-txt{column-gap:6px}.sz-frete-tit{font-size:16px!important}.sz-frete-pill{padding:2px 8px!important;font-size:12px!important}.sz-frete-pill b{font-size:15px!important}.sz-frete-obs{flex-basis:calc(100% + 48px);margin-left:-48px!important}}
+@media (max-width:379px){.sz-frete-tit{font-size:15px!important}.sz-frete-pill{padding:2px 7px!important}.sz-frete-pill b{font-size:14px!important}}
+/* 10. na home, a faixa amarela só entra quando o banner sai da tela */
+html.szaj-faixa .sz-fb{position:fixed!important;top:0!important;left:0;right:0;transition:transform .2s;z-index:2000}
+html.szaj-faixa:not(.szaj-faixa-on) .sz-fb{transform:translateY(-100%);visibility:hidden}
+}
+@media (prefers-reduced-motion:reduce){html.szaj-faixa .sz-fb{transition:none!important}}

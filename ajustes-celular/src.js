@@ -1,0 +1,196 @@
+/* Ajustes da loja no celular (até 767 px). Ver README.md desta pasta. */
+(function () {
+  if (window.__szAjustes) return; window.__szAjustes = 1;
+  if (!window.matchMedia('(max-width:767px)').matches) return;
+  if (/^\/(checkout|cart|carrinho)/.test(location.pathname)) return;
+
+  const d = document, html = d.documentElement;
+  const css = d.createElement('style'); css.setAttribute('data-sz', 'ajustes-celular'); css.textContent = '__CSS__'; d.head.appendChild(css);
+  const env = (n, p) => { try { if (window.gtag) window.gtag('event', n, p); } catch (e) {} };
+  const num = t => parseFloat(String(t || '').replace(/[^\d,]/g, '').replace(',', '.')) || 0;
+  const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  const el = (tag, cls, txt) => { const e = d.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+  const seguro = f => { try { f(); } catch (e) { if (window.console) console.error('[ajustes-celular]', e); } };
+
+  /* ---------- faixa de temas (mesma origem do painel lateral: o menu do computador) ---------- */
+  function temas() {
+    const sec = d.querySelector('section.page-header');
+    if (!sec || !/template-category/.test(d.body.className) || d.querySelector('.szaj-temas')) return;
+    const cam = h => { try { return new URL(h, location.href).pathname; } catch (e) { return ''; } };
+    const own = li => li && li.querySelector(':scope > a, :scope > .nav-item-container > a');
+    const subUl = li => li && li.querySelector(':scope > ul, :scope > div > ul');
+    const path = location.pathname, cands = [];
+    d.querySelectorAll('.nav-desktop a').forEach(a => {
+      if (cam(a.getAttribute('href')) !== path) return;
+      const l = a.closest('li'); if (own(l) === a) cands.push(l);
+    });
+    const li = cands.filter(l => {
+      const u = subUl(l), f = u && u.querySelector('a[href]'), p = f && cam(f.getAttribute('href'));
+      return p && p !== path && p.indexOf(path) === 0;
+    })[0] || cands.filter(l => !subUl(l))[0];
+    if (!li) return;
+    const sub = subUl(li), ul = sub || li.parentElement;
+    let todos = path;
+    if (!sub) {
+      const pai = own(ul.closest('li')), h = pai && pai.getAttribute('href');
+      if (!h || h === '#') return; /* categoria principal sem temas */
+      todos = h;
+    }
+    const itens = [];
+    ul.querySelectorAll(':scope > li').forEach(x => {
+      const a = own(x); if (!a) return;
+      const n = a.textContent.trim(), h = a.getAttribute('href');
+      if (n && h && h !== '#' && cam(h) !== cam(todos) && !/^ver (tudo|todos)/i.test(n)) itens.push({ n, h });
+    });
+    if (itens.length < 2) return;
+    itens.unshift({ n: 'Todos', h: todos });
+    const nav = el('ul', 'szaj-temas'); nav.setAttribute('aria-label', 'Temas');
+    itens.forEach(x => {
+      const l = el('li'), a = el('a', '', x.n); a.href = x.h;
+      if (cam(x.h) === path) a.setAttribute('aria-current', 'page');
+      l.appendChild(a); nav.appendChild(l);
+    });
+    sec.parentNode.insertBefore(nav, sec.nextSibling);
+    const on = nav.querySelector('[aria-current]');
+    if (on) nav.scrollLeft = Math.max(0, on.parentNode.offsetLeft - nav.offsetLeft - 15);
+    nav.addEventListener('click', e => { const a = e.target.closest('a'); if (a) env('clique_tema_celular', { tema_nome: a.textContent }); });
+  }
+
+  /* ---------- cards ---------- */
+  const PRE = /^(\s*placas?\s+(?:de\s+)?sinaliza[çc][ãa]o\b\s*(?:[-–—:]\s*)?)(\S[\s\S]*)$/i;
+  function cards() {
+    const busca = /^\/search/.test(location.pathname); /* a busca lê e reordena pelos nomes: não mexer */
+    d.querySelectorAll('.js-item-product:not([data-szaj])').forEach(c => {
+      const nome = c.querySelector('.js-item-name, .item-name');
+      const cta = c.querySelector('[title^="Compra rápida de"], [aria-label^="Compra rápida de"], .js-addtocart, input[type=submit]');
+      if (!nome && !cta) return;
+      c.setAttribute('data-szaj', '1');
+      if (cta) cta.classList.add('szaj-cta');
+      if (busca || !nome) return;
+      const t = [].filter.call(nome.childNodes, n => n.nodeType === 3 && n.nodeValue.trim())[0];
+      const m = t && t.nodeValue.match(PRE); if (!m) return;
+      t.parentNode.insertBefore(el('span', 'szaj-pre', m[1]), t);
+      t.nodeValue = m[2].charAt(0).toUpperCase() + m[2].slice(1);
+    });
+  }
+
+  /* ---------- produto (placas comuns) ---------- */
+  function produto() {
+    const form = d.querySelector('#product_form'), det = d.querySelector('.js-product-detail');
+    if (!form || !det) return;
+    const personalizada = () => {
+      if (form.querySelector('textarea[name^="properties["], .sz-cp')) return true;
+      return ['.breadcrumbs', '.js-product-name'].some(s => { const e = det.querySelector(s); return e && /personaliz/i.test(e.textContent); });
+    };
+    if (personalizada()) return;
+    const filho = e => { while (e && e.parentElement !== form) e = e.parentElement; return e; };
+    const linha = filho(form.querySelector('.js-addtocart')), qtd = form.querySelector('.js-quantity-input');
+    if (!linha) return;
+
+    /* WhatsApp abaixo do frete */
+    const frete = filho(form.querySelector('#product-shipping-container, .product-shipping-calculator'));
+    const flut = () => d.querySelector('.szwa');
+    const zap = el('a', 'szaj-zap'); zap.href = 'https://wa.me/5511916846036'; zap.target = '_blank'; zap.rel = 'noopener';
+    zap.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.200-1.400A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.200-1.200l-.3-.2-3 .8.8-2.900-.2-.3A8 8 0 1 1 12 20z"/></svg><span>Dúvidas? Fale no WhatsApp</span>';
+    if (flut()) zap.href = flut().href;
+    const alvo = frete || linha; alvo.parentNode.insertBefore(zap, alvo.nextSibling);
+    html.classList.add('szaj-wa');
+
+    /* descontos lidos da própria tabela "Compre mais, pague menos" */
+    const niveis = () => {
+      const r = [];
+      det.querySelectorAll('.js-product-promo-container tr').forEach(tr => {
+        const p = tr.textContent.match(/(\d+)\s*%\s*OFF/i), q = tr.textContent.match(/Comprando\s+(\d+)\s+unidades?\s+ou\s+mais/i);
+        if (p && q) r.push({ pct: +p[1], q: +q[1] });
+      });
+      return r.sort((a, b) => a.q - b.q);
+    };
+    const caixa = el('div', 'szaj-buy'), fx = el('div', 'szaj-faixas'), res = el('div', 'szaj-res');
+    res.setAttribute('aria-live', 'polite'); caixa.appendChild(fx); caixa.appendChild(res);
+    form.insertBefore(caixa, linha);
+    const mudarQtd = n => {
+      if (!qtd) return; qtd.value = n;
+      ['input', 'change'].forEach(t => qtd.dispatchEvent(new Event(t, { bubbles: true })));
+      desenhar();
+    };
+    let ultimo = '';
+    function desenhar() {
+      const unit = num((d.querySelector('#price_display') || {}).textContent);
+      const ns = niveis(), q = Math.max(1, parseInt(qtd && qtd.value, 10) || 1);
+      const pixEl = det.querySelector('.js-payment-discount-price-product'), pixU = pixEl ? num(pixEl.textContent) : 0;
+      const pix = pixU && pixU < unit ? Math.round((1 - pixU / unit) * 100) : 0;
+      const sel = [].map.call(form.querySelectorAll('.btn-variant.selected'), b => {
+        const o = b.getAttribute('data-option'); if (o) return o;
+        const c = b.cloneNode(true); c.querySelectorAll('.lumen-preco').forEach(x => x.remove());
+        return c.textContent.replace(/R\$.*/, '').trim();
+      }).filter(Boolean);
+      const chave = JSON.stringify([unit, q, pix, sel, ns]); if (chave === ultimo) return; ultimo = chave;
+      caixa.style.display = unit ? '' : 'none';
+      html.classList.toggle('szaj-resumo', !!(unit && ns.length)); /* sem preço, a tabela original volta */
+      if (!unit) return;
+      const atual = ns.filter(n => q >= n.q).pop(), prox = ns.filter(n => q < n.q)[0], pct = atual ? atual.pct : 0;
+      fx.style.display = ns.length ? '' : 'none'; fx.textContent = '';
+      ns.forEach(n => {
+        const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(n === atual));
+        b.appendChild(el('b', '', n.pct + '% OFF')); b.appendChild(d.createTextNode(n.q + ' ou mais'));
+        b.addEventListener('click', e => { e.preventDefault(); mudarQtd(n.q); env('clique_desconto_quantidade', { quantidade: n.q }); });
+        fx.appendChild(b);
+      });
+      const sub = q * unit, tot = sub * (1 - pct / 100);
+      const l = (a, v, c) => { const x = el('div', c); x.appendChild(el('span', '', a)); x.appendChild(el('span', '', v)); res.appendChild(x); };
+      res.textContent = ''; res.appendChild(el('span', '', q + ' × ' + (sel.join(' · ') || 'placa')));
+      l('Subtotal', brl(sub)); if (pct) l('Desconto de ' + pct + '%', '− ' + brl(sub - tot));
+      l('Total', brl(tot), 't'); if (pix) l('No Pix (' + pix + '% OFF)', brl(tot * (1 - pix / 100)), 'p');
+      if (prox) res.appendChild(el('span', 'd', 'Leve ' + (prox.q - q) + ' a mais e ganhe ' + prox.pct + '% OFF'));
+    }
+    let ag = 0; const depois = () => { clearTimeout(ag); ag = setTimeout(() => seguro(desenhar), 120); };
+    ['click', 'input', 'change'].forEach(t => form.addEventListener(t, e => { if (!fx.contains(e.target)) depois(); }));
+    desenhar();
+    const mo = new MutationObserver(ms => {
+      if (personalizada()) { mo.disconnect(); caixa.remove(); zap.remove(); html.classList.remove('szaj-wa', 'szaj-resumo'); return; }
+      if (ms.some(m => !caixa.contains(m.target))) depois();
+    });
+    mo.observe(det, { childList: true, subtree: true, characterData: true });
+  }
+
+  /* ---------- home: banner menor e faixa amarela só depois dele ---------- */
+  function home() {
+    if (location.pathname !== '/') return;
+    let feito = false;
+    const ligar = () => {
+      const caixa = d.querySelector('[data-sz-frete]'); if (feito || !caixa || !caixa.querySelector('.sz-frete') || !window.IntersectionObserver) return;
+      feito = true; html.classList.add('szaj-faixa');
+      const textos = () => { /* o bloco se redesenha a cada troca de estado */
+        const br = caixa.querySelector('.sz-frete-tit br'); if (br) br.replaceWith(' ');
+        const t = caixa.querySelector('.sz-frete-trocar'); if (t && t.textContent !== 'trocar') t.textContent = 'trocar';
+      };
+      textos(); new MutationObserver(() => seguro(textos)).observe(caixa, { childList: true, subtree: true });
+      new IntersectionObserver(es => {
+        const e = es[es.length - 1];
+        html.classList.toggle('szaj-faixa-on', !e.isIntersecting && e.boundingClientRect.bottom <= 0);
+      }).observe(caixa);
+    };
+    ligar(); /* se o banner não existir, a faixa fica como hoje */
+    if (!feito) { const mo = new MutationObserver(() => { ligar(); if (feito) mo.disconnect(); }); mo.observe(d.body, { childList: true, subtree: true }); setTimeout(() => mo.disconnect(), 10000); }
+  }
+
+  /* ---------- busca: mede e corrige a lupa fora do centro ---------- */
+  function lupa() {
+    d.querySelectorAll('form[action*="/search"]').forEach(f => {
+      const i = f.querySelector('input[name=q]'), b = f.querySelector('button, [type=submit]'); if (!i || !b) return;
+      const ic = b.querySelector('svg') || b; b.style.transform = '';
+      const a = i.getBoundingClientRect(), c = ic.getBoundingClientRect(); if (!a.height || !c.height) return;
+      const dy = (a.top + a.height / 2) - (c.top + c.height / 2);
+      if (Math.abs(dy) > 1 && Math.abs(dy) < 24) b.style.transform = 'translateY(' + dy.toFixed(1) + 'px)';
+    });
+  }
+
+  function iniciar() {
+    seguro(home); seguro(lupa);
+    window.addEventListener('load', () => seguro(lupa)); window.addEventListener('resize', () => seguro(lupa));
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => seguro(lupa));
+    seguro(temas); seguro(produto); seguro(cards);
+    let ag = 0; new MutationObserver(() => { if (!ag) ag = setTimeout(() => { ag = 0; seguro(cards); }, 150); }).observe(d.body, { childList: true, subtree: true });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', iniciar); else iniciar();
+})();
