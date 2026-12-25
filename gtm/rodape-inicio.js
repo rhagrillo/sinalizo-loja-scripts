@@ -1,4 +1,5 @@
-/* Rodapé do celular (tudo aberto: categorias, institucional, pagamento) e "Início" no caminho do topo do produto.
+/* Rodapé do celular (tudo aberto: categorias, institucional, pagamento), "Início" no caminho do topo do produto e
+   "Categorias" uma vez só no menu e no rodapé do computador.
    Substitui, desde 25/12/2026, o código da tag 8 do GTM. Não editar o GTM: editar aqui. */
 (function () {
   if (window.__szRodape) return; window.__szRodape = 1;
@@ -117,6 +118,20 @@
     if (bc.offsetHeight > antes + 4 || cx.scrollWidth > cx.clientWidth + 1) { a.innerHTML = CASA; a.classList.add('szrd-casa-ico'); a.setAttribute('aria-label', 'Página inicial'); } /* não coube: vira casinha */
   }
 
-  function run() { var s = el('style'); s.setAttribute('data-sz', 'rodape-inicio'); s.textContent = CSS; d.head.appendChild(s); seguro(rodape); seguro(inicio); }
+  /* computador: menu e rodapé saem da mesma lista da Nuvemshop, que tem dois "Categorias": o que abre a lista (link "#")
+     e o da página /categorias/. No menu fica só o que abre a lista; no rodapé, só o da página. */
+  function categorias() {
+    function morto(a) { return /^#?$/.test(a.getAttribute('href') || ''); }
+    function acha(links) { return links.filter(function (a) { return a && /^\+?\s*Categorias$/.test(txt(a)); }); }
+    var m = acha(lista(d.querySelector('.js-nav-desktop-list')).map(function (li) { return li.querySelector('a'); }));
+    var abre = m.filter(morto)[0], pag = m.filter(function (a) { return !morto(a) && chave(a.getAttribute('href')) === 'categorias'; })[0]; /* '#' dentro de /categorias/ também daria 'categorias' */
+    if (abre && pag) {
+      some(pag.closest('li'));
+      var w = d.createTreeWalker(abre, 4), n; while ((n = w.nextNode())) if (n.nodeValue.trim() === 'Categorias') { n.nodeValue = n.nodeValue.replace('Categorias', '+ Categorias'); break; }
+    }
+    acha([].slice.call(d.querySelectorAll('footer ul.list a'))).filter(morto).forEach(function (a) { some(a.closest('li') || a); });
+  }
+
+  function run() { var s = el('style'); s.setAttribute('data-sz', 'rodape-inicio'); s.textContent = CSS; d.head.appendChild(s); seguro(categorias); seguro(rodape); seguro(inicio); }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', run); else run();
 })();
