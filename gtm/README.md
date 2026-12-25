@@ -46,3 +46,12 @@ Ao trocar o commit de um arquivo, edite só a URL e o integrity no carregador e 
 ## Carregador de scripts
 
 `carregador-scripts.html` é a cópia do que está na tag "GitHub - carregador de scripts" (GTM versão 116, 22/12/2026). Ao mudar a tag, atualize aqui também.
+
+## Bloco único de entrega (frete-opcoes-produto.js, 25/12/2026)
+
+- Celular e computador: CEP, frete grátis e opções (com a retirada) numa caixa só, com bolinha de seleção.
+- **O CEP manda no estado:** ao calcular, corrige a faixa do topo, o seletor do cabeçalho e o carrinho (`sz_frete_uf`).
+- **Frete grátis:** a loja conta o total já com o desconto por quantidade. A calculadora da página ignora o desconto; quando ela mostra "Grátis" antes da hora, o bloco mostra o preço que o carrinho cobra.
+- Mudou quantidade, material ou medida: recalcula sozinho com o mesmo CEP.
+- Este arquivo não sai mais de `tools/gtm-migrate.py` (rodar o migrador sobrescreve o bloco).
+- Os mínimos por estado estão em `REGRAS`; mudou a regra, mudar aqui e nas tags de frete do GTM.
