@@ -39,7 +39,7 @@
       ['acessorios', 'Acessórios', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4"/><path d="M14.5 5.5l4 4"/><path d="M12 8l-5 -5l-4 4l5 5"/><path d="M7 8l-1.5 1.5"/><path d="M16 12l5 5l-4 4l-5 -5"/><path d="M16 17l-1.5 1.5"/>']]]];
   var AREAS = [['garagem', 'Garagem'], ['piscinas', 'Piscinas'], ['elevadores', 'Elevadores'], ['areas-comuns', 'Áreas Comuns'], ['playground-e-criancas', 'Playground e Crianças'], ['churrasqueira', 'Churrasqueira'], ['silencio-e-horarios', 'Silêncio e Horários'], ['portoes-e-interfone', 'Portões e Interfone'], ['moradores-e-visitantes', 'Moradores e Visitantes'], ['academias', 'Academias'], ['escadarias', 'Escadarias'], ['brinquedoteca', 'Brinquedoteca'], ['clausura', 'Clausura'], ['conservacao', 'Conservação'], ['animais-no-condominio', 'Animais no Condomínio']];
   var PADRAO = '<path d="M4 4h16v10h-16z"/><path d="M12 14v7"/>';
-  var CSS = '.szct{max-width:1200px;margin:0 auto;padding:4px 15px 36px;color:#1a1a1a}.szct *{box-sizing:border-box}' +
+  var CSS = '.szct{padding-top:4px;padding-bottom:36px;color:#1a1a1a}.szct *{box-sizing:border-box}' +
     '.szct h2{margin:24px 0 12px;font-size:18px;font-weight:700;line-height:1.3;color:#1a1a1a}.szct h3{margin:16px 0 10px;font-size:14px;font-weight:700;color:#1a1a1a}' +
     '.szct-g{display:grid;grid-template-columns:1fr 1fr;gap:10px}' +
     '.szct-c{display:flex;align-items:center;gap:8px;min-width:0;min-height:68px;padding:8px;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);color:#1a1a1a!important;font-size:13.5px;font-weight:600;line-height:1.25;text-decoration:none!important}' +
@@ -85,7 +85,7 @@
   function run() {
     var m = menu(), f = d.querySelector('footer'); if (!f || d.querySelector('.szct')) return;
     var s = el('style'); s.setAttribute('data-sz', 'pagina-categorias'); s.textContent = CSS; d.head.appendChild(s);
-    var cx = el('div', 'szct'), usados = {};
+    var cx = el('div', 'container szct'), usados = {};
     TEMAS.forEach(function (t) {
       secao(cx, t[0], t[1].map(function (c) { usados[c[0]] = 1; return [{ n: c[1], h: '/' + c[0] + '/' }, c[2]]; }));
       if (t[1][0][0] === 'placas-para-condominios') areas(cx, (m.por['placas-para-condominios'] || { subs: [] }).subs);
