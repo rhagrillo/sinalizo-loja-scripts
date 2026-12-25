@@ -49,7 +49,9 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
   if(detalhe){
     var ultimoCep='',calculado='',ag3=0,pendente=0;
     var assinatura=function(){return ((detalhe.querySelector('.js-quantity-input')||{}).value||1)+'|'+txt(document.querySelector('#price_display'));};
-    var pedido=assinatura(); /* quantidade e preço do último cálculo pedido (a loja faz o primeiro sozinha) */
+    var refeito='';
+    /* quantidade e preço do último cálculo pedido. A loja faz o primeiro sozinha, com a quantidade que veio na página: se o cliente já mexeu antes deste script carregar, tem que recalcular */
+    var pedido=((detalhe.querySelector('.js-quantity-input')||{}).defaultValue||1)+'|'+txt(document.querySelector('#price_display'));
     /* total desta seleção já com o desconto por quantidade: é o valor que a loja usa para liberar o frete grátis */
     var valores=function(){
       var u=num(txt(document.querySelector('#price_display'))),q=Math.max(1,parseInt((detalhe.querySelector('.js-quantity-input')||{}).value,10)||1),pct=0;
@@ -139,12 +141,12 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
       var antes=preco&&preco.querySelector('.szfx-d'),falso=false;
       if(/pedestal/i.test(txt(detalhe.querySelector('h1'))))s='Pedestais não participam do frete grátis.';
       else if(!cep){b=min?'Frete grátis para '+NOMES[uf]+' acima de R$ '+min+'.':'Frete grátis a partir de R$ 99.';s=' Digite o CEP para ver prazo e valor.';}
+      else if(min&&gratis&&x.liquido>=min){ok=true;b='Frete grátis';s=' no envio Econômico para '+NOMES[uf];} /* só esta seleção já passa do mínimo: vale mesmo com itens no carrinho */
       else if(!min||!x.cheio||x.carrinho>0){b='Frete grátis para '+NOMES[uf]+' acima de R$ '+min;s=', já com os descontos.';}
       else if(x.liquido<min){
         b='Faltam '+brl(min-x.liquido);s=' para o frete grátis em '+NOMES[uf];pc=Math.max(4,Math.round(x.liquido/min*100));
         falso=gratis&&!!antes; /* a calculadora da página ignora o desconto; o carrinho cobra */
-      }else if(gratis){ok=true;b='Frete grátis';s=' no envio Econômico para '+NOMES[uf];}
-      else{b='Frete grátis para '+NOMES[uf]+' acima de R$ '+min;s=', já com os descontos.';}
+      }else{b='Frete grátis para '+NOMES[uf]+' acima de R$ '+min;s=', já com os descontos.';}
       por(linha.children[0],b);por(linha.children[1],s);
       if(linha.classList.contains('ok')!==ok)linha.classList.toggle('ok',ok);
       var bar=linha.children[2],vis=pc<0?'none':'';if(bar.style.display!==vis)bar.style.display=vis;
@@ -152,12 +154,14 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
       if(preco&&preco.classList.contains('cheio')!==falso){if(falso)preco.setAttribute('data-p',antes.textContent.trim());preco.classList.toggle('cheio',falso);}
 
       /* quantidade, material ou medida mudou: refaz o cálculo com o mesmo CEP */
-      var a=assinatura();
+      var a=assinatura(),teima=false;
       if(novo){calculado=pedido;pendente=0;clearTimeout(ag3);ag3=0;} /* o resultado vale para o que foi pedido, não para o que está na tela agora */
       if(!fechado){clearTimeout(ag3);ag3=0;} /* cliente digitando o CEP: não calcula por conta própria */
-      else if(a!==calculado&&!ag3&&Date.now()>pendente)ag3=setTimeout(function(){
+      else if((a!==calculado||(teima=min&&economico&&!gratis&&x.liquido>=min&&refeito!==a&&!/pedestal/i.test(txt(detalhe.querySelector('h1')))))&&!ag3&&Date.now()>pendente)ag3=setTimeout(function(){
+        /* teima: já passou do mínimo e a loja devolveu frete cobrado: confere mais uma vez, só uma */
         ag3=0;var c=detalhe.querySelector('.js-calculate-shipping');
-        if(!c||!detalhe.querySelector('.js-shipping-list-item')||assinatura()===calculado)return;
+        if(!c||!detalhe.querySelector('.js-shipping-list-item')||(assinatura()===calculado&&!teima))return;
+        if(teima)refeito=assinatura();
         c.click();
       },900);
       var esp=Date.now()<pendente;if(caixa.classList.contains('calc')!==esp)caixa.classList.toggle('calc',esp);
