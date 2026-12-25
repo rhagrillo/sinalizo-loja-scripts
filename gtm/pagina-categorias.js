@@ -37,7 +37,22 @@
       ['leis', 'Leis', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/>'],
       ['preferencial', 'Preferencial', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M11 7l0 8l4 0l4 5"/><path d="M11 11l5 0"/><path d="M7 11.5a5 5 0 1 0 6 7.5"/>'],
       ['propriedade', 'Propriedade', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 12v4h16v-4l-16 0"/><path d="M6 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6"/><path d="M14 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6"/>']]]];
-  var AREAS = [['garagem', 'Garagem'], ['piscinas', 'Piscinas'], ['elevadores', 'Elevadores'], ['areas-comuns', 'Áreas Comuns'], ['playground-e-criancas', 'Playground e Crianças'], ['churrasqueira', 'Churrasqueira'], ['silencio-e-horarios', 'Silêncio e Horários'], ['portoes-e-interfone', 'Portões e Interfone'], ['moradores-e-visitantes', 'Moradores e Visitantes'], ['academias', 'Academias'], ['escadarias', 'Escadarias'], ['brinquedoteca', 'Brinquedoteca'], ['clausura', 'Clausura'], ['conservacao', 'Conservação'], ['animais-no-condominio', 'Animais no Condomínio']];
+  var AREAS = [
+    ['garagem', 'Garagem', '<path d="M5 20a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M15 20a2 2 0 1 0 4 0a2 2 0 0 0 -4 0"/><path d="M5 20h-2v-6l2 -5h9l4 5h1a2 2 0 0 1 2 2v4h-2m-4 0h-6m-6 -6h15m-6 0v-5"/><path d="M3 6l9 -4l9 4"/>'],
+    ['piscinas', 'Piscinas', '<path d="M2 20a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M2 16a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1a2.4 2.4 0 0 1 2 -1a2.4 2.4 0 0 1 2 1a2.4 2.4 0 0 0 2 1a2.4 2.4 0 0 0 2 -1"/><path d="M15 12v-7.5a1.5 1.5 0 0 1 3 0"/><path d="M9 12v-7.5a1.5 1.5 0 0 0 -3 0"/><path d="M15 5l-6 0"/><path d="M9 10l6 0"/>'],
+    ['elevadores', 'Elevadores', '<path d="M5 5a1 1 0 0 1 1 -1h12a1 1 0 0 1 1 1v14a1 1 0 0 1 -1 1h-12a1 1 0 0 1 -1 -1l0 -14"/><path d="M10 10l2 -2l2 2"/><path d="M10 14l2 2l2 -2"/>'],
+    ['areas-comuns', 'Áreas Comuns', '<path d="M5 11a2 2 0 0 1 2 2v2h10v-2a2 2 0 1 1 4 0v4a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-4a2 2 0 0 1 2 -2"/><path d="M5 11v-5a3 3 0 0 1 3 -3h8a3 3 0 0 1 3 3v5"/><path d="M6 19v2"/><path d="M18 19v2"/>'],
+    ['playground-e-criancas', 'Playground e Crianças', '<path d="M3.5 17.5c5.667 4.667 11.333 4.667 17 0"/><path d="M19 18.5l-2 -8.5l1 -2l2 1l1.5 -1.5l-2.5 -4.5c-5.052 .218 -5.99 3.133 -7 6h-6a3 3 0 0 0 -3 3"/><path d="M5 18.5l2 -9.5"/><path d="M8 20l2 -5h4l2 5"/>'],
+    ['churrasqueira', 'Churrasqueira', '<path d="M19 8h-14a6 6 0 0 0 6 6h2a6 6 0 0 0 6 -5.775l0 -.225"/><path d="M17 20a2 2 0 1 1 0 -4a2 2 0 0 1 0 4"/><path d="M15 14l1 2"/><path d="M9 14l-3 6"/><path d="M15 18h-8"/><path d="M15 5v-1"/><path d="M12 5v-1"/><path d="M9 5v-1"/>'],
+    ['silencio-e-horarios', 'Silêncio e Horários', '<path d="M6 15h-2a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h2l3.5 -4.5a.8 .8 0 0 1 1.5 .5v14a.8 .8 0 0 1 -1.5 .5l-3.5 -4.5"/><path d="M16 10l4 4m0 -4l-4 4"/>'],
+    ['portoes-e-interfone', 'Portões e Interfone', '<path d="M10 5a2 2 0 0 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3h-16a4 4 0 0 0 2 -3v-3a7 7 0 0 1 4 -6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/><path d="M21 6.727a11.05 11.05 0 0 0 -2.794 -3.727"/><path d="M3 6.727a11.05 11.05 0 0 1 2.792 -3.727"/>'],
+    ['moradores-e-visitantes', 'Moradores e Visitantes', '<path d="M5 7a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 21v-2a4 4 0 0 1 4 -4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0 -3 -3.85"/>'],
+    ['academias', 'Academias', '<path d="M2 12h1"/><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2"/><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M9 12h6"/><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2"/><path d="M22 12h-1"/>'],
+    ['escadarias', 'Escadarias', '<path d="M22 5h-5v5h-5v5h-5v5h-5"/>'],
+    ['brinquedoteca', 'Brinquedoteca', '<path d="M9.5 11l.01 0"/><path d="M14.5 11l.01 0"/><path d="M9.5 15a3.5 3.5 0 0 0 5 0"/><path d="M7 5h1v-2h8v2h1a3 3 0 0 1 3 3v9a3 3 0 0 1 -3 3v1h-10v-1a3 3 0 0 1 -3 -3v-9a3 3 0 0 1 3 -3"/>'],
+    ['clausura', 'Clausura', '<path d="M5 13a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2v6a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-6"/><path d="M11 16a1 1 0 1 0 2 0a1 1 0 0 0 -2 0"/><path d="M8 11v-4a4 4 0 1 1 8 0v4"/>'],
+    ['conservacao', 'Conservação', '<path d="M3 21v-4a4 4 0 1 1 4 4h-4"/><path d="M21 3a16 16 0 0 0 -12.8 10.2"/><path d="M21 3a16 16 0 0 1 -10.2 12.8"/><path d="M10.6 9a9 9 0 0 1 4.4 4.4"/>'],
+    ['animais-no-condominio', 'Animais no Condomínio', '<path d="M11 5h2"/><path d="M19 12c-.667 5.333 -2.333 8 -5 8h-4c-2.667 0 -4.333 -2.667 -5 -8"/><path d="M11 16c0 .667 .333 1 1 1s1 -.333 1 -1h-2"/><path d="M12 18v2"/><path d="M10 11v.01"/><path d="M14 11v.01"/><path d="M5 4l6 .97l-6.238 6.688a1.021 1.021 0 0 1 -1.41 .111a.953 .953 0 0 1 -.327 -.954l1.975 -6.815"/><path d="M19 4l-6 .97l6.238 6.688c.358 .408 .989 .458 1.41 .111a.953 .953 0 0 0 .327 -.954l-1.975 -6.815"/>']];
   var PADRAO = '<path d="M4 4h16v10h-16z"/><path d="M12 14v7"/>';
   var CSS = '.szct{padding-top:4px;padding-bottom:36px;color:#1a1a1a}.szct *{box-sizing:border-box}' +
     '.szct h2{margin:24px 0 12px;font-size:18px;font-weight:700;line-height:1.3;color:#1a1a1a}.szct h3{margin:16px 0 10px;font-size:14px;font-weight:700;color:#1a1a1a}' +
@@ -45,10 +60,11 @@
     '.szct-c{display:flex;align-items:center;gap:8px;min-width:0;min-height:68px;padding:8px;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);color:#1a1a1a!important;font-size:13.5px;font-weight:600;line-height:1.25;text-decoration:none!important}' +
     '.szct-c i{flex:none;display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;background:#ffc61a}' +
     '.szct-c svg{width:24px;height:24px;fill:none;stroke:#1a1a1a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.szct-c span{min-width:0}' +
-    '.szct-a{display:flex;flex-wrap:wrap;gap:8px}.szct-a a{display:flex;align-items:center;min-height:44px;padding:0 15px;border:1px solid #bbb;border-radius:22px;background:#fff;color:#1a1a1a!important;font-size:14px;text-decoration:none!important}' +
+    '.szct-a{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}.szct-a a{display:flex;align-items:center;gap:8px;min-width:0;min-height:52px;padding:6px 8px;border-radius:8px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12);color:#1a1a1a!important;font-size:13px;font-weight:500;line-height:1.2;text-decoration:none!important}' +
+    '.szct-a i{flex:none;display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:8px;background:#ffc61a}.szct-a svg{width:20px;height:20px;fill:none;stroke:#1a1a1a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.szct-a span{min-width:0}' +
     '.szct a:focus-visible{outline:3px solid #1a1a1a;outline-offset:2px}' +
-    '@media(max-width:385px){.szct-c{flex-direction:column;align-items:flex-start;padding:10px}}' +
-    '@media(min-width:768px){.szct{padding-bottom:56px}.szct-g{grid-template-columns:repeat(4,1fr);gap:16px}.szct-c{gap:12px;padding:12px;font-size:15px}.szct-c:hover,.szct-a a:hover{box-shadow:0 0 0 2px #ffc61a}}';
+    '@media(max-width:340px){.szct-a a{gap:6px;padding:6px;font-size:12px}.szct-a i{width:28px;height:28px}}@media(max-width:385px){.szct-c{flex-direction:column;align-items:flex-start;padding:10px}}' +
+    '@media(min-width:768px){.szct{padding-bottom:56px}.szct-g{grid-template-columns:repeat(4,1fr);gap:16px}.szct-c{gap:12px;padding:12px;font-size:15px}.szct-a{grid-template-columns:repeat(5,1fr);gap:12px}.szct-a a{padding:8px 10px;gap:10px;font-size:14px}.szct-c:hover,.szct-a a:hover{box-shadow:0 0 0 2px #ffc61a}}';
   function txt(e) { return (e.textContent || '').replace(/\s+/g, ' ').trim(); }
   function el(t, c, s) { var e = d.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; }
   function lista(u) { return u ? [].slice.call(u.children) : []; }
@@ -68,18 +84,22 @@
     });
     return { por: por, ordem: ordem };
   }
+  function botao(cl, nome, h, ico) {
+    var a = el('a', cl), i = el('i'); a.href = h; i.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ico + '</svg>';
+    a.appendChild(i); a.appendChild(el('span', '', nome)); return a;
+  }
   function secao(cx, titulo, cards) {
     if (!cards.length) return;
     cx.appendChild(el('h2', '', titulo)); var g = el('div', 'szct-g');
-    cards.forEach(function (c) { var a = el('a', 'szct-c'), i = el('i'); a.href = c[0].h; i.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + c[1] + '</svg>'; a.appendChild(i); a.appendChild(el('span', '', c[0].n)); g.appendChild(a); });
+    cards.forEach(function (c) { g.appendChild(botao('szct-c', c[0].n, c[0].h, c[1])); });
     cx.appendChild(g);
   }
   function areas(cx, subs) {
     var tem = {}, base = '/placas-para-condominios/';
-    var todas = AREAS.map(function (a) { tem[a[0]] = 1; return [a[1], base + a[0] + '/']; });
+    var todas = AREAS.map(function (a) { tem[a[0]] = 1; return [a[1], base + a[0] + '/', a[2]]; });
     subs.forEach(function (x) { if (!tem[chave(x[1]).split('/').pop()]) todas.push(x); }); /* área nova no menu entra no fim */
     cx.appendChild(el('h3', '', 'Por área do condomínio')); var g = el('div', 'szct-a');
-    todas.forEach(function (x) { var a = el('a', '', x[0]); a.href = x[1]; g.appendChild(a); });
+    todas.forEach(function (x) { g.appendChild(botao('', x[0], x[1], x[2] || PADRAO)); });
     cx.appendChild(g);
   }
   function run() {
