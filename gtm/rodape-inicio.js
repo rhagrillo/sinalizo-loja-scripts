@@ -17,7 +17,6 @@
     '.szrd-g{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}' +
     '.szrd-g a{display:flex;align-items:center;min-height:44px;color:#fff!important;font-size:14px;line-height:1.25;text-decoration:none!important}' +
     '.szrd.tudo .szrd-g{display:none}' +
-    '.szrd ul.list{display:none!important}.szrd.tudo ul.list{display:block!important;max-height:none!important}' +
     '.szrd-mais{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:8px 0 16px;padding:0 12px;border:1px solid #8a8a8a;border-radius:8px;background:none;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}' +
     '.szrd-casa:focus-visible,.szrd-g a:focus-visible,.szrd-mais:focus-visible{outline:2px solid #ffc61a;outline-offset:2px}' +
     '.szrd ul.list>li.sz-cat{margin:0!important;padding:0!important}.szrd .sz-cat-row{min-height:44px;display:flex;align-items:center;margin:0!important;padding-top:0!important;padding-bottom:0!important}' +
@@ -68,9 +67,11 @@
     cats.forEach(function (x) { if (sel.length < MAX && sel.indexOf(x) < 0) sel.push(x); });
     var g = el('div', 'szrd-g'), b = el('button', 'szrd-mais', 'Ver todas as categorias');
     sel.slice(0, MAX).forEach(function (x) { var a = el('a', '', x.n); a.href = x.h; g.appendChild(a); });
-    b.type = 'button'; b.setAttribute('aria-expanded', 'false');
+    /* direto no elemento: o CSS da loja força a lista aberta com !important */
+    function mostra(o) { u.style.setProperty('display', o ? 'block' : 'none', 'important'); if (o) u.style.setProperty('max-height', 'none', 'important'); }
+    b.type = 'button'; b.setAttribute('aria-expanded', 'false'); mostra(false);
     b.addEventListener('click', function () {
-      var o = c.classList.toggle('tudo'); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Ver menos' : 'Ver todas as categorias';
+      var o = c.classList.toggle('tudo'); mostra(o); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Ver menos' : 'Ver todas as categorias';
       if (!o) t.scrollIntoView({ block: 'center' }); /* a lista encolhe: não deixa a pessoa perdida */
     });
     c.classList.add('sz-acc', 'open', 'szrd'); t.classList.add('sz-acc-t');
