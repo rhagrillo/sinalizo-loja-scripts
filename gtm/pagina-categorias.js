@@ -5,6 +5,9 @@
   if (window.__szCategorias || !/^\/categorias\/?$/.test(location.pathname)) return; window.__szCategorias = 1;
   var d = document;
   var TEMAS = [
+    ['Sob medida e acessórios', [
+      ['placas-personalizadas', 'Placas Personalizadas', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/>'],
+      ['acessorios', 'Acessórios', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4"/><path d="M14.5 5.5l4 4"/><path d="M12 8l-5 -5l-4 4l5 5"/><path d="M7 8l-1.5 1.5"/><path d="M16 12l5 5l-4 4l-5 -5"/><path d="M16 17l-1.5 1.5"/>']]],
     ['Condomínio e moradia', [
       ['placas-para-condominios', 'Condomínios', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M8 9l5 5v7h-5v-4m0 4h-5v-7l5 -5m1 1v-6a1 1 0 0 1 1 -1h10a1 1 0 0 1 1 1v17h-8"/><path d="M13 7l0 .01"/><path d="M17 7l0 .01"/><path d="M17 11l0 .01"/><path d="M17 15l0 .01"/>'],
       ['academia', 'Academia', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M2 12h1"/><path d="M6 8h-2a1 1 0 0 0 -1 1v6a1 1 0 0 0 1 1h2"/><path d="M6 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M9 12h6"/><path d="M15 7v10a1 1 0 0 0 1 1h1a1 1 0 0 0 1 -1v-10a1 1 0 0 0 -1 -1h-1a1 1 0 0 0 -1 1"/><path d="M18 8h2a1 1 0 0 1 1 1v6a1 1 0 0 1 -1 1h-2"/><path d="M22 12h-1"/>'],
@@ -33,10 +36,7 @@
       ['avisos-diversos', 'Avisos Diversos', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M18 8a3 3 0 0 1 0 6"/><path d="M10 8v11a1 1 0 0 1 -1 1h-1a1 1 0 0 1 -1 -1v-5"/><path d="M12 8l4.524 -3.77a.9 .9 0 0 1 1.476 .692v12.156a.9 .9 0 0 1 -1.476 .692l-4.524 -3.77h-8a1 1 0 0 1 -1 -1v-4a1 1 0 0 1 1 -1h8"/>'],
       ['leis', 'Leis', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 20l10 0"/><path d="M6 6l6 -1l6 1"/><path d="M12 3l0 17"/><path d="M9 12l-3 -6l-3 6a3 3 0 0 0 6 0"/><path d="M21 12l-3 -6l-3 6a3 3 0 0 0 6 0"/>'],
       ['preferencial', 'Preferencial', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M9 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"/><path d="M11 7l0 8l4 0l4 5"/><path d="M11 11l5 0"/><path d="M7 11.5a5 5 0 1 0 6 7.5"/>'],
-      ['propriedade', 'Propriedade', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 12v4h16v-4l-16 0"/><path d="M6 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6"/><path d="M14 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6"/>']]],
-    ['Sob medida e acessórios', [
-      ['placas-personalizadas', 'Placas Personalizadas', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4"/><path d="M13.5 6.5l4 4"/>'],
-      ['acessorios', 'Acessórios', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 21h4l13 -13a1.5 1.5 0 0 0 -4 -4l-13 13v4"/><path d="M14.5 5.5l4 4"/><path d="M12 8l-5 -5l-4 4l5 5"/><path d="M7 8l-1.5 1.5"/><path d="M16 12l5 5l-4 4l-5 -5"/><path d="M16 17l-1.5 1.5"/>']]]];
+      ['propriedade', 'Propriedade', '<path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 12v4h16v-4l-16 0"/><path d="M6 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6"/><path d="M14 16v4h4v-4m0 -4v-6l-2 -2l-2 2v6"/>']]]];
   var AREAS = [['garagem', 'Garagem'], ['piscinas', 'Piscinas'], ['elevadores', 'Elevadores'], ['areas-comuns', 'Áreas Comuns'], ['playground-e-criancas', 'Playground e Crianças'], ['churrasqueira', 'Churrasqueira'], ['silencio-e-horarios', 'Silêncio e Horários'], ['portoes-e-interfone', 'Portões e Interfone'], ['moradores-e-visitantes', 'Moradores e Visitantes'], ['academias', 'Academias'], ['escadarias', 'Escadarias'], ['brinquedoteca', 'Brinquedoteca'], ['clausura', 'Clausura'], ['conservacao', 'Conservação'], ['animais-no-condominio', 'Animais no Condomínio']];
   var PADRAO = '<path d="M4 4h16v10h-16z"/><path d="M12 14v7"/>';
   var CSS = '.szct{padding-top:4px;padding-bottom:36px;color:#1a1a1a}.szct *{box-sizing:border-box}' +
