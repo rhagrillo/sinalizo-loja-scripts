@@ -54,5 +54,11 @@
   "inline": [],
   "bytes": 7874,
   "integrity": "sha384-7cjtCx8cnHtra31zydKhhAT9vC5e/HOfDEIDo5lv+eC/dLIo7pVRs+NyIyR8i+ON"
+ },
+ "rodape-inicio": {
+  "tag": "(tag 8) Rodape celular - categorias abertas + inicio no produto",
+  "bytes": 8008,
+  "integrity": "sha384-VKfm7H56xpfSAob2Xw4876n9oj0QHWn7clkGWDj38QL5FrJAbP6E5N0p1AK9zAHa",
+  "inline": []
  }
 }
