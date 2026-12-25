@@ -1,13 +1,19 @@
-/* Rodapé do celular (categorias abertas + página inicial) e "Início" no caminho do topo do produto.
+/* Rodapé do celular (tudo aberto: categorias, institucional, pagamento) e "Início" no caminho do topo do produto.
    Substitui, desde 25/12/2026, o código da tag 8 do GTM. Não editar o GTM: editar aqui. */
 (function () {
   if (window.__szRodape) return; window.__szRodape = 1;
   if (/^\/(checkout|cart|carrinho)/.test(location.pathname)) return;
   var d = document;
-  /* só estas ficam sempre à vista, nesta ordem; as outras aparecem em "Ver todas as categorias" */
+  /* só estas ficam sempre à vista, nesta ordem; as outras aparecem na página /categorias/ */
   var ORDEM = ['placas-para-condominios', 'placas-personalizadas', 'estacionamento', 'transito', 'cracha-veicular',
     'avisos-diversos', 'lixo', 'higiene', 'banheiro', 'eletricidade',
     'academia', 'placas-de-rua', 'placas-para-comercio', 'industria', 'meio-ambiente', 'acessorios'];
+  /* Institucional: [endereço, nome]. "Início" sai (já há "Página inicial"); link novo do menu entra no fim. */
+  var INST = [['contato', 'Contato'], ['sobre', 'Quem Somos'], ['envios-e-retiradas', 'Envios e retiradas'], ['trocas-e-devolucoes', 'Trocas e Devoluções'],
+    ['rastreamento', 'Rastreamento'], ['garantias', 'Garantias'], ['frete-gratis', 'Frete Grátis'], ['formas-de-pagamento', 'Boleto para CNPJ']];
+  /* só somem da vista no rodapé do celular; o pagamento continua aceito */
+  var SEM_BANDEIRA = /diners|aura|bradesco|discover|santander/i;
+  var PIX = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#32BCAD" d="M5.283 18.36a3.505 3.505 0 0 0 2.493-1.032l3.6-3.6a.684.684 0 0 1 .946 0l3.613 3.613a3.504 3.504 0 0 0 2.493 1.032h.71l-4.56 4.56a3.647 3.647 0 0 1-5.156 0L4.85 18.36ZM18.428 5.627a3.505 3.505 0 0 0-2.493 1.032l-3.613 3.614a.67.67 0 0 1-.946 0l-3.6-3.6A3.505 3.505 0 0 0 5.283 5.64h-.434l4.573-4.572a3.646 3.646 0 0 1 5.156 0l4.559 4.559ZM1.068 9.422 3.79 6.699h1.492a2.483 2.483 0 0 1 1.744.722l3.6 3.6a1.73 1.73 0 0 0 2.443 0l3.614-3.613a2.482 2.482 0 0 1 1.744-.723h1.767l2.737 2.737a3.646 3.646 0 0 1 0 5.156l-2.736 2.736h-1.768a2.482 2.482 0 0 1-1.744-.722l-3.613-3.613a1.77 1.77 0 0 0-2.444 0l-3.6 3.6a2.483 2.483 0 0 1-1.744.722H3.791l-2.723-2.723a3.646 3.646 0 0 1 0-5.156"/></svg>Pix<small>5% OFF</small>';
   var CASA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   var CSS = '.szrd-casa-ico svg{width:18px;height:18px;vertical-align:-3px}' +
     '@media(max-width:767px){' +
@@ -16,10 +22,13 @@
     '.szrd .sz-acc-t{cursor:default}.szrd .sz-acc-t:after,.szrd .sz-acc-t:before{display:none!important}' +
     '.szrd-g{display:grid;grid-template-columns:1fr 1fr;column-gap:16px}' +
     '.szrd-g a{display:flex;align-items:center;min-height:44px;color:#fff!important;font-size:14px;line-height:1.25;text-decoration:none!important}' +
-    '.szrd.tudo .szrd-g{display:none}' +
-    '.szrd-mais{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;margin:8px 0 16px;padding:0 12px;border:1px solid #8a8a8a;border-radius:8px;background:none;color:#fff;font:inherit;font-size:14px;font-weight:700;cursor:pointer}' +
-    '.szrd-casa:focus-visible,.szrd-g a:focus-visible,.szrd-mais:focus-visible{outline:2px solid #ffc61a;outline-offset:2px}' +
-    '.szrd ul.list>li.sz-cat{margin:0!important;padding:0!important}.szrd .sz-cat-row{min-height:44px;display:flex;align-items:center;margin:0!important;padding-top:0!important;padding-bottom:0!important}' +
+    '.szrd-tit{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:-14px 0;color:#fff!important;text-decoration:none!important}' +
+    '.szrd-tit em{font-style:normal;font-size:14px;font-weight:700;text-transform:none;color:#ffc61a}' +
+    '.szrd-pg{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px}.szrd-pg img{margin:0!important}' +
+    '.szrd-pix{display:inline-flex;align-items:center;gap:7px;height:40px;padding:0 12px;border-radius:6px;background:#fff;color:#1a1a1a;font-size:17px;font-weight:700;line-height:1}' +
+    '.szrd-pix svg{width:24px;height:24px}.szrd-pix small{font-size:12px;font-weight:700;color:#0b7a43}' +
+    '.szrd-end{margin:0 0 10px;font-size:12px;line-height:1.55;color:#fff}.szrd-end a{display:inline-flex;align-items:center;min-height:32px;color:#fff!important}' +
+    '.szrd-casa:focus-visible,.szrd-g a:focus-visible,.szrd-tit:focus-visible,.szrd-end a:focus-visible{outline:2px solid #ffc61a;outline-offset:2px}' +
     '}';
   function txt(e) { return (e.textContent || '').replace(/\s+/g, ' ').trim(); }
   function el(t, c, s) { var e = d.createElement(t); if (c) e.className = c; if (s != null) e.textContent = s; return e; }
@@ -39,45 +48,55 @@
     itens.forEach(function (li) {
       var a = li.querySelector('a'), h = a && a.getAttribute('href'), k = h && chave(h);
       if (!k || vistos[k]) return; vistos[k] = 1;
-      out.push({ k: k, h: h, n: txt(a), subs: lista(li.querySelector('.list-subitems')).map(function (x) { var b = x.querySelector('a'); return b && b.getAttribute('href') ? [txt(b), b.getAttribute('href')] : null; }).filter(Boolean) });
+      out.push({ k: k, h: h, n: txt(a) });
     });
     return out;
   }
 
-  function completa(u, cats) {
-    u.innerHTML = '';
-    cats.forEach(function (c) {
-      var L = el('li', 'footer-menu-item sz-cat'), row = el('div', 'sz-cat-row'), A = el('a', 'footer-menu-link', c.n);
-      A.href = c.h; row.appendChild(A); L.appendChild(row);
-      if (c.subs.length) {
-        var B = el('button', 'sz-plus', '+'), U = el('ul', 'sz-sub'); B.type = 'button';
-        B.setAttribute('aria-expanded', 'false'); B.setAttribute('aria-label', 'Ver subcategorias de ' + c.n); row.appendChild(B);
-        c.subs.forEach(function (p) { var i = el('li'), a = el('a', '', p[0]); a.href = p[1]; i.appendChild(a); U.appendChild(i); });
-        L.appendChild(U);
-        B.addEventListener('click', function () { var o = L.classList.toggle('open'); B.textContent = o ? '\u2212' : '+'; B.setAttribute('aria-expanded', o); });
-      }
-      u.appendChild(L);
-    });
+  function grade(links) {
+    var g = el('div', 'szrd-g');
+    links.forEach(function (x) { var a = el('a', '', x[0]); a.href = x[1]; g.appendChild(a); });
+    return g;
+  }
+  /* direto no elemento: o CSS da loja força a lista aberta com !important */
+  function some(e) { e.style.setProperty('display', 'none', 'important'); }
+  function aberto(c, t, u, links) {
+    c.classList.add('sz-acc', 'open', 'szrd'); t.classList.add('sz-acc-t'); some(u); c.insertBefore(grade(links), u);
   }
 
   function abertas(c, t, u, cats) {
     var por = {}, sel = [];
     cats.forEach(function (x) { por[x.k] = x; });
-    ORDEM.forEach(function (k) { if (por[k]) sel.push(por[k]); });
-    var g = el('div', 'szrd-g'), b = el('button', 'szrd-mais', 'Ver todas as categorias');
-    sel.forEach(function (x) { var a = el('a', '', x.n); a.href = x.h; g.appendChild(a); });
-    /* direto no elemento: o CSS da loja força a lista aberta com !important */
-    function mostra(o) { u.style.setProperty('display', o ? 'block' : 'none', 'important'); if (o) u.style.setProperty('max-height', 'none', 'important'); }
-    b.type = 'button'; b.setAttribute('aria-expanded', 'false'); mostra(false);
-    b.addEventListener('click', function () {
-      var o = c.classList.toggle('tudo'); mostra(o); b.setAttribute('aria-expanded', o); b.textContent = o ? 'Ver menos' : 'Ver todas as categorias';
-      if (!o) t.scrollIntoView({ block: 'center' }); /* a lista encolhe: não deixa a pessoa perdida */
-    });
-    c.classList.add('sz-acc', 'open', 'szrd'); t.classList.add('sz-acc-t');
-    completa(u, cats); c.insertBefore(g, u); c.insertBefore(b, u.nextSibling);
+    ORDEM.forEach(function (k) { if (por[k]) sel.push([por[k].n, por[k].h]); });
+    aberto(c, t, u, sel);
+    var a = el('a', 'szrd-tit'); a.href = '/categorias/'; a.appendChild(el('span', '', txt(t))); a.appendChild(el('em', '', 'Ver todas \u203a'));
+    t.textContent = ''; t.appendChild(a);
     if (location.pathname !== '/') {
       var h = el('a', 'szrd-casa'); h.href = '/'; h.innerHTML = CASA; h.appendChild(el('span', '', 'Página inicial')); c.insertBefore(h, t);
     }
+  }
+
+  function institucional(c, t, u) {
+    var por = {}, resto = [], sel = [];
+    [].slice.call(u.querySelectorAll('a')).forEach(function (a) { var k = chave(a.getAttribute('href') || ''); if (k && !por[k]) { por[k] = a.href; resto.push([txt(a), a.href, k]); } });
+    INST.forEach(function (i) { if (por[i[0]]) { sel.push([i[1], por[i[0]]]); resto = resto.filter(function (x) { return x[2] !== i[0]; }); } });
+    aberto(c, t, u, sel.concat(resto));
+  }
+
+  /* Fale Conosco sai do rodapé: telefone e WhatsApp ficam em Contato; endereço e e-mail vão para junto do copyright */
+  function contato(c, t, u, f) {
+    var copy = [].slice.call(f.querySelectorAll('*')).filter(function (e) { return /^copyright/i.test(txt(e)); }).pop();
+    var mail = u.querySelector('a[href^="mailto:"]'), rua = lista(u).filter(function (l) { return !l.querySelector('a') && txt(l); }).pop();
+    if (!copy || !mail || !rua) return sanfona(c, t);
+    var p = el('div', 'szrd-end'), a = el('a', '', txt(mail)); a.href = mail.getAttribute('href');
+    p.appendChild(el('div', '', txt(rua))); p.appendChild(a); copy.parentNode.insertBefore(p, copy); some(c);
+  }
+
+  function pagamento(f) {
+    var px = f.querySelector('img[alt*="pix" i]'); if (!px) return;
+    var cx = px.parentElement, chip = el('span', 'szrd-pix'); chip.innerHTML = PIX;
+    [].slice.call(cx.querySelectorAll('img')).forEach(function (i) { if (i === px || SEM_BANDEIRA.test(i.alt)) some(i); });
+    cx.classList.add('szrd-pg'); cx.insertBefore(chip, cx.firstChild);
   }
 
   function sanfona(c, t) {
@@ -93,9 +112,13 @@
     var f = d.querySelector('footer'); if (!f || f.querySelector('.sz-acc')) return;
     [].slice.call(f.querySelectorAll('ul.list')).forEach(function (u) {
       var c = u.parentElement, t = u.previousElementSibling; if (!t) return;
-      var cats = txt(t).toLowerCase() === 'categorias' ? categorias() : [];
-      if (cats.length) abertas(c, t, u, cats); else sanfona(c, t);
+      var n = txt(t).toLowerCase(), cats = n === 'categorias' ? categorias() : [];
+      if (cats.length) abertas(c, t, u, cats);
+      else if (n === 'institucional') institucional(c, t, u);
+      else if (n === 'fale conosco') contato(c, t, u, f);
+      else sanfona(c, t);
     });
+    seguro(function () { pagamento(f); });
   }
 
   /* produto no celular: o tema traz "Início >" no caminho do topo, mas escondido. Aqui ele volta a aparecer. */

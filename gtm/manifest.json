@@ -57,8 +57,14 @@
  },
  "rodape-inicio": {
   "tag": "Rodape acordeao (celular)",
-  "bytes": 8297,
-  "integrity": "sha384-NIa7ZI6MwqURW8vu6BJD2vVPWGBu0hHdDzbsurI7ZX73nrc2NQhObEcwJgKhDIRm",
+  "bytes": 10394,
+  "integrity": "sha384-ZaOAvTlqWryqhHKX8U1embrzc9s2LrIxnaOvfDPs6Ku2yHdSSTjPbd3DZWftGWxL",
+  "inline": []
+ },
+ "pagina-categorias": {
+  "tag": "Rodape acordeao (celular)",
+  "bytes": 14383,
+  "integrity": "sha384-Sg6zT+33bVkDD1XSBeR3DvyAyf5BGj2w/rAYax1O6YQM3IcGow7/oUMenVzfpWDM",
   "inline": []
  }
 }
