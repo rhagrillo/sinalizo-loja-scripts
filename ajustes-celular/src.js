@@ -138,8 +138,9 @@
       });
       return r.sort((a, b) => a.q - b.q);
     };
-    const caixa = el('div', 'szaj-buy'), fx = el('div', 'szaj-faixas'), res = el('div', 'szaj-res');
-    res.setAttribute('aria-live', 'polite'); caixa.appendChild(fx); caixa.appendChild(res);
+    const caixa = el('div', 'szaj-buy'), tit = el('div', 'szaj-tit', 'Desconto por quantidade'), fx = el('div', 'szaj-faixas'), res = el('div', 'szaj-res');
+    res.setAttribute('aria-live', 'polite'); tit.id = 'szaj-tit'; fx.setAttribute('role', 'group'); fx.setAttribute('aria-labelledby', tit.id);
+    caixa.appendChild(tit); caixa.appendChild(fx); caixa.appendChild(res);
     form.insertBefore(caixa, linha);
     const mudarQtd = n => {
       if (!qtd) return; qtd.value = n;
@@ -162,7 +163,7 @@
       html.classList.toggle('szaj-resumo', !!(unit && ns.length)); /* sem preço, a tabela original volta */
       if (!unit) return;
       const atual = ns.filter(n => q >= n.q).pop(), prox = ns.filter(n => q < n.q)[0], pct = atual ? atual.pct : 0;
-      fx.style.display = ns.length ? '' : 'none'; fx.textContent = '';
+      tit.style.display = fx.style.display = ns.length ? '' : 'none'; fx.textContent = '';
       ns.forEach(n => {
         const b = el('button'); b.type = 'button'; b.setAttribute('aria-pressed', String(n === atual));
         b.appendChild(el('b', '', n.pct + '% OFF')); b.appendChild(d.createTextNode(n.q + ' ou mais'));
