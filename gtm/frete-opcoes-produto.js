@@ -130,7 +130,7 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
       var cep=visivel?cepAtual(detalhe):'';
       if(cep){
         var st=zip&&zip.querySelector('strong');if(st&&/^\s*\d{8}\s*$/.test(st.textContent))st.textContent=cep.slice(0,5)+'-'+cep.slice(5);
-        if(cep!==ultimoCep){ultimoCep=cep;var u=ufDoCep(cep);if(u&&u!==ufAtual())usarUf(u);}
+        if(cep!==ultimoCep){ultimoCep=cep;var u=ufDoCep(cep),g='';try{g=localStorage.getItem('sz_frete_uf');}catch(e){}if(u&&(u!==ufAtual()||u!==g))usarUf(u); /* a loja pode lembrar o CEP sem o estado estar gravado */}
       }
 
       /* linha do frete grátis */
