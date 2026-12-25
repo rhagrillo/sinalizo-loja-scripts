@@ -50,7 +50,7 @@
     var g=envioGratis(m),cls='sz-cf';
     if(g===true||(falta<=0&&g===null)){
       cls='sz-cf ok';
-      h='Seu carrinho tem <strong>frete grátis</strong> para '+NOMES[u]+'.';
+      h='Seu carrinho tem <strong>frete grátis no Econômico</strong> para '+NOMES[u]+'.';
     }else if(falta>0){
       h='Faltam <strong>'+brl(falta)+'</strong> para o <strong>frete grátis</strong> para '+NOMES[u]+'.'+'<div class="sz-cf-bar" aria-hidden="true"><span style="width:'+pct+'%"></span></div>';
     }else{
