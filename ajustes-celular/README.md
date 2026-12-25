@@ -7,6 +7,7 @@ Ajustes de layout da loja no celular (até 767 px). No computador, no carrinho e
 | Trilha rola junto com a página | produto | apagar a regra 1 do `style.css` |
 | WhatsApp vira botão abaixo do frete; o flutuante some | placa comum | bloco "WhatsApp" do `src.js` |
 | Faixa de temas deslizável | categorias com temas | `seguro(temas)` |
+| Texto da categoria vai para depois da paginação, visível | categorias com descrição | `seguro(descricao)` |
 | Botões de desconto e resumo do pedido | placa comum | bloco "descontos" do `src.js` |
 | Botões e seletores maiores, verde do Comprar mais escuro | todas | regra 6 |
 | Opções legíveis, seleção sempre amarela | produto | regra 7 |

@@ -58,6 +58,24 @@
     nav.addEventListener('click', e => { const a = e.target.closest('a'); if (a) env('clique_tema_celular', { tema_nome: a.textContent }); });
   }
 
+  /* ---------- texto da categoria: depois da paginação, para os produtos subirem ---------- */
+  function descricao() {
+    const sec = d.querySelector('section.page-header'), grade = d.querySelector('.js-product-table');
+    if (!sec || !grade || !/template-category/.test(d.body.className) || d.querySelector('.szaj-desc')) return;
+    const nos = [];
+    for (let e = sec.nextElementSibling; e; e = e.nextElementSibling) { /* só texto solto logo abaixo do título */
+      if (e.classList.contains('szaj-temas')) continue;
+      if (e.contains(grade) || !e.textContent.trim() || !/^(P|DIV)$/.test(e.tagName) || e.querySelector('input,select,button,form,.js-item-product') || /^\s*\d+\s+produtos?\s*$/i.test(e.textContent)) break;
+      nos.push(e);
+    }
+    if (!nos.length) return;
+    let bloco = grade; /* sobe até o bloco que tem os produtos e a paginação, mas não o título */
+    while (bloco.parentElement && !bloco.parentElement.contains(sec)) bloco = bloco.parentElement;
+    if (!bloco.parentElement || bloco.contains(sec)) return;
+    const cx = el('div', 'szaj-desc'); nos.forEach(e => cx.appendChild(e));
+    bloco.parentNode.insertBefore(cx, bloco.nextSibling);
+  }
+
   /* ---------- cards ---------- */
   const PRE = /^(\s*placas?\s+(?:de\s+)?sinaliza[çc][ãa]o\b\s*(?:[-–—:]\s*)?)(\S[\s\S]*)$/i;
   const imp = (e, o) => Object.keys(o).forEach(k => e.style.setProperty(k, o[k], 'important')); /* vence as regras da loja */
@@ -206,7 +224,7 @@
     seguro(home); seguro(lupa);
     window.addEventListener('load', () => seguro(lupa)); window.addEventListener('resize', () => seguro(lupa));
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => seguro(lupa));
-    seguro(temas); seguro(produto); seguro(cards);
+    seguro(temas); seguro(descricao); seguro(produto); seguro(cards);
     let ag = 0; new MutationObserver(() => { if (!ag) ag = setTimeout(() => { ag = 0; seguro(cards); }, 150); }).observe(d.body, { childList: true, subtree: true });
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', iniciar); else iniciar();
