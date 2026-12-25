@@ -3,9 +3,9 @@
 document.addEventListener("submit",function(ev){var f=ev.target;if(!f||!/\/search/.test(f.getAttribute("action")||""))return;var i=f.querySelector("input[name=q]");if(!i)return;
 /* guarda a frase inteira para a placa em cores */try{sessionStorage.setItem("szo_q",i.value.trim())}catch(e){}
 var t=i.value.trim().split(/\s+/),c=t.filter(function(b){b=String(b).normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]/g,"");return b&&!S[b]});if(c.length&&c.length<t.length)i.value=c.join(" ")},true)})();</script>
-<script>(function(){if(window.__szLoader)return;window.__szLoader=1;var B="https://cdn.jsdelivr.net/gh/rhagrillo/sinalizo-loja-scripts@2a2e98d9095ee5c3adfc698bfcb6c2c08c1a66e0/";
+<script>(function(){if(window.__szLoader)return;window.__szLoader=1;var B="https://cdn.jsdelivr.net/gh/rhagrillo/sinalizo-loja-scripts@6a20feb937409db3877603c7b8894af42cd31157/";
 function d(b,c){var a=document.createElement("script");a.src=B+b;a.integrity=c;a.crossOrigin="anonymous";a.async=!0;document.head.appendChild(a)}
-function e(){var p=location.pathname;if(!/^\/(checkout|cart|carrinho)/.test(p)&&window.matchMedia("(max-width:767px)").matches)d("ajustes-celular/dist/ajustes-celular.min.js","sha384-KvcdcexAZ3GWilb4Hun1g0QY9oRjXFzDSN11KFW/TFG+eaK8S/ELurzVYWzymjsM");
+function e(){var p=location.pathname;if(!/^\/(checkout|cart|carrinho)/.test(p)&&window.matchMedia("(max-width:767px)").matches)d("ajustes-celular/dist/ajustes-celular.min.js","sha384-c0306MqEyLHm2B8RRphspkBd2WwX44iwmrlW/E1u7S+bOk8anXAErCmeOkL3vbWY");
 if(/^\/search\/?/.test(p))d("busca-sem-resultado/dist/busca-sem-resultado.min.js","sha384-B+M0QM4TVpGBIY51af5C6437BXPlJ3f/NGPrTbihHrcNdfJzeesQGEu4BqEfV9py");
 if(/^\/produtos\/tarja-e-conteudo\/?$/.test(p)&&/[?&](texto|tarja)=/.test(location.search))d("preenche-personalizado/dist/preenche-personalizado.min.js","sha384-29OuLPd2aofG2gYjyenYz8vtK0dKjRdHYrLHc7bYOFrzIN43TDbfwUq62l6egKWx")}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",e):e()})();</script>
