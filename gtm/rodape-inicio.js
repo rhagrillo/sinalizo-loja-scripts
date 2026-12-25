@@ -3,10 +3,10 @@
 (function () {
   if (window.__szRodape) return; window.__szRodape = 1;
   if (/^\/(checkout|cart|carrinho)/.test(location.pathname)) return;
-  var d = document, MAX = 20;
-  /* ordem das que ficam sempre à vista; se uma sair do menu, entra a próxima da lista completa */
-  var ORDEM = ['placas-para-condominios', 'placas-personalizadas', 'estacionamento', 'transito', 'setores', 'cracha-veicular',
-    'seguranca-e-monitoramento', 'acesso', 'avisos-diversos', 'animais', 'lixo', 'higiene', 'banheiro', 'eletricidade',
+  var d = document;
+  /* só estas ficam sempre à vista, nesta ordem; as outras aparecem em "Ver todas as categorias" */
+  var ORDEM = ['placas-para-condominios', 'placas-personalizadas', 'estacionamento', 'transito', 'cracha-veicular',
+    'avisos-diversos', 'lixo', 'higiene', 'banheiro', 'eletricidade',
     'academia', 'placas-de-rua', 'placas-para-comercio', 'industria', 'meio-ambiente', 'acessorios'];
   var CASA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   var CSS = '.szrd-casa-ico svg{width:18px;height:18px;vertical-align:-3px}' +
@@ -64,9 +64,8 @@
     var por = {}, sel = [];
     cats.forEach(function (x) { por[x.k] = x; });
     ORDEM.forEach(function (k) { if (por[k]) sel.push(por[k]); });
-    cats.forEach(function (x) { if (sel.length < MAX && sel.indexOf(x) < 0) sel.push(x); });
     var g = el('div', 'szrd-g'), b = el('button', 'szrd-mais', 'Ver todas as categorias');
-    sel.slice(0, MAX).forEach(function (x) { var a = el('a', '', x.n); a.href = x.h; g.appendChild(a); });
+    sel.forEach(function (x) { var a = el('a', '', x.n); a.href = x.h; g.appendChild(a); });
     /* direto no elemento: o CSS da loja força a lista aberta com !important */
     function mostra(o) { u.style.setProperty('display', o ? 'block' : 'none', 'important'); if (o) u.style.setProperty('max-height', 'none', 'important'); }
     b.type = 'button'; b.setAttribute('aria-expanded', 'false'); mostra(false);
