@@ -51,6 +51,8 @@
       l.appendChild(a); nav.appendChild(l);
     });
     sec.parentNode.insertBefore(nav, sec.nextSibling);
+    const r = nav.getBoundingClientRect(); /* de ponta a ponta, mesmo dentro de uma caixa com margem */
+    nav.style.marginLeft = -r.left + 'px'; nav.style.marginRight = (r.right - html.clientWidth) + 'px';
     const on = nav.querySelector('[aria-current]');
     if (on) nav.scrollLeft = Math.max(0, on.parentNode.offsetLeft - nav.offsetLeft - 15);
     nav.addEventListener('click', e => { const a = e.target.closest('a'); if (a) env('clique_tema_celular', { tema_nome: a.textContent }); });
@@ -58,15 +60,28 @@
 
   /* ---------- cards ---------- */
   const PRE = /^(\s*placas?\s+(?:de\s+)?sinaliza[çc][ãa]o\b\s*(?:[-–—:]\s*)?)(\S[\s\S]*)$/i;
+  const imp = (e, o) => Object.keys(o).forEach(k => e.style.setProperty(k, o[k], 'important')); /* vence as regras da loja */
+  function botao(c) {
+    if (c.querySelector('.szaj-cta')) return;
+    const rot = e => (e.tagName === 'INPUT' ? e.value : [].map.call(e.childNodes, n => n.nodeType === 3 ? n.nodeValue : '').join('')).trim();
+    const txt = [].filter.call(c.querySelectorAll('input[type=submit],button,a,span,div'), e => /^(comprar|personalizar)$/i.test(rot(e)) && e.getClientRects().length)[0];
+    if (!txt) return;
+    let b = txt; /* o botão é quem tem a cor de fundo */
+    while (b && b !== c && /^(transparent|rgba\(.*,\s*0\))$/.test(getComputedStyle(b).backgroundColor)) b = b.parentElement;
+    if (!b || b === c || b.querySelector('img, .js-item-name, .item-name')) b = txt;
+    b.classList.add('szaj-cta');
+    imp(b, { 'min-height': '44px', height: 'auto', 'box-sizing': 'border-box', 'border-radius': '8px', 'font-size': '14px' });
+    if (b.tagName !== 'INPUT') imp(b, { display: 'flex', 'align-items': 'center', 'justify-content': 'center' });
+    if (txt !== b) imp(txt, { 'font-size': 'inherit', color: 'inherit' });
+    if (/^comprar$/i.test(rot(txt))) imp(b, { background: '#0b7a43', 'border-color': '#0b7a43', color: '#fff' });
+  }
   function cards() {
     const busca = /^\/search/.test(location.pathname); /* a busca lê e reordena pelos nomes: não mexer */
-    d.querySelectorAll('.js-item-product:not([data-szaj])').forEach(c => {
+    d.querySelectorAll('.js-item-product').forEach(c => {
+      botao(c); /* outra tag pode trocar o botão depois: confere sempre */
       const nome = c.querySelector('.js-item-name, .item-name');
-      const cta = c.querySelector('[title^="Compra rápida de"], [aria-label^="Compra rápida de"], .js-addtocart, input[type=submit]');
-      if (!nome && !cta) return;
+      if (busca || !nome || c.hasAttribute('data-szaj')) return;
       c.setAttribute('data-szaj', '1');
-      if (cta) cta.classList.add('szaj-cta');
-      if (busca || !nome) return;
       const t = [].filter.call(nome.childNodes, n => n.nodeType === 3 && n.nodeValue.trim())[0];
       const m = t && t.nodeValue.match(PRE); if (!m) return;
       t.parentNode.insertBefore(el('span', 'szaj-pre', m[1]), t);
@@ -160,6 +175,8 @@
     const ligar = () => {
       const caixa = d.querySelector('[data-sz-frete]'); if (feito || !caixa || !caixa.querySelector('.sz-frete') || !window.IntersectionObserver) return;
       feito = true; html.classList.add('szaj-faixa');
+      /* a loja reserva a altura do banner antigo: solta a caixa e a coluna dela */
+      [caixa, caixa.parentElement].forEach(e => e && imp(e, { height: 'auto', 'min-height': '0', 'aspect-ratio': 'auto' }));
       const textos = () => { /* o bloco se redesenha a cada troca de estado */
         const br = caixa.querySelector('.sz-frete-tit br'); if (br) br.replaceWith(' ');
         const t = caixa.querySelector('.sz-frete-trocar'); if (t && t.textContent !== 'trocar') t.textContent = 'trocar';
