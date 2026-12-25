@@ -19,7 +19,7 @@
     const cam = h => { try { return new URL(h, location.href).pathname; } catch (e) { return ''; } };
     const own = li => li && li.querySelector(':scope > a, :scope > .nav-item-container > a');
     const subUl = li => li && li.querySelector(':scope > ul, :scope > div > ul');
-    const path = location.pathname, cands = [];
+    const path = location.pathname.replace(/\/page\/\d+\/?$/, '/'), cands = []; /* página 2 em diante: mesma categoria */
     d.querySelectorAll('.nav-desktop a').forEach(a => {
       if (cam(a.getAttribute('href')) !== path) return;
       const l = a.closest('li'); if (own(l) === a) cands.push(l);
