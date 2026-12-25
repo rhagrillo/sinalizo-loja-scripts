@@ -193,9 +193,27 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
   }
 
   /* ---------- CARRINHO (página e carrinho lateral) ---------- */
-  var aplicado={};
+  var aplicado={},firme=0,tentativas=0;
+  /* Comprar: a opção em destaque no produto é a que vale no carrinho, mesmo que já tenha sido usada antes */
+  document.addEventListener('click',function(e){
+    var t=e.target;if(!t||!t.closest)return;
+    if(detalhe&&t.closest('.js-addtocart')&&detalhe.contains(t)){
+      var li=detalhe.querySelector('.js-shipping-list-item.sz-fsel');
+      if(li){gravar({code:codigo(li),nome:li.getAttribute('data-szn')||nomeOpcao(li),cep:cepAtual(detalhe),t:Date.now()});firme=Date.now()+10000;tentativas=0;}
+      return;
+    }
+    /* cliente trocou no carrinho: vale a escolha dele, e o produto acompanha */
+    if(!e.isTrusted||t.closest('.js-product-detail'))return;
+    var l=t.closest('.js-shipping-list-item,label'),r=l&&l.querySelector('input[type=radio][name="option"][data-code]');
+    if(!r)return;
+    setTimeout(function(){
+      if(!r.checked)return;
+      firme=0;gravar({code:r.getAttribute('data-code'),nome:nomeOpcao(l),cep:cepAtual((r.closest('.js-shipping-calculator-response')||document).parentNode||document),t:Date.now(),usado:1});
+      if(typeof agendar==='function')agendar();
+    },0);
+  },true);
   function preSelecionar(){
-    var v=ler();if(!v||v.usado||aplicado[v.code+v.t])return;
+    var v=ler();if(!v||((v.usado||aplicado[v.code+v.t])&&(Date.now()>firme||tentativas>3)))return;
     var radios=document.querySelectorAll('input[type=radio][name="option"][data-code]');
     for(var i=0;i<radios.length;i++){
       var r=radios[i];
@@ -207,6 +225,7 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
       aplicado[v.code+v.t]=1;
       v.usado=1;gravar(v);
       if(!r.checked){
+        tentativas++;
         var lab=r.closest('label')||r;
         lab.click();
         if(!r.checked){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}));}

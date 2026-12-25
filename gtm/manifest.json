@@ -19,8 +19,8 @@
  },
  "frete-opcoes-produto": {
   "tag": "Produto - opcoes de frete clicaveis + pre-selecao no carrinho",
-  "bytes": 21724,
-  "integrity": "sha384-ASxM4wU7KjYH7GqjIKg8ObJ2Ndr5TE+CymzxCY1Kto7iB/mCpJ5jM5mBhi4s+U7W",
+  "bytes": 22924,
+  "integrity": "sha384-WnBfIpFey8/lF7ZOWjP6eWxxi/FJfFh0yaYRK4rzMB2kT3Hi9mscIQJBPsnQHUxL",
   "inline": []
  },
  "pagina-404": {
@@ -48,5 +48,11 @@
   "bytes": 27083,
   "integrity": "sha384-RuFwb7+xCl5+YJqM8dr/R1tdAd6ieNSK+8GSkrIZ6Mb8AthcvzxyB8fNdCIRCCX7",
   "inline": []
+ },
+ "carrinho-frete-cupom": {
+  "tag": "Carrinho - frete gratis e cupom em destaque",
+  "inline": [],
+  "bytes": 7860,
+  "integrity": "sha384-F9dspPbvtlQqWmyzImeLcW1guiqazWsR5K8a61JcQaRAslFjgWF6CnpMKs3uu8Dk"
  }
 }

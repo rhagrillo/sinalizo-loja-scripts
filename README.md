@@ -14,7 +14,7 @@ passa a baixar só o que usa.
 |---|---|---|
 | `ajustes-celular/` | Celular: faixa de temas, resumo do pedido, trilha solta, WhatsApp abaixo do frete, botões maiores | todas, até 767 px, menos carrinho e checkout |
 | `busca-sem-resultado/` | Página de busca vazia: correção de digitação, prévia "fazemos sob medida", temas, mais vendidas, WhatsApp | `/search/` sem resultado |
-| `gtm/` | 8 tags grandes migradas do GTM (prévia ao vivo, estúdio, sugestões, painel de temas, regras, CONTEÚDO, frete, 404) | ver `gtm/README.md` |
+| `gtm/` | 9 tags migradas do GTM (prévia ao vivo, estúdio, sugestões, painel de temas, regras, CONTEÚDO, frete, carrinho, 404) | ver `gtm/README.md` |
 | `preenche-personalizado/` | Preenche tarja e conteúdo no anúncio a partir do link da busca | `/produtos/tarja-e-conteudo/?tarja=&texto=` |
 
 ## Como publicar uma mudança
