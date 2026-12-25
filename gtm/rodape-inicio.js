@@ -98,14 +98,20 @@
     });
   }
 
-  /* produto: "Início > Condomínios > Garagem" (a página de categoria já tem) */
+  /* produto no celular: o tema traz "Início >" no caminho do topo, mas escondido. Aqui ele volta a aparecer. */
   function inicio() {
+    if (!window.matchMedia('(max-width:767px)').matches) return;
     var bc = d.querySelector('.js-product-detail .breadcrumbs'), a1 = bc && bc.querySelector('a');
-    if (!a1 || /^in[ií]cio$/i.test(txt(a1))) return;
-    var antes = bc.offsetHeight, a = a1.cloneNode(false), s = bc.querySelector('.separator');
-    a.removeAttribute('id'); a.href = '/'; a.title = 'Página inicial'; a.textContent = 'Início';
-    s = s ? s.cloneNode(true) : el('span', 'separator', '>');
-    a1.parentNode.insertBefore(a, a1); a1.parentNode.insertBefore(s, a1);
+    if (!a1) return;
+    var antes = bc.offsetHeight, a = a1, s;
+    if (/^in[ií]cio$/i.test(txt(a1))) {
+      s = a.nextElementSibling;
+      [a, s].forEach(function (e) { if (e && (e === a || !e.matches('a')) && getComputedStyle(e).display === 'none') e.style.setProperty('display', 'inline', 'important'); });
+    } else {
+      a = a1.cloneNode(false); a.removeAttribute('id'); a.href = '/'; a.textContent = 'Início';
+      s = bc.querySelector('.separator'); s = s ? s.cloneNode(true) : el('span', 'separator', '>');
+      a1.parentNode.insertBefore(a, a1); a1.parentNode.insertBefore(s, a1);
+    }
     var cx = bc.parentElement;
     if (bc.offsetHeight > antes + 4 || cx.scrollWidth > cx.clientWidth + 1) { a.innerHTML = CASA; a.classList.add('szrd-casa-ico'); a.setAttribute('aria-label', 'Página inicial'); } /* não coube: vira casinha */
   }
