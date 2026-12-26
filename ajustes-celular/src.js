@@ -100,12 +100,20 @@
     const nome = nomeDe(c); if (!nome) return;
     if (!nome.szajL) { nome.szajL = 1; imp(nome, { 'font-size': '14px', 'line-height': '20px', 'font-weight': '600', color: '#1a1a1a', 'min-height': '40px', 'max-height': '40px', height: 'auto', opacity: '1' }); }
     c.querySelectorAll('*').forEach(e => { /* código e desconto entram depois, por outras tags */
-      if (e.szajL || e.contains(nome) || nome.contains(e)) return;
+      if (e.contains(nome) || nome.contains(e) || e.closest('del,s,.szaj-cta')) return;
+      if (!e.szajP && /R\$|pix/i.test(e.textContent)) { /* "no Pix": texto direto do elemento ou conteúdo vindo do CSS da loja */
+        const proprio = [].some.call(e.childNodes, n => n.nodeType === 3 && /pix/i.test(n.nodeValue));
+        const css = /pix/i.test(getComputedStyle(e, '::after').content + getComputedStyle(e, '::before').content);
+        if (proprio) imp(e, { color: VERDE });
+        if (css) e.classList.add('szaj-px');
+        if (proprio || css) e.szajP = 1;
+      }
+      if (e.szajL) return;
       const t = e.textContent.replace(/\s+/g, ' ').trim();
       if (/^até \d+ ?% off( em quantidade)?$/i.test(t)) [e].concat([].slice.call(e.querySelectorAll('*'))).forEach(x => { x.szajL = 1; imp(x, { color: '#8a5200' }); });
       else if (/^(R\$ ?[\d.,]+)?( ?no pix)?$/i.test(t) && t && !e.closest('del,s,.szaj-cta')) { /* só o que já é verde: o "no Pix" pode vir do CSS da loja */
         const k = (getComputedStyle(e).color.match(/\d+/g) || []).map(Number);
-        if (k[1] > k[0] + 40 && k[1] > k[2] + 20) { e.szajL = 1; imp(e, { color: VERDE }); e.classList.add('szaj-px'); }
+        if (k[1] > k[0] + 40 && k[1] > k[2] + 20) { e.szajL = 1; imp(e, { color: VERDE }); }
       }
     });
   }
