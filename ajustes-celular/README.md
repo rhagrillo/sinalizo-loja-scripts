@@ -12,6 +12,10 @@ Ajustes de layout da loja no celular (até 767 px). No computador, no carrinho e
 | Botões e seletores maiores, verde do Comprar mais escuro | todas | regra 6 |
 | Opções legíveis, seleção sempre amarela | produto | regra 7 |
 | Nome do card sem "Placa Sinalização" (o texto continua na página, só escondido) | vitrines e categorias, menos a busca | `seguro(cards)` |
+| Nome, desconto e preço dos cards mais legíveis | vitrines e categorias | `leitura(c)` |
+| Botões da mesma linha na mesma altura | vitrines e categorias | `alinhar()` |
+| "Personalizar" leva à página do produto (a compra rápida não tem campo de texto) | cards com "personaliz" no nome | `personalizar(c)` e `cliquePers` |
+| "Ver todas" em Placas Personalizadas | home | `seguro(verTodas)` |
 | Banner de frete com cerca de metade da altura | home | regra 9 |
 | Faixa amarela só depois que o banner sai da tela | home | `seguro(home)` |
 | Lupa da busca centralizada (mede e corrige) | todas | `seguro(lupa)` |

@@ -93,11 +93,61 @@
     if (txt !== b) imp(txt, { 'font-size': 'inherit', color: 'inherit' });
     if (/^comprar$/i.test(rot(txt))) imp(b, { background: '#0b7a43', 'border-color': '#0b7a43', color: '#fff' });
   }
+  const direto = e => [].map.call(e.childNodes, n => n.nodeType === 3 ? n.nodeValue : '').join('').trim();
+  const VERDE = '#0b7a43';
+  const nomeDe = c => c.querySelector('.js-item-name, .item-name');
+  /* nome, desconto e preço legíveis; o tema não dá classe própria a todos, então acha pelo texto */
+  function leitura(c) {
+    const nome = nomeDe(c); if (!nome) return;
+    if (!nome.szajL) { nome.szajL = 1; imp(nome, { 'font-size': '14px', 'line-height': '20px', 'font-weight': '600', color: '#1a1a1a', 'min-height': '40px', 'max-height': '40px', height: 'auto', opacity: '1' }); }
+    c.querySelectorAll('div,span,p,strong,b,small').forEach(e => { /* código e desconto entram depois, por outras tags */
+      if (e.szajL || e.contains(nome) || nome.contains(e)) return; const t = direto(e); if (!t) return; e.szajL = 1;
+      if (/^até\s+\d+\s*%\s*off/i.test(t)) imp(e, { color: '#8a5200' });
+      else if (/^no pix$/i.test(t) || /^R\$\s*[\d.,]+(\s+no pix)?$/i.test(t) && /no pix/i.test(e.parentElement.textContent) && !e.closest('del,s,.js-compare-price-display,.price-compare')) imp(e, { color: VERDE });
+    });
+  }
+  /* placa que pede texto: a compra rápida não tem campo de texto, então o botão leva à página do produto */
+  const ehPers = c => { const n = nomeDe(c); return !!n && /personaliz/i.test(n.textContent); };
+  function personalizar(c) {
+    const b = c.querySelector('.szaj-cta'); if (!b || !ehPers(c)) return;
+    [b].concat([].slice.call(b.querySelectorAll('*'))).forEach(e => {
+      if (e.tagName === 'INPUT') { if (/^comprar$/i.test(e.value.trim())) e.value = 'Personalizar'; return; }
+      e.childNodes.forEach(n => { if (n.nodeType === 3 && /^\s*comprar\s*$/i.test(n.nodeValue)) n.nodeValue = 'Personalizar'; });
+    });
+    for (let e = b; e && e !== c; e = e.parentElement) ['title', 'aria-label'].forEach(k => { const v = e.getAttribute(k); if (v && /^compra rápida de/i.test(v)) e.setAttribute(k, v.replace(/^compra rápida de/i, 'Personalizar')); });
+  }
+  function cliquePers(ev) {
+    const b = ev.target.closest && ev.target.closest('.szaj-cta'), c = b && b.closest('.js-item-product'); if (!c || !ehPers(c)) return;
+    const a = c.querySelector('a[href*="/produtos/"]'); if (!a) return; /* sem endereço: fica como hoje */
+    ev.preventDefault(); ev.stopImmediatePropagation(); env('clique_personalizar_card', { produto: a.pathname }); location.href = a.href;
+  }
+  /* cards da mesma linha: botões na mesma altura (mede do nome ao botão; não depende da foto carregar) */
+  function alinhar() {
+    const linhas = [];
+    d.querySelectorAll('.js-item-product').forEach(c => {
+      const b = c.querySelector('.szaj-cta'), n = nomeDe(c); if (!b || !n || !c.getClientRects().length) return;
+      const m = b.szajM || 0, y = n.getBoundingClientRect().top, topo = c.getBoundingClientRect().top;
+      const h = b.getBoundingClientRect().top - y - m, cx = c.parentElement.parentElement;
+      let l = linhas.filter(x => x.cx === cx && Math.abs(x.topo - topo) < 4)[0]; if (!l) linhas.push(l = { cx, topo, it: [] });
+      l.it.push({ b, h });
+    });
+    linhas.forEach(l => { const mx = Math.max.apply(null, l.it.map(x => x.h)); l.it.forEach(x => {
+      const m = Math.round(mx - x.h); if (m === (x.b.szajM || 0) || m > 80) return; if (x.b.szajB == null) x.b.szajB = parseFloat(getComputedStyle(x.b).marginTop) || 0;
+      x.b.szajM = m; imp(x.b, { 'margin-top': (x.b.szajB + m) + 'px' });
+    }); });
+  }
+  function verTodas() {
+    if (location.pathname !== '/' || d.querySelector('.szaj-vt')) return;
+    const h = [].filter.call(d.querySelectorAll('h2'), e => /^placas personalizadas$/i.test(e.textContent.trim()) && !e.querySelector('a') && !e.closest('a'))[0]; if (!h) return;
+    const cx = el('div', 'szaj-vt'), a = el('a', '', 'Ver todas'); a.href = '/placas-personalizadas/'; a.setAttribute('aria-label', 'Ver todas as placas personalizadas');
+    h.parentNode.insertBefore(cx, h); cx.appendChild(h); cx.appendChild(a);
+  }
   function cards() {
     const busca = /^\/search/.test(location.pathname); /* a busca lê e reordena pelos nomes: não mexer */
     d.querySelectorAll('.js-item-product').forEach(c => {
       botao(c); /* outra tag pode trocar o botão depois: confere sempre */
-      const nome = c.querySelector('.js-item-name, .item-name');
+      leitura(c); personalizar(c);
+      const nome = nomeDe(c);
       if (busca || !nome || c.hasAttribute('data-szaj')) return;
       c.setAttribute('data-szaj', '1');
       const t = [].filter.call(nome.childNodes, n => n.nodeType === 3 && n.nodeValue.trim())[0];
@@ -105,6 +155,7 @@
       t.parentNode.insertBefore(el('span', 'szaj-pre', m[1]), t);
       t.nodeValue = m[2].charAt(0).toUpperCase() + m[2].slice(1);
     });
+    alinhar();
   }
 
   /* ---------- produto (placas comuns) ---------- */
@@ -225,7 +276,8 @@
     seguro(home); seguro(lupa);
     window.addEventListener('load', () => seguro(lupa)); window.addEventListener('resize', () => seguro(lupa));
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => seguro(lupa));
-    seguro(temas); seguro(descricao); seguro(produto); seguro(cards);
+    seguro(temas); seguro(descricao); seguro(produto); seguro(verTodas); seguro(cards);
+    d.addEventListener('click', cliquePers, true); window.addEventListener('load', () => seguro(alinhar)); window.addEventListener('resize', () => seguro(alinhar));
     let ag = 0; new MutationObserver(() => { if (!ag) ag = setTimeout(() => { ag = 0; seguro(cards); }, 150); }).observe(d.body, { childList: true, subtree: true });
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', iniciar); else iniciar();
