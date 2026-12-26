@@ -62,3 +62,9 @@ Ao trocar o commit de um arquivo, edite só a URL e o integrity no carregador e 
 - Computador: uma pessoa só, placas em fila e lista à direita (cerca de 310 px de altura; antes, 600). Celular: igual ao de antes.
 - Pedestal e estaca: pessoa inteira. Placas na parede: pessoa cortada na altura das pernas, para as placas ficarem maiores.
 - A tag do GTM mantém o acionador de DOM pronto nas páginas de produto. Para desfazer, republicar a versão 135 (código inteiro na tag).
+
+## Pedestal e frete grátis (26/12/2026)
+
+Regra da loja (confirmada pelo Rafael): um pedestal no carrinho tira o frete grátis do pedido inteiro. Quem cobra é a Nuvemshop;
+os scripts só mostram o aviso certo. `carrinho-frete-cupom.js` troca o "Faltam R$..." pelo aviso do pedestal, e
+`frete-opcoes-produto.js` avisa na página das outras placas quando já há pedestal no carrinho. Detecção: link do item com "pedestal".

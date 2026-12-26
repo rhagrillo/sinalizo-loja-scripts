@@ -59,6 +59,12 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
       for(var i=0;i<tr.length;i++){var p=tr[i].textContent.match(/(\d+)\s*%\s*OFF/i),n=tr[i].textContent.match(/Comprando\s+(\d+)\s+unidades?\s+ou\s+mais/i);if(p&&n&&q>=+n[1])pct=Math.max(pct,+p[1]);}
       return {cheio:u*q,liquido:Math.round(u*q*(100-pct))/100,carrinho:num(txt(document.querySelector('.js-cart-subtotal')))};
     };
+    /* regra da loja: um pedestal no carrinho tira o frete grátis do pedido inteiro */
+    var pedestalNoCarrinho=function(){
+      var as=document.querySelectorAll('#modal-cart a[href*="/produtos/"]');
+      for(var i=0;i<as.length;i++)if(/pedestal/i.test((as[i].getAttribute('href')||'').split('?')[0]+' '+as[i].textContent))return true;
+      return false;
+    };
     var arrumarItem=function(li){
       if(li.hasAttribute('data-szfx'))return;
       li.setAttribute('data-szn',nomeOpcao(li));li.setAttribute('data-szfx','1');
@@ -140,6 +146,7 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
       var preco=economico&&economico.querySelector('.szfx-p'),gratis=!!(preco&&preco.classList.contains('gr'));
       var antes=preco&&preco.querySelector('.szfx-d'),falso=false;
       if(/pedestal/i.test(txt(detalhe.querySelector('h1'))))s='Pedestais não participam do frete grátis.';
+      else if(x.carrinho>0&&pedestalNoCarrinho()){s='Com pedestal no carrinho, o pedido não tem frete grátis.';falso=gratis&&!!antes;}
       else if(!cep){b=min?'Frete grátis para '+NOMES[uf]+' acima de R$ '+min+'.':'Frete grátis a partir de R$ 99.';s=' Digite o CEP para ver prazo e valor.';}
       else if(min&&gratis&&x.liquido>=min){ok=true;b='Frete grátis';s=' no envio Econômico para '+NOMES[uf];} /* só esta seleção já passa do mínimo: vale mesmo com itens no carrinho */
       else if(!min||!x.cheio||x.carrinho>0){b='Frete grátis para '+NOMES[uf]+' acima de R$ '+min;s=', já com os descontos.';}
@@ -191,6 +198,7 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
     if(window.MutationObserver){
       new MutationObserver(agendar).observe(detalhe,{childList:true,subtree:true,characterData:true});
       var sub=document.querySelector('.js-cart-subtotal');if(sub)new MutationObserver(agendar).observe(sub,{childList:true,subtree:true,characterData:true});
+      var mc=document.getElementById('modal-cart'),tinha=pedestalNoCarrinho();if(mc)new MutationObserver(function(){var t=pedestalNoCarrinho();if(t!==tinha){tinha=t;agendar();}}).observe(mc,{childList:true,subtree:true});
       var faixa=document.querySelector('.sz-fb');if(faixa)new MutationObserver(agendar).observe(faixa,{childList:true});
     }
     try{marcar();}catch(e){if(window.console)console.error('[frete]',e);}

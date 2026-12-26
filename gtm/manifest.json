@@ -19,8 +19,8 @@
  },
  "frete-opcoes-produto": {
   "tag": "Produto - opcoes de frete clicaveis + pre-selecao no carrinho",
-  "bytes": 23673,
-  "integrity": "sha384-yKLudnGdiTIi8JsnBYg2N7qDHMo5vrnA0R6/YXG1leBLTf/72+9H9Tx7roLf0Q9X",
+  "bytes": 24400,
+  "integrity": "sha384-+84pIov8LleFrwIyUQ2mt60qMdCZK68WcCKEIPviIO6j+7bx4NjLGNRigIFJYmJz",
   "inline": []
  },
  "pagina-404": {
@@ -52,8 +52,8 @@
  "carrinho-frete-cupom": {
   "tag": "Carrinho - frete gratis e cupom em destaque",
   "inline": [],
-  "bytes": 7874,
-  "integrity": "sha384-7cjtCx8cnHtra31zydKhhAT9vC5e/HOfDEIDo5lv+eC/dLIo7pVRs+NyIyR8i+ON"
+  "bytes": 8402,
+  "integrity": "sha384-diIZdjRFjS1eCdeKo3o0Aaaugnl/2eZZzEawV7qXOzL3tXWwp+QVpMkPSE7R2tEJ"
  },
  "rodape-inicio": {
   "tag": "Rodape acordeao (celular)",

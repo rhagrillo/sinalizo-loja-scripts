@@ -34,6 +34,13 @@
     return achou;
   }
 
+  /* regra da loja: um pedestal no carrinho tira o frete grátis do pedido inteiro */
+  function temPedestal(m){
+    var as=m.querySelectorAll('a[href*="/produtos/"]');
+    for(var i=0;i<as.length;i++)if(/pedestal/i.test((as[i].getAttribute('href')||'').split('?')[0]+' '+as[i].textContent))return true;
+    return false;
+  }
+
   function frete(m){
     var alvo=m.querySelector('.js-fulfillment-info');alvo=alvo&&alvo.closest('.cart-row');
     if(!alvo){alvo=m.querySelector('.cart-totals-container');}
@@ -45,16 +52,18 @@
     var u=uf(m),r=u?regra(u):null,h;
     if(c<=0){box.style.display='none';return;}
     box.style.display='';
+    var g=envioGratis(m);
+    if(g!==true&&temPedestal(m)){pinta(box,'sz-cf','<strong>Pedestais não participam do frete grátis.</strong> Com pedestal no carrinho, o frete é cobrado no pedido inteiro.');return;}
     if(!r){pinta(box,'sz-cf','<strong>Frete grátis a partir de R$ 99.</strong> <a href="/frete-gratis/">Veja o valor para o seu estado</a>');return;}
     var falta=r.min-c,pct=Math.max(4,Math.min(100,Math.round(c/r.min*100)));
-    var g=envioGratis(m),cls='sz-cf';
+    var cls='sz-cf';
     if(g===true||(falta<=0&&g===null)){
       cls='sz-cf ok';
       h='Seu carrinho tem <strong>frete grátis no Econômico</strong> para '+NOMES[u]+'.';
     }else if(falta>0){
       h='Faltam <strong>'+brl(falta)+'</strong> para o <strong>frete grátis</strong> para '+NOMES[u]+'.'+'<div class="sz-cf-bar" aria-hidden="true"><span style="width:'+pct+'%"></span></div>';
     }else{
-      /* passou do valor, mas a loja está cobrando (pedestal, por exemplo): não prometer */
+      /* passou do valor, mas a loja está cobrando (outra restrição da loja): não prometer */
       h='<strong>Frete grátis</strong> para '+NOMES[u]+' acima de R$ '+r.min+'. <a href="/frete-gratis/">Veja as condições</a>';
     }
     pinta(box,cls,h);
