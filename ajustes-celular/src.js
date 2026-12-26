@@ -93,17 +93,20 @@
     if (txt !== b) imp(txt, { 'font-size': 'inherit', color: 'inherit' });
     if (/^comprar$/i.test(rot(txt))) imp(b, { background: '#0b7a43', 'border-color': '#0b7a43', color: '#fff' });
   }
-  const direto = e => [].map.call(e.childNodes, n => n.nodeType === 3 ? n.nodeValue : '').join('').trim();
   const VERDE = '#0b7a43';
   const nomeDe = c => c.querySelector('.js-item-name, .item-name');
   /* nome, desconto e preço legíveis; o tema não dá classe própria a todos, então acha pelo texto */
   function leitura(c) {
     const nome = nomeDe(c); if (!nome) return;
     if (!nome.szajL) { nome.szajL = 1; imp(nome, { 'font-size': '14px', 'line-height': '20px', 'font-weight': '600', color: '#1a1a1a', 'min-height': '40px', 'max-height': '40px', height: 'auto', opacity: '1' }); }
-    c.querySelectorAll('div,span,p,strong,b,small').forEach(e => { /* código e desconto entram depois, por outras tags */
-      if (e.szajL || e.contains(nome) || nome.contains(e)) return; const t = direto(e); if (!t) return; e.szajL = 1;
-      if (/^até\s+\d+\s*%\s*off/i.test(t)) imp(e, { color: '#8a5200' });
-      else if (/^no pix$/i.test(t) || /^R\$\s*[\d.,]+(\s+no pix)?$/i.test(t) && /no pix/i.test(e.parentElement.textContent) && !e.closest('del,s,.js-compare-price-display,.price-compare')) imp(e, { color: VERDE });
+    c.querySelectorAll('*').forEach(e => { /* código e desconto entram depois, por outras tags */
+      if (e.szajL || e.contains(nome) || nome.contains(e)) return;
+      const t = e.textContent.replace(/\s+/g, ' ').trim();
+      if (/^até \d+ ?% off( em quantidade)?$/i.test(t)) [e].concat([].slice.call(e.querySelectorAll('*'))).forEach(x => { x.szajL = 1; imp(x, { color: '#8a5200' }); });
+      else if (/^(R\$ ?[\d.,]+)?( ?no pix)?$/i.test(t) && t && !e.closest('del,s,.szaj-cta')) { /* só o que já é verde: o "no Pix" pode vir do CSS da loja */
+        const k = (getComputedStyle(e).color.match(/\d+/g) || []).map(Number);
+        if (k[1] > k[0] + 40 && k[1] > k[2] + 20) { e.szajL = 1; imp(e, { color: VERDE }); }
+      }
     });
   }
   /* placa que pede texto: a compra rápida não tem campo de texto, então o botão leva à página do produto */
