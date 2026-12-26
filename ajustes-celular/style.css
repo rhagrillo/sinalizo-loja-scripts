@@ -10,7 +10,7 @@
 .szaj-pre{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .szaj-cta{cursor:pointer}
 .szaj-cta:hover{filter:brightness(.92)}
-.szaj-cta-p svg{display:none!important}
+.szaj-cta-p svg,.szaj-cta-p~svg,.szaj-cta-p~* svg{display:none!important}
 /* B. computador: o que é só do celular some se a janela for alargada; o painel "+ Categorias" fechado não cria rolagem lateral */
 @media (min-width:768px){
 body{overflow-x:clip}
