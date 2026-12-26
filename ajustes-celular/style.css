@@ -11,11 +11,14 @@
 .szaj-cta{cursor:pointer}
 .szaj-cta:hover{filter:brightness(.92)}
 .szaj-cta-p svg,.szaj-cta-p~svg,.szaj-cta-p~* svg{display:none!important}
+.szaj-ci~svg{display:none!important}
+.szaj-ci.szaj-ci{background-image:none!important}
 /* B. computador: o que é só do celular some se a janela for alargada; o painel "+ Categorias" fechado não cria rolagem lateral */
 @media (min-width:768px){
 body{overflow-x:clip}
 .szaj-temas,.szaj-zap,.szaj-buy{display:none!important}
 .szaj-vt{padding-right:0}
+.szaj-ci.szaj-ci:not(.szaj-cta-p){padding-left:0!important;padding-right:20px!important;text-align:center!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1.5 9.5h21M4 9.5l2 12h12l2-12M7 9l4-6.5M17 9l-4-6.5M9.5 13.5v4M14.5 13.5v4'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-size:16px 16px!important;background-position:calc(50% + 40px) 50%!important}
 }
 /* C. celular */
 @media (max-width:767px){

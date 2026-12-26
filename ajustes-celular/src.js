@@ -93,7 +93,9 @@
     imp(b, { 'min-height': '44px', height: 'auto', 'box-sizing': 'border-box', 'border-radius': '8px', 'font-size': '14px' });
     if (b.tagName !== 'INPUT') imp(b, { display: 'flex', 'align-items': 'center', 'justify-content': 'center' });
     if (txt !== b) imp(txt, { 'font-size': 'inherit', color: 'inherit' });
-    if (/^comprar$/i.test(rot(txt))) imp(b, { background: '#0b7a43', 'border-color': '#0b7a43', color: '#fff' });
+    /* sem compra rápida, o tema põe a cesta solta ao lado do <input>, em posição fixa: troca por uma presa ao botão (style.css) */
+    if (/^(INPUT|BUTTON)$/.test(txt.tagName) && [].some.call(txt.parentElement.children, e => e.tagName.toLowerCase() === 'svg')) txt.classList.add('szaj-ci');
+    if (/^comprar$/i.test(rot(txt))) imp(b, Object.assign(b.classList.contains('szaj-ci') ? { 'background-color': '#0b7a43' } : { background: '#0b7a43' }, { 'border-color': '#0b7a43', color: '#fff' }));
   }
   const VERDE = '#0b7a43';
   const nomeDe = c => c.querySelector('.js-item-name, .item-name');
