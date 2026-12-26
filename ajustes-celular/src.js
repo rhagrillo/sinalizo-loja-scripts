@@ -105,7 +105,7 @@
       if (/^até \d+ ?% off( em quantidade)?$/i.test(t)) [e].concat([].slice.call(e.querySelectorAll('*'))).forEach(x => { x.szajL = 1; imp(x, { color: '#8a5200' }); });
       else if (/^(R\$ ?[\d.,]+)?( ?no pix)?$/i.test(t) && t && !e.closest('del,s,.szaj-cta')) { /* só o que já é verde: o "no Pix" pode vir do CSS da loja */
         const k = (getComputedStyle(e).color.match(/\d+/g) || []).map(Number);
-        if (k[1] > k[0] + 40 && k[1] > k[2] + 20) { e.szajL = 1; imp(e, { color: VERDE }); }
+        if (k[1] > k[0] + 40 && k[1] > k[2] + 20) { e.szajL = 1; imp(e, { color: VERDE }); e.classList.add('szaj-px'); }
       }
     });
   }
