@@ -78,6 +78,8 @@
 
   /* ---------- cards ---------- */
   const PRE = /^(\s*placas?\s+(?:de\s+)?sinaliza[çc][ãa]o\b\s*(?:[-–—:]\s*)?)(\S[\s\S]*)$/i;
+  /* no bloco Placas Personalizadas da home o título da seção já diz isso */
+  const PREP = /^(\s*placas?\s+(?:de\s+sinaliza[çc][ãa]o\s+)?personaliz(?:[áa]ve(?:l|is)|adas?)\s*(?:[-–—:]\s*|de\s+)?)(\S[\s\S]*)$/i;
   const imp = (e, o) => Object.keys(o).forEach(k => e.style.setProperty(k, o[k], 'important')); /* vence as regras da loja */
   function botao(c) {
     if (c.querySelector('.szaj-cta')) return;
@@ -98,7 +100,7 @@
   /* nome, desconto e preço legíveis; o tema não dá classe própria a todos, então acha pelo texto */
   function leitura(c) {
     const nome = nomeDe(c); if (!nome) return;
-    if (!nome.szajL) { nome.szajL = 1; imp(nome, { 'font-size': '14px', 'line-height': '20px', 'font-weight': '600', color: '#1a1a1a', 'min-height': '40px', 'max-height': '40px', height: 'auto', opacity: '1' }); }
+    if (!nome.szajL) nome.szajL = 1; /* tamanho fixo de duas linhas: style.css */
     c.querySelectorAll('*').forEach(e => { /* código e desconto entram depois, por outras tags */
       if (e.contains(nome) || nome.contains(e) || e.closest('del,s,.szaj-cta')) return;
       if (!e.szajP && /^\s*$|R\$|pix/i.test(e.textContent)) { /* "no Pix": texto direto do elemento ou conteúdo vindo do CSS da loja */
@@ -132,37 +134,52 @@
     const a = c.querySelector('a[href*="/produtos/"]'); if (!a) return; /* sem endereço: fica como hoje */
     ev.preventDefault(); ev.stopImmediatePropagation(); env('clique_personalizar_card', { produto: a.pathname }); location.href = a.href;
   }
-  /* cards da mesma linha: botões na mesma altura (mede do nome ao botão; não depende da foto carregar) */
+  /* todos os cards do bloco com a mesma altura. Usa offsetTop, que ignora a animação de entrada do tema, e nunca encolhe:
+     medir pela tela durante a rolagem fazia os cards mudarem de tamanho */
+  const posY = e => { let y = 0; while (e) { y += e.offsetTop; e = e.offsetParent; } return y; };
   function alinhar() {
-    const linhas = [];
+    const blocos = new Map();
     d.querySelectorAll('.js-item-product').forEach(c => {
       const b = c.querySelector('.szaj-cta'), n = nomeDe(c); if (!b || !n || !c.getClientRects().length) return;
-      const m = b.szajM || 0, y = n.getBoundingClientRect().top, topo = c.getBoundingClientRect().top;
-      const h = b.getBoundingClientRect().top - y - m, cx = c.parentElement.parentElement;
-      let l = linhas.filter(x => x.cx === cx && Math.abs(x.topo - topo) < 4)[0]; if (!l) linhas.push(l = { cx, topo, it: [] });
-      l.it.push({ b, h });
+      const h = posY(b) - posY(n) - (b.szajM || 0), cx = c.parentElement.parentElement;
+      if (!blocos.has(cx)) blocos.set(cx, []); blocos.get(cx).push({ b, h });
     });
-    linhas.forEach(l => { const mx = Math.max.apply(null, l.it.map(x => x.h)); l.it.forEach(x => {
+    blocos.forEach((it, cx) => { const mx = cx.szajMx = Math.max(cx.szajMx || 0, Math.max.apply(null, it.map(x => x.h))); it.forEach(x => {
       const m = Math.round(mx - x.h); if (m === (x.b.szajM || 0) || m > 80) return; if (x.b.szajB == null) x.b.szajB = parseFloat(getComputedStyle(x.b).marginTop) || 0;
       x.b.szajM = m; imp(x.b, { 'margin-top': (x.b.szajB + m) + 'px' });
     }); });
   }
+  let larg = window.innerWidth; /* no iPhone a barra do navegador encolhe ao rolar e dispara resize: só vale se a largura mudar */
+  function redimensionar() {
+    if (window.innerWidth === larg) return; larg = window.innerWidth;
+    d.querySelectorAll('.js-item-product').forEach(c => { c.parentElement.parentElement.szajMx = 0; }); alinhar();
+  }
+  /* sem a animação de entrada do tema: o card já aparece no lugar */
+  function parado(c) {
+    if (c.szajA) return; c.szajA = 1;
+    [c.parentElement, c].concat([].slice.call(c.children)).forEach(e => {
+      const k = getComputedStyle(e); if (k.position === 'absolute') return;
+      if (+k.opacity < 1 || k.transform !== 'none' || k.animationName !== 'none') imp(e, { opacity: '1', transform: 'none', animation: 'none', transition: 'none' });
+    });
+  }
   function verTodas() {
     if (location.pathname !== '/' || d.querySelector('.szaj-vt')) return;
     const h = [].filter.call(d.querySelectorAll('h2'), e => /^placas personalizadas$/i.test(e.textContent.trim()) && !e.querySelector('a') && !e.closest('a'))[0]; if (!h) return;
+    let bl = h.parentElement; while (bl && bl !== d.body && !bl.querySelector('.js-item-product')) bl = bl.parentElement;
+    if (bl && bl !== d.body) bl.setAttribute('data-szaj-pers', '1');
     const cx = el('div', 'szaj-vt'), a = el('a', '', 'Ver todas'); a.href = '/placas-personalizadas/'; a.setAttribute('aria-label', 'Ver todas as placas personalizadas');
     h.parentNode.insertBefore(cx, h); cx.appendChild(h); cx.appendChild(a);
   }
   function cards() {
     const busca = /^\/search/.test(location.pathname); /* a busca lê e reordena pelos nomes: não mexer */
     d.querySelectorAll('.js-item-product').forEach(c => {
-      botao(c); /* outra tag pode trocar o botão depois: confere sempre */
+      parado(c); botao(c); /* outra tag pode trocar o botão depois: confere sempre */
       leitura(c); personalizar(c);
       const nome = nomeDe(c);
       if (busca || !nome || c.hasAttribute('data-szaj')) return;
       c.setAttribute('data-szaj', '1');
       const t = [].filter.call(nome.childNodes, n => n.nodeType === 3 && n.nodeValue.trim())[0];
-      const m = t && t.nodeValue.match(PRE); if (!m) return;
+      const m = t && t.nodeValue.match(c.closest('[data-szaj-pers]') ? PREP : PRE); if (!m) return;
       t.parentNode.insertBefore(el('span', 'szaj-pre', m[1]), t);
       t.nodeValue = m[2].charAt(0).toUpperCase() + m[2].slice(1);
     });
@@ -288,8 +305,11 @@
     window.addEventListener('load', () => seguro(lupa)); window.addEventListener('resize', () => seguro(lupa));
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => seguro(lupa));
     seguro(temas); seguro(descricao); seguro(produto); seguro(verTodas); seguro(cards);
-    d.addEventListener('click', cliquePers, true); window.addEventListener('load', () => seguro(alinhar)); window.addEventListener('resize', () => seguro(alinhar));
-    let ag = 0; new MutationObserver(() => { if (!ag) ag = setTimeout(() => { ag = 0; seguro(cards); }, 150); }).observe(d.body, { childList: true, subtree: true });
+    d.addEventListener('click', cliquePers, true); window.addEventListener('load', () => seguro(alinhar)); window.addEventListener('resize', () => seguro(redimensionar));
+    let ag = 0; new MutationObserver(ms => {
+      if (ms.some(m => [].some.call(m.addedNodes, n => n.nodeType === 1 && (n.matches('.js-item-product') || n.querySelector('.js-item-product'))))) seguro(cards); /* produtos novos: antes de aparecerem */
+      if (!ag) ag = setTimeout(() => { ag = 0; seguro(cards); }, 150);
+    }).observe(d.body, { childList: true, subtree: true });
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 })();
