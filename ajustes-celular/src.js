@@ -1,9 +1,9 @@
-/* Ajustes da loja no celular (até 767 px). Ver README.md desta pasta. */
+/* Ajustes da loja: cards, compra rápida e menus em qualquer largura; o resto só no celular (até 767 px). Ver README.md. */
 (function () {
   if (window.__szAjustes) return; window.__szAjustes = 1;
-  if (!window.matchMedia('(max-width:767px)').matches) return;
   if (/^\/(checkout|cart|carrinho)/.test(location.pathname)) return;
 
+  const cel = window.matchMedia('(max-width:767px)');
   const d = document, html = d.documentElement;
   const css = d.createElement('style'); css.setAttribute('data-sz', 'ajustes-celular'); css.textContent = '__CSS__'; d.head.appendChild(css);
   const env = (n, p) => { try { if (window.gtag) window.gtag('event', n, p); } catch (e) {} };
@@ -123,6 +123,7 @@
   const ehPers = c => { const n = nomeDe(c); return !!n && /personaliz/i.test(n.textContent); };
   function personalizar(c) {
     const b = c.querySelector('.szaj-cta'); if (!b || !ehPers(c)) return;
+    b.classList.add('szaj-cta-p');
     [b].concat([].slice.call(b.querySelectorAll('*'))).forEach(e => {
       if (e.tagName === 'INPUT') { if (/^comprar$/i.test(e.value.trim())) e.value = 'Personalizar'; return; }
       e.childNodes.forEach(n => { if (n.nodeType === 3 && /^\s*comprar\s*$/i.test(n.nodeValue)) n.nodeValue = 'Personalizar'; });
@@ -183,7 +184,44 @@
       t.parentNode.insertBefore(el('span', 'szaj-pre', m[1]), t);
       t.nodeValue = m[2].charAt(0).toUpperCase() + m[2].slice(1);
     });
-    alinhar();
+    alinhar(); janela();
+  }
+
+  /* ---------- compra rápida: preço no Pix verde e botão no mesmo verde da loja ---------- */
+  function janela() {
+    d.querySelectorAll('.js-addtocart').forEach(b => {
+      const m = b.closest('[id*="quick"],[class*="quick"],[class*="modal"]'); if (!m || b.closest('.js-item-product,.js-product-detail')) return;
+      imp(b, { background: VERDE, 'border-color': VERDE, color: '#fff' });
+      m.querySelectorAll('*').forEach(e => {
+        if (e.szajP || !/R\$/.test([].map.call(e.childNodes, n => n.nodeType === 3 ? n.nodeValue : '').join(''))) return;
+        const k = (getComputedStyle(e).color.match(/\d+/g) || []).map(Number); /* só o que está em laranja */
+        if (k[0] > 190 && k[1] > 90 && k[1] < 200 && k[2] < 90) { e.szajP = 1; imp(e, { color: VERDE }); }
+      });
+    });
+  }
+
+  /* ---------- menus ---------- */
+  function menus() {
+    /* menu lateral: a lista da Nuvemshop tem dois "Categorias"; fica o da página /categorias/ */
+    d.querySelectorAll('ul').forEach(ul => {
+      if (ul.closest('.nav-desktop,.js-nav-desktop-list,footer')) return;
+      const a = [].map.call(ul.children, li => li.querySelector('a')).filter(x => x && /^\s*Categorias\s*$/.test(x.textContent));
+      const abre = a.filter(x => /^#?$/.test(x.getAttribute('href') || ''))[0], pag = a.filter(x => /\/categorias\/?$/.test(x.getAttribute('href') || ''))[0];
+      if (!abre || !pag) return;
+      abre.closest('li').style.setProperty('display', 'none', 'important');
+      const w = d.createTreeWalker(pag, 4); let n; while ((n = w.nextNode())) if (n.nodeValue.trim() === 'Categorias') { n.nodeValue = 'Todas as categorias'; break; }
+    });
+    /* computador: painel que passa da borda direita volta para dentro da tela */
+    const lista = d.querySelector('.js-nav-desktop-list'); if (!lista) return;
+    [].forEach.call(lista.children, li => {
+      const caber = () => {
+        const u = li.querySelector('ul'); if (!u) return; let p = u;
+        for (let e = u; e && e !== li; e = e.parentElement) if (getComputedStyle(e).position === 'absolute') p = e;
+        const sobra = p.getBoundingClientRect().right + (p.szajT || 0) - (html.clientWidth - 8), t = Math.max(0, Math.ceil(sobra));
+        if (t !== (p.szajT || 0)) { p.szajT = t; p.style.setProperty('translate', t ? -t + 'px 0' : 'none'); }
+      };
+      li.addEventListener('mouseenter', () => [0, 80, 350].forEach(t => setTimeout(() => seguro(caber), t)));
+    });
   }
 
   /* ---------- produto (placas comuns) ---------- */
@@ -300,11 +338,18 @@
     });
   }
 
-  function iniciar() {
+  /* só no celular; se a janela for estreitada depois, começa nessa hora */
+  let feitoCel = 0;
+  function celular() {
+    if (feitoCel || !cel.matches) return; feitoCel = 1;
     seguro(home); seguro(lupa);
     window.addEventListener('load', () => seguro(lupa)); window.addEventListener('resize', () => seguro(lupa));
     if (d.fonts && d.fonts.ready) d.fonts.ready.then(() => seguro(lupa));
-    seguro(temas); seguro(descricao); seguro(produto); seguro(verTodas); seguro(cards);
+    seguro(temas); seguro(descricao); seguro(produto);
+  }
+  function iniciar() {
+    celular(); if (cel.addEventListener) cel.addEventListener('change', celular);
+    seguro(menus); seguro(verTodas); seguro(cards);
     d.addEventListener('click', cliquePers, true); window.addEventListener('load', () => seguro(alinhar)); window.addEventListener('resize', () => seguro(redimensionar));
     let ag = 0; new MutationObserver(ms => {
       if (ms.some(m => [].some.call(m.addedNodes, n => n.nodeType === 1 && (n.matches('.js-item-product') || n.querySelector('.js-item-product'))))) seguro(cards); /* produtos novos: antes de aparecerem */

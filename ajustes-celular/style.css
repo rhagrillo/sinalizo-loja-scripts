@@ -1,3 +1,23 @@
+/* A. qualquer largura: cards, "Ver todas", texto da categoria movido e botão de compra */
+.szaj-px:not(#szaj1):not(#szaj2)::before,.szaj-px:not(#szaj1):not(#szaj2)::after{color:#0b7a43!important}
+.js-item-product .js-item-name:not(#szaj1):not(#szaj2),.js-item-product .item-name:not(#szaj1):not(#szaj2){display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;text-overflow:ellipsis;height:40px!important;min-height:40px!important;max-height:40px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;color:#1a1a1a!important;opacity:1!important}
+.szaj-vt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-right:15px}
+.szaj-vt a{display:inline-flex;align-items:center;min-height:44px;color:#ffc61a!important;font-size:14px;font-weight:600;white-space:nowrap}
+.szaj-desc{padding:24px 15px 32px;background:#fff;color:#444;font-size:14px;line-height:22px}
+.szaj-desc>*{margin:0 0 8px!important;padding:0!important;font-size:inherit!important;line-height:inherit!important}
+.szaj-desc>:last-child{margin-bottom:0!important}
+#product_form .js-addtocart{background:#0b7a43!important;border-color:#0b7a43!important;color:#fff!important}
+.szaj-pre{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.szaj-cta{cursor:pointer}
+.szaj-cta:hover{filter:brightness(.92)}
+.szaj-cta-p svg{display:none!important}
+/* B. computador: o que é só do celular some se a janela for alargada; o painel "+ Categorias" fechado não cria rolagem lateral */
+@media (min-width:768px){
+body{overflow-x:clip}
+.szaj-temas,.szaj-zap,.szaj-buy{display:none!important}
+.szaj-vt{padding-right:0}
+}
+/* C. celular */
 @media (max-width:767px){
 /* 1. trilha solta: rola junto com a página */
 .js-product-detail .sz-bc{position:static!important;top:auto!important}
@@ -12,14 +32,7 @@ html.szaj-wa .szwa{display:none!important}
 .szaj-temas a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:0 16px;border:1px solid #8a8a8a;border-radius:22px;background:#fff;color:#1a1a1a!important;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none!important}
 .szaj-temas a[aria-current]{background:#ffc61a;border-color:#1a1a1a}
 /* 3b. home: título com "Ver todas" */
-.szaj-px:not(#szaj1):not(#szaj2)::before,.szaj-px:not(#szaj1):not(#szaj2)::after{color:#0b7a43!important}
-.js-item-product .js-item-name:not(#szaj1):not(#szaj2),.js-item-product .item-name:not(#szaj1):not(#szaj2){display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:2!important;overflow:hidden!important;text-overflow:ellipsis;height:40px!important;min-height:40px!important;max-height:40px!important;font-size:14px!important;line-height:20px!important;font-weight:600!important;color:#1a1a1a!important;opacity:1!important}
-.szaj-vt{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-right:15px}
-.szaj-vt a{display:inline-flex;align-items:center;min-height:44px;color:#ffc61a!important;font-size:14px;font-weight:600;white-space:nowrap}
 /* 4. texto da categoria no fim, depois da paginação */
-.szaj-desc{padding:24px 15px 32px;background:#fff;color:#444;font-size:14px;line-height:22px}
-.szaj-desc>*{margin:0 0 8px!important;padding:0!important;font-size:inherit!important;line-height:inherit!important}
-.szaj-desc>:last-child{margin-bottom:0!important}
 /* 5. descontos e resumo do pedido */
 .szaj-buy{margin:0 0 16px;color:#1a1a1a}
 .szaj-tit{margin:-2px 0 15px;font-size:16px;line-height:24px;font-weight:700}
@@ -34,7 +47,6 @@ html.szaj-wa .szwa{display:none!important}
 .szaj-res .d{display:block;margin-top:8px;color:#8a5200;font-weight:700}
 html.szaj-resumo .js-product-detail .js-product-promo-container{display:none!important}
 /* 6. áreas de toque */
-#product_form .js-addtocart{background:#0b7a43!important;border-color:#0b7a43!important;color:#fff!important}
 .sz-fb{padding-top:2px!important;padding-bottom:2px!important}
 .sz-fb select{height:40px!important;font-size:14px!important}
 .sz-fp select{height:44px!important;font-size:16px!important}
@@ -43,7 +55,6 @@ html.szaj-resumo .js-product-detail .js-product-promo-container{display:none!imp
 #product_form .js-product-variants-group .btn-variant:not(.lumen-indisponivel):not(.btn-variant-no-stock) *{color:#1a1a1a!important}
 #product_form .js-product-variants-group .btn-variant.selected.selected.selected{border-color:#e0a800!important;background:#fff6d6!important}
 /* 8. nome do card sem "Placa Sinalização" (o texto continua na página) */
-.szaj-pre{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* 9. banner de frete da home pela metade da altura */
 .sz-frete{height:auto!important;min-height:0!important;padding:10px 14px 16px!important;align-items:flex-start!important}
 .sz-frete-c1,.sz-frete-c2{width:28px!important;height:28px!important}

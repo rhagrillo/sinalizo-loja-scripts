@@ -1,6 +1,6 @@
 # ajustes-celular
 
-Ajustes de layout da loja no celular (até 767 px). No computador, no carrinho e no checkout não faz nada.
+Ajustes de layout da loja. Cards, compra rápida e menus valem em qualquer largura; o resto só no celular (até 767 px). No carrinho e no checkout não faz nada.
 
 | O que muda | Onde | Como desligar só isso |
 |---|---|---|
@@ -18,6 +18,9 @@ Ajustes de layout da loja no celular (até 767 px). No computador, no carrinho e
 | "Ver todas" em Placas Personalizadas | home | `seguro(verTodas)` |
 | Banner de frete com cerca de metade da altura | home | regra 9 |
 | Faixa amarela só depois que o banner sai da tela | home | `seguro(home)` |
+| Compra rápida: preço no Pix verde e botão no mesmo verde | todas as larguras | `janela()` |
+| Um só "Categorias" no menu lateral; painel do menu do computador não passa da borda | todas | `seguro(menus)` |
+| Sem rolagem lateral no computador | todas, 768 px ou mais | `body{overflow-x:clip}` no bloco B |
 | Lupa da busca centralizada (mede e corrige) | todas | `seguro(lupa)` |
 
 - Os descontos são lidos da tabela "Compre mais, pague menos" da própria página: mudou lá, muda aqui.
