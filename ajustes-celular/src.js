@@ -101,7 +101,7 @@
     if (!nome.szajL) { nome.szajL = 1; imp(nome, { 'font-size': '14px', 'line-height': '20px', 'font-weight': '600', color: '#1a1a1a', 'min-height': '40px', 'max-height': '40px', height: 'auto', opacity: '1' }); }
     c.querySelectorAll('*').forEach(e => { /* código e desconto entram depois, por outras tags */
       if (e.contains(nome) || nome.contains(e) || e.closest('del,s,.szaj-cta')) return;
-      if (!e.szajP && /R\$|pix/i.test(e.textContent)) { /* "no Pix": texto direto do elemento ou conteúdo vindo do CSS da loja */
+      if (!e.szajP && /^\s*$|R\$|pix/i.test(e.textContent)) { /* "no Pix": texto direto do elemento ou conteúdo vindo do CSS da loja */
         const proprio = [].some.call(e.childNodes, n => n.nodeType === 3 && /pix/i.test(n.nodeValue));
         const css = /pix/i.test(getComputedStyle(e, '::after').content + getComputedStyle(e, '::before').content);
         if (proprio) imp(e, { color: VERDE });
