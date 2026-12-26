@@ -190,7 +190,8 @@
   /* ---------- compra rápida: preço no Pix verde e botão no mesmo verde da loja ---------- */
   function janela() {
     d.querySelectorAll('.js-addtocart').forEach(b => {
-      const m = b.closest('[id*="quick"],[class*="quick"],[class*="modal"]'); if (!m || b.closest('.js-item-product,.js-product-detail')) return;
+      /* no tema a janela tem um .js-item-product por dentro (ou por fora); card comum não está dentro de janela nenhuma */
+      const m = b.closest('#quickshop-modal,[id*="quickshop-modal"],.modal'); if (!m) return;
       imp(b, { background: VERDE, 'border-color': VERDE, color: '#fff' });
       m.querySelectorAll('*').forEach(e => {
         if (e.szajP || !/R\$/.test([].map.call(e.childNodes, n => n.nodeType === 3 ? n.nodeValue : '').join(''))) return;
