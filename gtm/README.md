@@ -19,6 +19,7 @@ com commit fixo e `integrity`. Os carregadores usam `async=false`, então os arq
 | regras-condominio.js | Produto - regras de condominio (Piscina) |
 | campo-conteudo.js | Produto - campo CONTEUDO das placas personalizaveis |
 | frete-opcoes-produto.js | Produto - opcoes de frete clicaveis + pre-selecao no carrinho |
+| guia-medidas.js | Produto - guia de medidas automatico (desktop e celular) |
 | pagina-404.js | Pagina 404 - busca, categorias e sugestoes + GA4 |
 
 ## Guardas de rota (GTM versão "Carregadores so nas paginas certas", 18/12/2026)
@@ -55,3 +56,9 @@ Ao trocar o commit de um arquivo, edite só a URL e o integrity no carregador e 
 - Mudou quantidade, material ou medida: recalcula sozinho com o mesmo CEP.
 - Este arquivo não sai mais de `tools/gtm-migrate.py` (rodar o migrador sobrescreve o bloco).
 - Os mínimos por estado estão em `REGRAS`; mudou a regra, mudar aqui e nas tags de frete do GTM.
+
+## Guia de medidas (guia-medidas.js, 26/12/2026)
+
+- Computador: uma pessoa só, placas em fila e lista à direita (cerca de 310 px de altura; antes, 600). Celular: igual ao de antes.
+- Pedestal e estaca: pessoa inteira. Placas na parede: pessoa cortada na altura das pernas, para as placas ficarem maiores.
+- A tag do GTM mantém o acionador de DOM pronto nas páginas de produto. Para desfazer, republicar a versão 135 (código inteiro na tag).
