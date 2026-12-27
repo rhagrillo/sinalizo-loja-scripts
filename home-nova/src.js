@@ -1,6 +1,6 @@
 /* Sinalizo - home nova do celular: busca, placa personalizada e atalhos (carregado pelo GTM via jsDelivr; CSS vai junto).
-   Só no celular (menos de 768 px) e só na home. Por enquanto aparece apenas pelo endereço de prévia ?previa=home-nova
-   (vale 2 horas naquele navegador). A home normal continua na página, só escondida: "Ver site completo" mostra ela de volta.
+   Só no celular (menos de 768 px) e só na home. Aparece para o grupo B do teste A/B (o sorteio de 50% é feito no carregador do GTM,
+   cookie szn_ab) e pelo endereço de prévia ?previa=home-nova (vale 2 horas naquele navegador, fora do teste). A home normal continua na página, só escondida: "Ver site completo" mostra ela de volta.
    A busca lê /search/ da própria loja; nada é gravado nem enviado além dos eventos do GA4.
    Eventos GA4 (todos com versao_home): home_nova_vista, home_nova_busca {termo_buscado, tipo, total}, home_nova_resultado {termo_buscado, destino, posicao},
    home_nova_atalho {destino}, home_nova_ver_todos {termo_buscado}, home_nova_usar_texto {termo_buscado}, home_nova_escreveu,
@@ -16,7 +16,7 @@
   const guarda = (k, dias) => { d.cookie = k + '=1; path=/; max-age=' + Math.round(dias * 86400) + (/(^|\.)sinalizo\.com$/.test(location.hostname) ? '; domain=.sinalizo.com' : '') + '; SameSite=Lax; Secure'; };
   const PREVIA = /[?&]previa=home-nova(&|$)/.test(location.search);
   if (PREVIA) { guarda('szn_previa', 1 / 12); guarda('szn_completo', 0); } /* prévia: 2 horas neste navegador */
-  if (location.pathname !== '/' || w.innerWidth >= 768 || lembra('szn_completo') || !(PREVIA || lembra('szn_previa'))) { tira(); return; }
+  if (location.pathname !== '/' || w.innerWidth >= 768 || lembra('szn_completo') || !(PREVIA || lembra('szn_previa') || w.__sznG === 'b')) { tira(); return; }
 
   const CSS = '__CSS__';
   const ICONES = [
@@ -29,7 +29,7 @@
   const MAX = 100, PIX = 0.95; /* 5% de desconto no Pix (igual ao tema) */
   const norm = s => (s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s).toLowerCase();
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const ga = (nome, p) => { try { if (typeof w.gtag === 'function') w.gtag('event', 'home_nova_' + nome, Object.assign({ versao_home: 'nova_previa' }, p || {})); } catch (e) { /* sem medição */ } };
+  const ga = (nome, p) => { try { if (typeof w.gtag === 'function') w.gtag('event', 'home_nova_' + nome, Object.assign({ versao_home: w.__sznG === 'b' ? 'nova' : 'nova_previa' }, p || {})); } catch (e) { /* sem medição */ } };
 
   /* ---------- palavras da busca ---------- */
   const lista = s => { const o = {}; s.split(' ').forEach(x => { o[x] = 1; }); return o; };
