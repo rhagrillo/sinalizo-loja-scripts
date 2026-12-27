@@ -107,8 +107,12 @@
     const velho = e => { while (e && e.parentNode && e.parentNode !== d.body && !e.parentNode.contains(rodape)) e = e.parentNode; if (e && e !== d.body && !e.contains(topo) && !e.contains(rodape)) e.classList.add('szn-velho'); };
     const marca = () => [].forEach.call(d.querySelectorAll('[data-sz-frete], .sz-frete, .js-item-product, .textbanner, .js-textbanner, .js-home-slider'), e => { if (!topo.contains(e) && !e.closest('#szn, .modal, [id*="modal"], .szn-velho')) velho(e); });
     marca(); rodape.classList.add('szn-velho');
-    const f = topo.querySelector('form[action*="/search"]');
-    if (f) { let e = f; while (e.parentNode !== topo && !e.parentNode.querySelector('.logo-img, a[href*="wa.me"], .js-cart-widget-amount')) e = e.parentNode; e.classList.add('szn-velho'); }
+    /* a busca do cabeçalho some só se estiver à vista (há outra dentro do menu, que continua) */
+    [].forEach.call(topo.querySelectorAll('form[action*="/search"]'), f => {
+      const r = f.getBoundingClientRect(); if (r.width < 100 || r.height < 20 || r.right <= 0 || r.left >= w.innerWidth) return;
+      let e = f; while (e.parentNode !== topo && !e.parentNode.querySelector('.logo-img, a[href*="wa.me"], .js-cart-widget-amount')) e = e.parentNode;
+      e.classList.add('szn-velho');
+    });
     const obs = new MutationObserver(marca); obs.observe(d.body, { childList: true, subtree: true }); setTimeout(() => obs.disconnect(), 8000);
 
     const el = d.createElement('main'); el.id = 'szn'; el.innerHTML = PAGINA; rodape.parentNode.insertBefore(el, rodape);
