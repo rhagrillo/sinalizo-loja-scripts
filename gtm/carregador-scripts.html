@@ -3,11 +3,11 @@
 document.addEventListener("submit",function(ev){var f=ev.target;if(!f||!/\/search/.test(f.getAttribute("action")||""))return;var i=f.querySelector("input[name=q]");if(!i)return;
 /* guarda a frase inteira para a placa em cores */try{sessionStorage.setItem("szo_q",i.value.trim())}catch(e){}
 var t=i.value.trim().split(/\s+/),c=t.filter(function(b){b=String(b).normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g,"");return b&&!S[b]});if(c.length&&c.length<t.length)i.value=c.join(" ")},true)})();</script>
-<script>(function(){if(window.__szLoader)return;window.__szLoader=1;var B="https://cdn.jsdelivr.net/gh/rhagrillo/sinalizo-loja-scripts@be02f1a13874f871672b55d2a468b171964507ae/";
+<script>(function(){if(window.__szLoader)return;window.__szLoader=1;var B="https://cdn.jsdelivr.net/gh/rhagrillo/sinalizo-loja-scripts@01879a7cd903ee102c467091ed49e9f74f990fde/";
 function d(b,c){var a=document.createElement("script");a.src=B+b;a.integrity=c;a.crossOrigin="anonymous";a.async=!0;document.head.appendChild(a)}
 /* home nova: so com o link de previa (?previa=home-nova), no celular; espera ate 3 s para nao piscar a home antiga */
-var N=0;try{var P=/[?&]previa=home-nova(&|$)/.test(location.search);N=location.pathname==="/"&&innerWidth<768&&(P||(sessionStorage.getItem("szn_previa")&&!localStorage.getItem("szn_completo")))}catch(x){}
-if(N){var H=document.documentElement,Y=document.createElement("style");Y.textContent="html.szn-espera body{visibility:hidden!important}";document.head.appendChild(Y);H.classList.add("szn-espera");setTimeout(function(){H.classList.remove("szn-espera")},3000);d("home-nova/dist/home-nova.min.js","sha384-i55cRmGaiwlozogU4IzitHnw0Qb8mWlgzjGTcIg0dam9Od3O1jlzNPsYyCwvy8uE")}
+var N=0;try{var P=/[?&]previa=home-nova(&|$)/.test(location.search);N=location.pathname==="/"&&innerWidth<768&&(P||(/(^|; )szn_previa=1/.test(document.cookie)&&!/(^|; )szn_completo=1/.test(document.cookie)))}catch(x){}
+if(N){var H=document.documentElement,Y=document.createElement("style");Y.textContent="html.szn-espera body{visibility:hidden!important}";document.head.appendChild(Y);H.classList.add("szn-espera");setTimeout(function(){H.classList.remove("szn-espera")},3000);d("home-nova/dist/home-nova.min.js","sha384-9pziZTNvW3YdbrEZAql2/TyHgqWXHNem2diayKjEvib3T2wIjBR7a7+fivU1+g+c")}
 function e(){var p=location.pathname;if(!/^\/(checkout|cart|carrinho)/.test(p))d("ajustes-celular/dist/ajustes-celular.min.js","sha384-Ey09Iw27QKp+RpE4OAjVZNbmFHyAGtUTIvnoEDl9CA4dTmp6YrfVODxKHDl5xC5i");
 if(/^\/placas-para-condominios\/?$/.test(p))d("faq-categoria/dist/faq-categoria.min.js","sha384-Xev3/EE4MJN7IZ3P9R9UxL+5RuWLCo8jiSbUwfE7HJDEeS9CpBbvoq/BoSi6X5ft");
 if(/^\/search\/?/.test(p))d("busca-sem-resultado/dist/busca-sem-resultado.min.js","sha384-B+M0QM4TVpGBIY51af5C6437BXPlJ3f/NGPrTbihHrcNdfJzeesQGEu4BqEfV9py");
