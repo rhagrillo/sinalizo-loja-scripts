@@ -4,7 +4,8 @@
    A busca lê /search/ da própria loja; nada é gravado nem enviado além dos eventos do GA4.
    Eventos GA4 (todos com versao_home): home_nova_vista, home_nova_busca {termo_buscado, tipo, total}, home_nova_resultado {termo_buscado, destino, posicao},
    home_nova_atalho {destino}, home_nova_ver_todos {termo_buscado}, home_nova_usar_texto {termo_buscado}, home_nova_escreveu,
-   home_nova_continuar {tipo}, home_nova_outros_modelos, home_nova_faixa {destino}, home_nova_rodape {destino}. */
+   home_nova_continuar {tipo}, home_nova_outros_modelos, home_nova_faixa {destino}, home_nova_informacoes (abriu o rodapé),
+   home_nova_rodape {destino} (clicou em um link de dentro). */
 (function () {
   'use strict';
   const d = document, html = d.documentElement, w = window;
@@ -96,8 +97,8 @@
   <p>A partir de R$ 25,00. Você aprova a arte antes da produção.</p>
 </section>
 <div>${faixa('am', '', '', 'Feito na nossa fábrica', 'Postado em até 2 dias úteis.', 0)}${faixa('az', '/frete-gratis/', 'frete', 'Frete grátis', 'Desde R$ 99, conforme a região.', 1)}${faixa('ve', 'https://wa.me/5511916846036', 'whatsapp', 'Fale no WhatsApp', 'Tire sua dúvida com a gente.', 2)}${faixa('pr', '/', 'site_completo', 'Ver site completo', 'Todas as categorias e temas.', 3)}</div>
-<div class="szn-pe" role="contentinfo"><nav aria-label="Institucional">${LINKS.map(l => `<a href="${l[1]}">${l[0]}</a>`).join('')}</nav>
-<p>Pague com Pix ou cartão.<br>Sinalizo.com, CNPJ 43.984.048/0001-94<br>Rua dos Vianas, 823, Baeta Neves, São Bernardo do Campo, SP<br>vendas@sinalizo.com, (11) 91684-6036</p></div>`;
+<details class="szn-pe" role="contentinfo"><summary>Informações${seta}</summary><nav aria-label="Institucional">${LINKS.map(l => `<a href="${l[1]}">${l[0]}</a>`).join('')}</nav>
+<p>Pague com Pix ou cartão.<br>Sinalizo.com, CNPJ 43.984.048/0001-94<br>Rua dos Vianas, 823, Baeta Neves, São Bernardo do Campo, SP<br>vendas@sinalizo.com, (11) 91684-6036</p></details>`;
 
   function monta() {
     const topo = d.querySelector('header'), rodape = d.querySelector('footer');
@@ -195,6 +196,10 @@
       e.preventDefault(); guarda('szn_completo', 365); obs.disconnect();
       html.classList.remove('szn-on'); el.remove(); w.scrollTo(0, 0); w.dispatchEvent(new Event('resize'));
     });
+
+    /* o rodapé fica fechado; ao abrir, rola até ele porque o conteúdo nasce abaixo da tela */
+    const pe = $('.szn-pe');
+    pe.addEventListener('toggle', () => { if (!pe.open) return; ga('informacoes'); pe.scrollIntoView({ block: 'nearest', behavior: w.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
 
     ajusta(); if (d.fonts && d.fonts.load) d.fonts.load("400 50px 'Bebas Neue'").then(ajusta, ajusta); setTimeout(ajusta, 1500); w.addEventListener('resize', ajusta);
     ga('vista'); return true;
