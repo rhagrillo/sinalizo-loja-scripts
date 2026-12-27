@@ -21,7 +21,7 @@ function sz404(){
   var box=document.createElement('div');
   box.id='sz404';
   box.style.cssText='margin:4px 0 28px';
-  box.innerHTML='<p style="margin:0 0 12px">Essa página mudou de lugar ou não existe mais. Mas temos mais de 2.000 modelos de placas: vamos achar a sua?</p>'+
+  box.innerHTML='<p style="margin:0 0 12px">Essa página mudou de lugar ou não existe mais. Mas temos mais de 5.000 modelos de placas: vamos achar a sua?</p>'+
     '<form action="/search/" method="get" style="display:flex;gap:8px;max-width:560px;margin:0 0 16px">'+
       '<input type="search" name="q" class="form-control" value="'+esc(q)+'" placeholder="O que você procura? Ex.: garagem, piscina, setor" aria-label="Buscar placas" style="flex:1">'+
       '<button type="submit" class="btn btn-primary">Buscar</button></form>'+
