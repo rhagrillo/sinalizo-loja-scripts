@@ -1,6 +1,6 @@
 /* Sinalizo - home nova do celular: busca, placa personalizada e atalhos (carregado pelo GTM via jsDelivr; CSS vai junto).
    Só no celular (menos de 768 px) e só na home. Por enquanto aparece apenas pelo endereço de prévia ?previa=home-nova
-   (vale para a aba inteira). A home normal continua na página, só escondida: "Ver site completo" mostra ela de volta.
+   (vale 2 horas naquele navegador). A home normal continua na página, só escondida: "Ver site completo" mostra ela de volta.
    A busca lê /search/ da própria loja; nada é gravado nem enviado além dos eventos do GA4.
    Eventos GA4 (todos com versao_home): home_nova_vista, home_nova_busca {termo_buscado, tipo, total}, home_nova_resultado {termo_buscado, destino, posicao},
    home_nova_atalho {destino}, home_nova_ver_todos {termo_buscado}, home_nova_usar_texto {termo_buscado}, home_nova_escreveu,
@@ -10,10 +10,12 @@
   const d = document, html = d.documentElement, w = window;
   if (w.__szNova) return; w.__szNova = 1;
   const tira = () => html.classList.remove('szn-espera');
-  const guarda = (onde, k, v) => { try { if (v === undefined) return w[onde].getItem(k); if (v === null) w[onde].removeItem(k); else w[onde].setItem(k, v); } catch (e) { /* navegador sem armazenamento */ } return null; };
+  /* cookie do domínio inteiro: a loja abre em sinalizo.com e em www.sinalizo.com, e o armazenamento do navegador separa os dois */
+  const lembra = k => new RegExp('(^|; )' + k + '=1').test(d.cookie);
+  const guarda = (k, dias) => { d.cookie = k + '=1; path=/; max-age=' + Math.round(dias * 86400) + (/(^|\.)sinalizo\.com$/.test(location.hostname) ? '; domain=.sinalizo.com' : '') + '; SameSite=Lax; Secure'; };
   const PREVIA = /[?&]previa=home-nova(&|$)/.test(location.search);
-  if (PREVIA) { guarda('sessionStorage', 'szn_previa', '1'); guarda('localStorage', 'szn_completo', null); }
-  if (location.pathname !== '/' || w.innerWidth >= 768 || guarda('localStorage', 'szn_completo') || !(PREVIA || guarda('sessionStorage', 'szn_previa'))) { tira(); return; }
+  if (PREVIA) { guarda('szn_previa', 1 / 12); guarda('szn_completo', 0); } /* prévia: 2 horas neste navegador */
+  if (location.pathname !== '/' || w.innerWidth >= 768 || lembra('szn_completo') || !(PREVIA || lembra('szn_previa'))) { tira(); return; }
 
   const CSS = '__CSS__';
   const ICONES = [
@@ -190,7 +192,7 @@
       if (!a) return;
       ga('faixa', { destino: a.getAttribute('data-f') });
       if (a.getAttribute('data-f') !== 'site_completo') return;
-      e.preventDefault(); guarda('localStorage', 'szn_completo', '1'); obs.disconnect();
+      e.preventDefault(); guarda('szn_completo', 365); obs.disconnect();
       html.classList.remove('szn-on'); el.remove(); w.scrollTo(0, 0); w.dispatchEvent(new Event('resize'));
     });
 
