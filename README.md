@@ -17,6 +17,7 @@ passa a baixar só o que usa.
 | `faq-categoria/` | Perguntas frequentes acima do rodapé | `/placas-para-condominios/` |
 | `gtm/` | 9 tags migradas do GTM (prévia ao vivo, estúdio, sugestões, painel de temas, regras, CONTEÚDO, frete, carrinho, 404) | ver `gtm/README.md` |
 | `preenche-personalizado/` | Preenche tarja e conteúdo no anúncio a partir do link da busca | `/produtos/tarja-e-conteudo/?tarja=&texto=` |
+| `home-nova/` | Home nova do celular | `/` só com `?previa=home-nova` |
 
 ## Como publicar uma mudança
 

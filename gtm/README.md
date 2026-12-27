@@ -46,7 +46,7 @@ Ao trocar o commit de um arquivo, edite só a URL e o integrity no carregador e 
 
 ## Carregador de scripts
 
-`carregador-scripts.html` é a cópia do que está na tag "GitHub - carregador de scripts" (GTM versão 116, 22/12/2026). Ao mudar a tag, atualize aqui também.
+`carregador-scripts.html` é a cópia do que está na tag "GitHub - carregador de scripts" (GTM versão 141, 27/12/2026). Ao mudar a tag, atualize aqui também.
 
 ## Bloco único de entrega (frete-opcoes-produto.js, 25/12/2026)
 
