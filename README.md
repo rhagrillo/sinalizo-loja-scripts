@@ -14,6 +14,7 @@ passa a baixar só o que usa.
 |---|---|---|
 | `ajustes-celular/` | Cards, compra rápida e menus em qualquer largura; no celular: faixa de temas, resumo do pedido, trilha solta, WhatsApp abaixo do frete, botões maiores | todas, menos carrinho e checkout |
 | `busca-sem-resultado/` | Página de busca vazia: correção de digitação, prévia "fazemos sob medida", temas, mais vendidas, WhatsApp | `/search/` sem resultado |
+| `faq-categoria/` | Perguntas frequentes acima do rodapé | `/placas-para-condominios/` |
 | `gtm/` | 9 tags migradas do GTM (prévia ao vivo, estúdio, sugestões, painel de temas, regras, CONTEÚDO, frete, carrinho, 404) | ver `gtm/README.md` |
 | `preenche-personalizado/` | Preenche tarja e conteúdo no anúncio a partir do link da busca | `/produtos/tarja-e-conteudo/?tarja=&texto=` |
 
