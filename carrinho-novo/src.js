@@ -156,6 +156,15 @@
     cl(corpo, 'szc-corpo'); cl(lista, 'szc-lista'); cl(mais, 'szc-mais');
     aplainar(corpo, [$('.szc-desc'), lista, ent, cup, pe, mais, $('.js-total-promotions')], 'szc-linha');
     cl($('.js-total-promotions'), 'szc-promo');
+    $$('.cart-promotion-label').forEach(function (l) {
+      nos(l).forEach(function (n) {
+        var t = n.nodeValue.trim(), m = t.match(/^(\d+)% OFF\s+em Placas$/);
+        if (m) { n.nodeValue = 'Desconto de ' + m[1] + '%'; cl(l, 'szc-curta'); }
+        else if (t === ':' && l.classList.contains('szc-curta')) n.nodeValue = '';
+      });
+    });
+    var st = $$('.cart-subtotal-label')[0];
+    if (st) texto(st, 'Subtotal');
     cl(M, 'szc');
   }
 
