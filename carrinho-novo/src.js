@@ -75,7 +75,7 @@
     if (p && visivel(p)) (p.textContent.match(/-\s*R\$\s?[\d.,]+/g) || []).forEach(function (x) { ganho += num(x); });
     var prox = FAIXAS.filter(function (f) { return q < f[0]; })[0], falta = prox && prox[0] - q;
     texto(b.firstChild, ganho > 0 ? 'Você ganhou ' + brl(ganho) + ' de desconto' : '');
-    texto(b.lastChild, q > 0 && prox ? 'Adicione ' + falta + (falta === 1 ? ' placa' : ' placas') + ' para ganhar ' + prox[1] + '%' : '');
+    texto(b.lastChild, q > 0 && prox ? 'Adicione +' + falta + (falta === 1 ? ' placa' : ' placas') + ' para ganhar ' + prox[1] + '%' : '');
     b.hidden = !b.textContent;
   }
 

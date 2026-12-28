@@ -14,9 +14,9 @@
 #modal-cart.szc .szc-curta span{display:none}
 
 /* desconto no topo */
-#modal-cart.szc .szc-desc{flex:none;margin:0 12px 12px;padding:12px 14px;border-radius:10px;background:#0b7a43;color:#fff}
-#modal-cart.szc .szc-desc strong{display:block;font-size:16px;font-weight:700;color:#fff}
-#modal-cart.szc .szc-desc span{display:block;font-size:15px;font-weight:600;color:#fff}
+#modal-cart.szc .szc-desc{flex:none;margin:0 12px 12px;padding:12px 14px;border:1px solid #1c1c1c;border-radius:10px;background:#ffc61a;color:#1c1c1c}
+#modal-cart.szc .szc-desc strong{display:block;font-size:16px;font-weight:700;color:#1c1c1c}
+#modal-cart.szc .szc-desc span{display:block;font-size:15px;font-weight:600;color:#1c1c1c}
 #modal-cart.szc .szc-desc :empty{display:none}
 
 /* itens */
