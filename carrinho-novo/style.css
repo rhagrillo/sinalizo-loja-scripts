@@ -97,3 +97,14 @@
 #modal-cart.szc #wallet-express-checkout-panel-0 .btn *,#modal-cart.szc .szc-nuvem *{color:#0050c8!important}
 #modal-cart.szc #wallet-express-checkout-panel-0 .btn svg,#modal-cart.szc #wallet-express-checkout-panel-0 .btn svg *{fill:#0050c8!important}
 #modal-cart.szc #wallet-express-checkout-panel-0 div:empty{margin:0!important}
+
+/* computador: barra de rolagem larga e resposta ao mouse */
+@media (min-width:768px){
+#modal-cart::-webkit-scrollbar{width:14px}
+#modal-cart::-webkit-scrollbar-track{background:#e4e4e4}
+#modal-cart::-webkit-scrollbar-thumb{min-height:48px;border:2px solid #e4e4e4;border-radius:8px;background:#8a8a8a}
+#modal-cart::-webkit-scrollbar-thumb:hover{background:#555}
+#modal-cart.szc .szc-men:hover,#modal-cart.szc .szc-mai:hover,#modal-cart.szc .szc-item.szc-item.szc-item .szc-del:hover{background:#efefef!important;border-radius:9px!important}
+#modal-cart.szc .szc-cta:hover{background:#096637!important}
+#modal-cart.szc .szc-ent .js-shipping-list-item,#modal-cart.szc .szc-ent .js-shipping-list-item label{cursor:pointer}
+}

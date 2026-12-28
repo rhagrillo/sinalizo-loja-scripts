@@ -1,7 +1,7 @@
-/* Carrinho lateral novo (celular). Só reorganiza e estiliza o que o tema já desenha:
+/* Carrinho lateral novo (celular e computador). Só reorganiza e estiliza o que o tema já desenha:
    quantidade, frete, cupom e compra continuam sendo os botões da Nuvemshop. */
 (function () {
-  if (window.__szCarrinhoNovo || window.innerWidth >= 768) return;
+  if (window.__szCarrinhoNovo) return;
   window.__szCarrinhoNovo = 1;
 
   var FAIXAS = [[3, 10], [5, 15], [10, 20]];
