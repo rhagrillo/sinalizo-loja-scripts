@@ -107,11 +107,13 @@
     cl(c, 'szc-cup');
     var tg = $('.js-accordion-private-toggle', c), corpo = $('.js-coupon-body', c), rot = tg && $('.font-small', tg);
     texto(rot, 'Cupom de desconto');
-    if (c.getAttribute('data-szc')) return;
-    c.setAttribute('data-szc', '1');
-    var aberto = c.getAttribute('data-sz-aberto') && corpo && corpo.style.display !== 'none';
-    c.setAttribute('data-sz-aberto', '1'); /* impede a tag antiga de abrir sozinha */
-    if (!aberto) return;
+    c.setAttribute('data-sz-aberto', '1');
+    if (!c.getAttribute('data-szc')) {
+      c.setAttribute('data-szc', '1');
+      c.addEventListener('click', function (e) { if (e.isTrusted) c.setAttribute('data-szc', 'cliente'); }, true);
+    }
+    /* fica fechado até o cliente tocar, mesmo que a tag antiga abra sozinha */
+    if (c.getAttribute('data-szc') === 'cliente' || !corpo || corpo.style.display === 'none') return;
     corpo.style.display = 'none';
     var fe = $('.js-accordion-private-toggle-inactive', c), ab = $('.js-accordion-private-toggle-active', c);
     if (fe) fe.style.display = 'inline';
