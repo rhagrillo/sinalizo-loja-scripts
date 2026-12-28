@@ -7,6 +7,7 @@
   var FAIXAS = [[3, 10], [5, 15], [10, 20]];
   /* não entram na promoção de placas (ver categoria oculta "Placas") */
   var FORA = /^(pedestal|crach[aá]|tag veicular|cavalete)|com estaca/i;
+  var PIX = 5; /* % de desconto no Pix, fora o frete */
   var M;
 
   function $(s, r) { return (r || M).querySelector(s); }
@@ -119,6 +120,10 @@
     var tot = $('.js-cart-total'), pc = $('.js-payment-discount-price-cart-container'), px = $('.js-payment-discount-price-cart');
     texto($('b', t), tot ? tot.textContent.trim() : '');
     var v = px && pc && visivel(pc) ? num(px.textContent) : 0;
+    if (!v && tot) { /* o tema esconde o valor do Pix até a primeira mudança no carrinho */
+      var fr = $('#shipping-cost'), T = num(tot.textContent), F = fr && visivel(fr) ? num(fr.textContent) : 0;
+      if (T > F) v = T - (T - F) * PIX / 100;
+    }
     texto($('em', t), v ? brl(v) + ' no Pix' : '');
     t.hidden = !tot;
     var caixa = tot && (tot.closest('.js-cart-total-container') || tot.parentElement);
@@ -165,6 +170,8 @@
     });
     var st = $$('.cart-subtotal-label')[0];
     if (st) texto(st, 'Subtotal');
+    var fl = $('.cart-shipping-costs-label');
+    if (fl) texto(fl, 'Frete');
     cl(M, 'szc');
   }
 
