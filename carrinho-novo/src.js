@@ -85,6 +85,8 @@
     var cf = $('.sz-cf'), cab = $('.js-shipping-calculator-head', ent);
     if (cf && cab && cab.nextElementSibling !== cf) cab.parentNode.insertBefore(cf, cab.nextSibling);
     if (cf) nos(cf).forEach(function (n) { if (/^ para [A-ZÀ-Ú][^.]*\.$/.test(n.nodeValue)) n.nodeValue = ''; });
+    var alt = $('.js-shipping-calculator-change-zipcode', ent);
+    if (alt && /Alterar CEP/i.test(alt.textContent)) texto(alt, 'Alterar');
     $$('.js-shipping-list-item', ent).forEach(function (li) {
       var r = $('input[type=radio]', li);
       li.classList.toggle('szc-on', !!(r && r.checked));
@@ -107,9 +109,13 @@
     texto(rot, 'Cupom de desconto');
     if (c.getAttribute('data-szc')) return;
     c.setAttribute('data-szc', '1');
-    var aberto = c.getAttribute('data-sz-aberto') && corpo && corpo.offsetParent;
+    var aberto = c.getAttribute('data-sz-aberto') && corpo && corpo.style.display !== 'none';
     c.setAttribute('data-sz-aberto', '1'); /* impede a tag antiga de abrir sozinha */
-    if (aberto && tg) tg.click();
+    if (!aberto) return;
+    corpo.style.display = 'none';
+    var fe = $('.js-accordion-private-toggle-inactive', c), ab = $('.js-accordion-private-toggle-active', c);
+    if (fe) fe.style.display = 'inline';
+    if (ab) ab.style.display = 'none';
   }
 
   /* ---------- rodapé fixo ---------- */
