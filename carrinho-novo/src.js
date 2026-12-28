@@ -199,6 +199,8 @@
       }, 60);
     }
     M.addEventListener('change', pede);
+    var c = $('.js-accordion-private-container');
+    if (c) cupom(c); /* antes da tag antiga abrir o cupom */
     pede();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
