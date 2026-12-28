@@ -82,6 +82,11 @@
   /* ---------- entrega ---------- */
   function entrega(ent) {
     cl(ent, 'szc-ent');
+    if (!$('.szc-tit', ent)) {
+      var h = document.createElement('div'); h.className = 'szc-tit'; h.textContent = 'Meios de envio';
+      ent.insertBefore(h, ent.firstChild);
+    }
+    cl($('.js-shipping-calculator-form .form-label', ent), 'szc-some');
     var cf = $('.sz-cf'), cab = $('.js-shipping-calculator-head', ent);
     if (cf && cab && cab.nextElementSibling !== cf) cab.parentNode.insertBefore(cf, cab.nextSibling);
     if (cf) nos(cf).forEach(function (n) { if (/^ para [A-ZÀ-Ú][^.]*\.$/.test(n.nodeValue)) n.nodeValue = ''; });
@@ -120,7 +125,7 @@
     if (ab) ab.style.display = 'none';
   }
 
-  /* ---------- rodapé fixo ---------- */
+  /* ---------- total e botões, no fim do carrinho ---------- */
   function rodape(pe) {
     cl(pe, 'szc-pe');
     var t = $('.szc-tot', pe);
