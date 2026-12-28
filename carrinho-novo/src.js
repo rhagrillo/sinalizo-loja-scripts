@@ -107,22 +107,13 @@
     });
   }
 
-  /* ---------- cupom fechado ---------- */
+  /* ---------- cupom, sempre aberto (style.css mostra o campo e esconde a seta) ---------- */
   function cupom(c) {
     cl(c, 'szc-cup');
-    var tg = $('.js-accordion-private-toggle', c), corpo = $('.js-coupon-body', c), rot = tg && $('.font-small', tg);
-    texto(rot, 'Cupom de desconto');
+    var tg = $('.js-accordion-private-toggle', c);
+    texto(tg && $('.font-small', tg), 'Cupom de desconto');
+    if (tg) tg.setAttribute('tabindex', '-1');
     c.setAttribute('data-sz-aberto', '1');
-    if (!c.getAttribute('data-szc')) {
-      c.setAttribute('data-szc', '1');
-      c.addEventListener('click', function (e) { if (e.isTrusted) c.setAttribute('data-szc', 'cliente'); }, true);
-    }
-    /* fica fechado até o cliente tocar, mesmo que a tag antiga abra sozinha */
-    if (c.getAttribute('data-szc') === 'cliente' || !corpo || corpo.style.display === 'none') return;
-    corpo.style.display = 'none';
-    var fe = $('.js-accordion-private-toggle-inactive', c), ab = $('.js-accordion-private-toggle-active', c);
-    if (fe) fe.style.display = 'inline';
-    if (ab) ab.style.display = 'none';
   }
 
   /* ---------- total e botões, no fim do carrinho ---------- */
@@ -172,14 +163,15 @@
     var corpo = comum(lista, pe), mais = $$('a.js-modal-close').filter(function (a) { return /mais produtos/i.test(a.textContent) && !pe.contains(a); })[0];
     if (!corpo || corpo === M.parentElement) return;
     cl(corpo, 'szc-corpo'); cl(lista, 'szc-lista'); cl(mais, 'szc-mais');
-    aplainar(corpo, [$('.szc-desc'), lista, ent, cup, pe, mais, $('.js-total-promotions')], 'szc-linha');
+    var rt = $('.szc-rt');
+    if (!rt) { rt = document.createElement('div'); rt.className = 'szc-tit szc-rt'; rt.textContent = 'Resumo do pedido'; corpo.appendChild(rt); }
+    aplainar(corpo, [rt, $('.szc-desc'), lista, ent, cup, pe, mais, $('.js-total-promotions')], 'szc-linha');
     cl($('.js-total-promotions'), 'szc-promo');
-    $$('.cart-promotion-label').forEach(function (l) {
-      nos(l).forEach(function (n) {
-        var t = n.nodeValue.trim(), m = t.match(/^(\d+)% OFF\s+em Placas$/);
-        if (m) { n.nodeValue = 'Desconto de ' + m[1] + '%'; cl(l, 'szc-curta'); }
-        else if (t === ':' && l.classList.contains('szc-curta')) n.nodeValue = '';
-      });
+    /* linhas da conta (subtotal, desconto, frete) entram no bloco "Resumo do pedido" */
+    $$('.szc-linha,.szc-promo', corpo).forEach(function (l) { if (cup && cup.compareDocumentPosition(l) & 4) cl(l, 'szc-res'); });
+    $$('.cart-promotion-detail,.cart-promotion-label').forEach(function (l) {
+      var m = l.textContent.trim().match(/^(\d+)%\s+OFF\s+em\s+Placas/);
+      if (m && l.textContent.indexOf('R$') < 0) l.textContent = 'Desconto de ' + m[1] + '%';
     });
     var st = $$('.cart-subtotal-label')[0];
     if (st) texto(st, 'Subtotal');
@@ -212,8 +204,6 @@
       }, 60);
     }
     M.addEventListener('change', pede);
-    var c = $('.js-accordion-private-container');
-    if (c) cupom(c); /* antes da tag antiga abrir o cupom */
     pede();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', inicia); else inicia();
