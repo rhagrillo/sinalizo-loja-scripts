@@ -48,13 +48,16 @@
       var curto = n0.nodeValue.replace(/^(\s*)placa (de )?sinaliza[cç][aã]o\s*-?\s*/i, '$1');
       if (curto.trim() && curto !== n0.nodeValue) n0.nodeValue = curto;
     }
-    var v = $('small,.cart-item-variant', nome);
+    var v = $('small,.font-small,.cart-item-variant', nome);
     if (v) { var t = v.textContent.trim(), s = t.replace(/^\((.*)\)$/, '$1'); if (s !== t) v.textContent = s; }
     cl(img, 'szc-img'); cl(nome, 'szc-nome'); cl(qtd, 'szc-qtd'); cl(del, 'szc-del'); cl(sub, 'szc-sub');
     cl(men, 'szc-men'); cl(mai, 'szc-mai');
     men.setAttribute('aria-label', 'Diminuir quantidade'); mai.setAttribute('aria-label', 'Aumentar quantidade'); del.setAttribute('aria-label', 'Remover');
     aplainar(it, [img, nome, qtd, del, sub], 'szc-extra');
-    $$('.szc-extra', it).forEach(function (e) { if (/OFF em quantidade/i.test(e.textContent)) cl(e, 'szc-some'); });
+    $$('.szc-extra', it).forEach(function (e) {
+      var l = $('.js-cart-item-promotion-label', e), t = e.textContent.replace(l ? l.textContent : '', '').trim();
+      e.classList.toggle('szc-some', !t || /^Até \d+% OFF em quantidade$/i.test(t));
+    });
     cl(it, 'szc-item');
     return FORA.test(nome.textContent.trim()) ? 0 : (parseInt(q.value, 10) || 0);
   }
@@ -121,7 +124,12 @@
     var caixa = tot && (tot.closest('.js-cart-total-container') || tot.parentElement);
     if (caixa && !caixa.contains(pe) && !$('.js-cart-subtotal', caixa) && !$('.js-total-promotions', caixa)) cl(caixa, 'szc-some');
     if (pc && !pc.contains(pe)) cl(pc, 'szc-some');
-    nos(pe).forEach(function (n) { if (/^\s*OU\s*$/i.test(n.nodeValue)) cl(n.parentElement, 'szc-some'); });
+    nos(pe).forEach(function (n) {
+      if (!/^\s*OU\s*$/i.test(n.nodeValue)) return;
+      var e = n.parentElement;
+      while (e.parentElement && e.parentElement !== pe && !$('.btn', e.parentElement)) e = e.parentElement;
+      cl(e, 'szc-some');
+    });
   }
 
   function roda() {
@@ -135,7 +143,7 @@
     if (ent) entrega(ent);
     if (cup) cupom(cup);
     var pe = $('.js-ajax-cart-submit') || cta.parentElement;
-    var nv = $$('button,a').filter(function (b) { return b !== cta && /^\s*Comprar com/i.test(b.textContent) && !b.closest('.js-cart-item'); })[0];
+    var nv = $$('button,a,[role=button],.btn').filter(function (b) { return b !== cta && /^\s*Comprar com/i.test(b.textContent) && !b.closest('.js-cart-item'); })[0];
     if (nv) {
       var j = comum(cta, nv);
       if (!j.contains(ent) && !(cup && j.contains(cup)) && !j.contains(lista)) pe = j;

@@ -5,6 +5,7 @@
 #modal-cart.szc .szc-corpo{display:flex!important;flex-direction:column;padding:12px 0 0!important;margin:0!important;max-width:none}
 #modal-cart.szc .szc-corpo .divider{display:none!important}
 #modal-cart.szc .szc-linha,#modal-cart.szc .szc-promo{width:auto;max-width:none;flex:none;margin:0 0 8px!important;padding:0 16px!important;font-family:inherit;font-size:16px!important}
+#modal-cart.szc .szc-linha:empty{margin:0!important;padding:0!important}
 #modal-cart.szc .szc-linha *,#modal-cart.szc .szc-promo *{font-size:16px!important}
 #modal-cart.szc .szc-promo,#modal-cart.szc .szc-promo *{color:#0b7a43!important;font-weight:600}
 
@@ -38,7 +39,7 @@
 #modal-cart.szc .szc-ent{flex:none;width:auto;max-width:none;margin:0 12px 12px!important;padding:0!important;border-radius:10px;background:#fff;overflow:hidden}
 #modal-cart.szc .szc-ent *{box-shadow:none}
 #modal-cart.szc .szc-ent,#modal-cart.szc .szc-ent .js-shipping-calculator-with-zipcode,#modal-cart.szc .szc-ent .js-shipping-calculator-with-zipcode *{font-size:16px!important}
-#modal-cart.szc .szc-ent .js-shipping-calculator-head{padding:12px 14px 0}
+#modal-cart.szc .szc-ent .js-shipping-calculator-head{margin:12px 14px 0}
 #modal-cart.szc .szc-ent .js-shipping-calculator-change-zipcode{font-size:14px!important;font-weight:600;text-transform:none!important;text-decoration:underline}
 #modal-cart.szc .sz-cf{margin:4px 14px 14px;padding:0;border:0;border-radius:0;background:none;font-size:16px}
 #modal-cart.szc .sz-cf-bar{height:8px;border-radius:4px;background:#e4e4e4}
@@ -48,7 +49,10 @@
 #modal-cart.szc .szc-ent .js-shipping-list-item.szc-on{background:#fff4cc!important}
 #modal-cart.szc .szc-ent .js-shipping-list-item label{margin:0!important;padding:11px 14px!important;border:0!important;background:none!important;font-size:14px!important}
 #modal-cart.szc .szc-ent .js-shipping-list-item label *{font-size:14px!important}
-#modal-cart.szc .szc-ent .js-shipping-list-item .shipping-option-name,#modal-cart.szc .szc-ent .js-shipping-list-item .shipping-option-name *,#modal-cart.szc .szc-ent .js-shipping-list-item .shipping-price,#modal-cart.szc .szc-ent .js-shipping-list-item .shipping-price *{font-size:16px!important;font-weight:600;color:#1c1c1c}
+#modal-cart.szc .szc-ent .js-shipping-list-item .shipping-option-name,#modal-cart.szc .szc-ent .js-shipping-list-item .shipping-option-name *,#modal-cart.szc .szc-ent .js-shipping-list-item .shipping-price,#modal-cart.szc .szc-ent .js-shipping-list-item .shipping-price *,#modal-cart.szc .szc-ent .js-shipping-list-item .col-auto p{font-size:16px!important;font-weight:600;color:#1c1c1c}
+
+#modal-cart.szc .szc-ent .js-shipping-list-item .text-accent{color:#0b7a43!important}
+#modal-cart.szc .szc-ent .js-shipping-list-item .opacity-60{opacity:1;color:#555}
 
 /* cupom */
 #modal-cart.szc .szc-cup{flex:none;width:auto;max-width:none;margin:0 12px 14px!important;padding:12px 14px!important;border:0!important;border-radius:10px;background:#fff!important}
@@ -63,5 +67,5 @@
 #modal-cart.szc .szc-tot b{font-size:22px;font-weight:800;white-space:nowrap}
 #modal-cart.szc .szc-tot em{font-style:normal;font-weight:700;color:#0b7a43;white-space:nowrap}
 #modal-cart.szc .szc-cta{display:block;width:100%!important;height:54px!important;margin:0!important;border:0!important;border-radius:10px!important;background:#0b7a43!important;color:#fff!important;font-size:18px!important;font-weight:700!important;letter-spacing:0!important;text-transform:none!important}
-#modal-cart.szc .szc-nuvem{width:100%!important;height:46px!important;margin:0!important;border:1.5px solid #0050c8!important;border-radius:10px!important;background:#fff!important;color:#0050c8!important}
-#modal-cart.szc .szc-nuvem *{color:#0050c8!important}
+#modal-cart.szc #wallet-express-checkout-panel-0 .btn,#modal-cart.szc .szc-nuvem{width:100%!important;height:46px!important;margin:0!important;border:1.5px solid #0050c8!important;border-radius:10px!important;background:#fff!important;color:#0050c8!important}
+#modal-cart.szc #wallet-express-checkout-panel-0 .btn *,#modal-cart.szc .szc-nuvem *{color:#0050c8!important}
