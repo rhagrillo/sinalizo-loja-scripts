@@ -46,3 +46,8 @@ Ao trocar o commit de um arquivo, edite só a URL e o integrity no carregador e 
 ## Carregador de scripts
 
 `carregador-scripts.html` é a cópia do que está na tag "GitHub - carregador de scripts" (GTM versão 116, 22/12/2026). Ao mudar a tag, atualize aqui também.
+
+## Painel de temas (29/12/2026)
+
+- A barra lateral sumia da página 2 em diante: o script comparava o endereço inteiro (`/setores/page/2/`) com os links do menu. Agora tira o `page/N/` antes de comparar.
+- Ícones novos para Indústria, Comércio, Placas Personalizadas e as categorias criadas em 29/12/2026. Categoria nova precisa de uma linha em `D.P` (endereço: ícone); sem ela aparece a etiqueta genérica.
