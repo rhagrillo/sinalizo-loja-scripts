@@ -4,7 +4,7 @@ document.addEventListener("submit",function(ev){var f=ev.target;if(!f||!/\/searc
 /* guarda a frase inteira para a placa em cores */try{sessionStorage.setItem("szo_q",i.value.trim())}catch(e){}
 var t=i.value.trim().split(/\s+/),c=t.filter(function(b){b=String(b).normalize("NFKD").toLowerCase().replace(/[^a-z0-9]/g,"");return b&&!S[b]});if(c.length&&c.length<t.length)i.value=c.join(" ")},true)})();</script>
 <script>(function(){if(window.__szLoader)return;window.__szLoader=1;var B="https://cdn.jsdelivr.net/gh/rhagrillo/sinalizo-loja-scripts@ae7cc38b6ca873c5f49259a3d156efe43aa43c8d/";
-function d(b,c){var a=document.createElement("script");a.src=B+b;a.integrity=c;a.crossOrigin="anonymous";a.async=!0;document.head.appendChild(a)}
+function d(b,c){var a=document.createElement("script");a.src=/^https:/.test(b)?b:B+b;a.integrity=c;a.crossOrigin="anonymous";a.async=!0;document.head.appendChild(a)}
 /* home nova, teste A/B: no celular, metade ve a nova (szn_ab=b) e metade a atual (szn_ab=a); a escolha fica 90 dias. Fora do sorteio: robos e o link ?previa=home-nova */
 var N=0;try{var R=function(k){return(document.cookie.match(new RegExp("(?:^|; )"+k+"=([^;]*)"))||[])[1]},P=/[?&]previa=home-nova(&|$)/.test(location.search),V=P||R("szn_previa"),G="";
 if(location.pathname==="/"&&innerWidth<768){if(!V&&!navigator.webdriver&&!/bot|crawl|spider|slurp|lighthouse|headless|inspectiontool|preview/i.test(navigator.userAgent)){G=R("szn_ab");if(G!=="a"&&G!=="b"){document.cookie="szn_ab="+(Math.random()<.5?"a":"b")+"; path=/; max-age=7776000"+(/(^|\.)sinalizo\.com$/.test(location.hostname)?"; domain=.sinalizo.com":"")+"; SameSite=Lax; Secure";G=R("szn_ab")||""}
@@ -12,7 +12,7 @@ window.__sznG=G;if(G){var q=0;(function m(){if(typeof gtag==="function"){try{gta
 N=P||(!R("szn_completo")&&(V||G==="b"))}}catch(x){}
 if(N){var H=document.documentElement,Y=document.createElement("style");Y.textContent="html.szn-espera body{visibility:hidden!important}";document.head.appendChild(Y);H.classList.add("szn-espera");setTimeout(function(){H.classList.remove("szn-espera")},3000);d("home-nova/dist/home-nova.min.js","sha384-1ZLMrCc3fLrNEpi4hY6xR0v2BkLonXnJvMqdU5S8xBf4wsEjlstXBdpbV6LNhHuI")}
 function e(){var p=location.pathname;if(!/^\/(checkout|cart|carrinho)/.test(p))d("ajustes-celular/dist/ajustes-celular.min.js","sha384-Ey09Iw27QKp+RpE4OAjVZNbmFHyAGtUTIvnoEDl9CA4dTmp6YrfVODxKHDl5xC5i");
-if(/^\/placas-para-condominios\/?$/.test(p))d("faq-categoria/dist/faq-categoria.min.js","sha384-Xev3/EE4MJN7IZ3P9R9UxL+5RuWLCo8jiSbUwfE7HJDEeS9CpBbvoq/BoSi6X5ft");
+if(/^\/placas-para-condominios\/?$/.test(p))d("https://cdn.jsdelivr.net/gh/rhagrillo/sinalizo-loja-scripts@53caa0ba288f0c2fd3431b53c411e65375ab054a/faq-categoria/dist/faq-categoria.min.js","sha384-FIajJYX1fwqSJpYW/btTn68f7PYDFxkHoNVfR8UhUmLvE3D801mz+IoLBHeS5xZe");
 if(/^\/search\/?/.test(p))d("busca-sem-resultado/dist/busca-sem-resultado.min.js","sha384-B+M0QM4TVpGBIY51af5C6437BXPlJ3f/NGPrTbihHrcNdfJzeesQGEu4BqEfV9py");
 if((/^\/produtos\/tarja-e-conteudo\/?$/.test(p)&&/[?&](texto|tarja)=/.test(location.search))||(/^\/produtos\/placa-sinalizacao-personalizavel-texto-livre\/?$/.test(p)&&/[?&]origem=home(&|$)/.test(location.search)))d("preenche-personalizado/dist/preenche-personalizado.min.js","sha384-S+OXiuHtiTu10TbHlccbqMopRtqzLccFCp/LbybyrAIK1IV6rQl8uuji6+1U6C6Q")}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",e):e()})();</script>
