@@ -9,7 +9,8 @@
         ['Quais placas são obrigatórias em condomínio?', 'Depende das leis do seu estado e do seu município. Confirme com a administradora ou com o jurídico do condomínio.'],
         ['Qual material usar em cada área?', 'Em halls, elevadores e salões, o PSAI atende bem. Em piscina descoberta, portaria externa e garagem aberta, prefira ACM.'],
         ['Dá para colocar as regras do nosso regulamento?', 'Sim. As placas personalizáveis recebem o texto do condomínio, e você aprova a arte antes da produção.'],
-        ['Comprando várias placas, tem desconto?', 'Sim, na compra de várias unidades do mesmo modelo: 10% a partir de 3, 15% a partir de 5 e 20% a partir de 10.']
+        ['Que tamanho escolher?', 'Depende da distância de leitura. Para ler de perto, como dentro do elevador, 18x23 cm costuma bastar. Na garagem ou na piscina, onde a pessoa lê de longe, prefira 36x46 ou 40x60 cm.'],
+        ['O condomínio pode comprar com CNPJ e pagar por boleto?', 'Sim, mediante aprovação do cadastro. Fale com a gente pelo WhatsApp. Todos os pedidos do site vão com nota fiscal.']
       ]
     }
   };
