@@ -13,8 +13,8 @@
  },
  "campo-conteudo": {
   "tag": "Produto - campo CONTEUDO das placas personalizaveis (substitui app)",
-  "bytes": 10848,
-  "integrity": "sha384-cSUfN9V1H9cV4ASo6eigHQOGVqW1BpV1T1ICDqsWn6kGIMF1GEdG1GkQR85YSVK8",
+  "bytes": 10986,
+  "integrity": "sha384-qVql5eoRVAvQ8o12nIy0tIlYdcA2NJFueXcng5USez+DAoRoKUFzTGLmpjJPWhrE",
   "inline": []
  },
  "frete-opcoes-produto": {

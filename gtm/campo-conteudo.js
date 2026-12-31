@@ -60,7 +60,9 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
     '391213166':'Ex.: cole aqui o link de avaliação da sua empresa no Google',
     '391213238':'Ex.: @padariabompao',
     '391213307':'Ex.: PIX: cole o copia e cola\nINSTAGRAM: @padariabompao\nGOOGLE: link de avaliação',
-    '391213363':'Ex.: cole aqui o link do regulamento (PDF ou página)'
+    '391213363':'Ex.: cole aqui o link do regulamento (PDF ou página)',
+    '391218270':'Ex.: REDE: Padaria Bom Pão\nSENHA: bompao2026',
+    '391218283':'Ex.: cole aqui o link do seu cardápio (site ou PDF)'
   };
   /* placas de endereco (outra ajuda) */
   var END={
