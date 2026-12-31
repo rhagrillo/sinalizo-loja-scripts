@@ -55,7 +55,12 @@ w.__szShimOff=function(){d.addEventListener=A;w.addEventListener=W;w.__szShim=0}
     '389126515':'Ex.: CONDOMÍNIO JARDIM AURORA\nBLOCO B: APTOS 101 A 1504\nVAGAS 1 A 120\nCOM LOGO (ENVIO PELO WHATSAPP)',
     '389126518':'Ex.: CONDOMÍNIO JARDIM AURORA\nBLOCO B: APTOS 101 A 1504\nVAGAS 1 A 120\nCOM LOGO (ENVIO PELO WHATSAPP)',
     '361819107':PADRAO,
-    '361817170':'Ex.: RECEPÇÃO\nAGUARDE SER CHAMADO'
+    '361817170':'Ex.: RECEPÇÃO\nAGUARDE SER CHAMADO',
+    '391213044':'Ex.: cole aqui o seu Pix copia e cola\n(ou CHAVE: 11 99999-9999 e NOME: Padaria Bom Pão)',
+    '391213166':'Ex.: cole aqui o link de avaliação da sua empresa no Google',
+    '391213238':'Ex.: @padariabompao',
+    '391213307':'Ex.: PIX: cole o copia e cola\nINSTAGRAM: @padariabompao\nGOOGLE: link de avaliação',
+    '391213363':'Ex.: cole aqui o link do regulamento (PDF ou página)'
   };
   /* placas de endereco (outra ajuda) */
   var END={
